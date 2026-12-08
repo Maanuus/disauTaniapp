@@ -5,8 +5,8 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- Repo recién creado: solo documentación. Siguiente: B0.1 (proyecto Expo).
-- Skills de Expo elegidas (ver Decisiones). Siguiente: B0.1.
+- B0.1 ✅: Expo SDK 58 (plantilla default sin ejemplos), `npm run check`.
+  Siguiente: B0.2 (entorno Android).
 
 ## Decisiones (y por qué)
 
@@ -29,7 +29,13 @@ servir se borra. Nunca datos personales ni claves.
   No se actualizan solas: volver a bajarlas al cambiar de SDK. `DISENO.md`
   manda sobre sus ejemplos con estilo iOS; decir que no a `agents:setup`.
 
-## Trampas conocidas (heredadas de la v1)
+## Trampas conocidas
+
+- TS 6 no carga tipos globales solo: `types: ["jest"]` en `tsconfig.json`.
+  Si falta un tipo global (p. ej. `node`), agregarlo ahí.
+- Prettier ignora `*.md` a propósito: los docs se escriben a mano.
+
+Heredadas de la v1:
 
 - `react-native-gifted-charts` cierra la app si falta `expo-linear-gradient`.
 - Windows no distingue mayúsculas: nunca `Screen.tsx` y `screen.tsx` a la vez.
