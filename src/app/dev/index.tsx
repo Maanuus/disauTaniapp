@@ -1,3 +1,4 @@
+import { Link } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -31,6 +32,9 @@ export default function ThemeCatalog() {
     >
       <Text style={type.screenTitle}>Tema</Text>
       <Text style={type.label}>Menta pulida · Nunito</Text>
+      <Link href="/dev/componentes">
+        <Text style={[type.label, { color: colors.teal }]}>Componentes →</Text>
+      </Link>
 
       <Section title="Carita y pastilla">
         <Row first>

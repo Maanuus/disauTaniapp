@@ -5,7 +5,7 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.4 ✅. Siguiente: B0.5. Tras B0.3 y B0.4 hace falta build nuevo
+- B0.1–B0.5 ✅. Siguiente: B0.6. Tras B0.3 y B0.4 hace falta build nuevo
   (`npm run android`): Nunito y `react-native-svg` (nativa).
 
 ## Decisiones (y por qué)

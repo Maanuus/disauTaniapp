@@ -1,5 +1,6 @@
 import { Stack } from 'expo-router';
 
+import { ToastProvider } from '@/components/Toast';
 import { colors, useAppFonts } from '@/theme';
 
 export default function RootLayout() {
@@ -8,11 +9,13 @@ export default function RootLayout() {
     return null;
   }
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: { backgroundColor: colors.bg },
-      }}
-    />
+    <ToastProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          contentStyle: { backgroundColor: colors.bg },
+        }}
+      />
+    </ToastProvider>
   );
 }
