@@ -1,10 +1,13 @@
 import { Stack } from 'expo-router';
 
 import { ToastProvider } from '@/components/Toast';
+import '@/features/recordatorios/tareaSegundoPlano';
+import { useRecordatorios } from '@/features/recordatorios/useRecordatorios';
 import { colors, useAppFonts } from '@/theme';
 
 export default function RootLayout() {
   const fontsReady = useAppFonts();
+  useRecordatorios();
   if (!fontsReady) {
     return null;
   }

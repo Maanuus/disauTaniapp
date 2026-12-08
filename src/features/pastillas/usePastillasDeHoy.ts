@@ -4,6 +4,7 @@ import { useCallback, useState } from 'react';
 
 import { useToast } from '@/components/Toast';
 import { obtenerBase } from '@/db/cliente';
+import { reconstruirRecordatorios } from '@/features/recordatorios/notificaciones';
 import { aIsoLocal, formatearHora } from '@/utils/fechas';
 
 import type { EstadoRegistro } from './esquema';
@@ -44,6 +45,7 @@ export function usePastillasDeHoy() {
   const deshacer = async (id: string) => {
     try {
       await quitarToma(obtenerBase(), id);
+      await reconstruirRecordatorios();
       await recargar();
     } catch {
       mostrar({ message: 'No se pudo deshacer. Intenta de nuevo.' });
@@ -63,6 +65,7 @@ export function usePastillasDeHoy() {
       mostrar({ message: 'No se pudo guardar. Toca de nuevo.' });
       return;
     }
+    await reconstruirRecordatorios();
     await recargar();
     mostrar({
       message:
