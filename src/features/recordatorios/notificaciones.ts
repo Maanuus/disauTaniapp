@@ -12,6 +12,7 @@ import {
 import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
 import {
+  horaInsistencia,
   MINUTOS_POSPONER,
   proximosAvisos,
   siguientePosposicion,
@@ -135,15 +136,62 @@ async function hacerReconstruccion() {
       );
     }
   }
+  const ahoraIso = aIsoLocal(ahora);
   for (const aviso of proximosAvisos(pastillas, tomas, ahora)) {
-    await Notifications.scheduleNotificationAsync({
-      content: contenidoAviso(aviso),
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: desdeIsoLocal(aviso.programadaPara),
-        channelId: CANAL,
-      },
-    });
+    await programarFecha(contenidoAviso(aviso), aviso.programadaPara);
+    const insistencia = horaInsistencia(aviso.programadaPara);
+    if (insistencia > ahoraIso) {
+      await programarFecha(contenidoInsistencia(aviso), insistencia);
+    }
+  }
+}
+
+async function programarFecha(
+  content: Notifications.NotificationContentInput,
+  iso: string,
+) {
+  await Notifications.scheduleNotificationAsync({
+    content,
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: desdeIsoLocal(iso),
+      channelId: CANAL,
+      delivery: 'alarmClock',
+    },
+  });
+}
+
+function contenidoInsistencia(
+  aviso: AvisoToma,
+): Notifications.NotificationContentInput {
+  const datos: DatosAviso = {
+    tipo: 'insistencia',
+    pastillaId: aviso.pastillaId,
+    programadaPara: aviso.programadaPara,
+    veces: 0,
+  };
+  return {
+    title: 'Sigue pendiente tu pastilla',
+    body: `${aviso.nombre} · ${aviso.dosis}`,
+    categoryIdentifier: CATEGORIA,
+    data: datos,
+  };
+}
+
+/** Quita la insistencia de una toma (al responderla o posponerla). */
+async function cancelarInsistencia(pastillaId: string, programadaPara: string) {
+  const programadas = await Notifications.getAllScheduledNotificationsAsync();
+  for (const programada of programadas) {
+    const d = datosDe(programada);
+    if (
+      d.tipo === 'insistencia' &&
+      d.pastillaId === pastillaId &&
+      d.programadaPara === programadaPara
+    ) {
+      await Notifications.cancelScheduledNotificationAsync(
+        programada.identifier,
+      );
+    }
   }
 }
 
@@ -157,6 +205,7 @@ export async function manejarRespuesta(
   const { pastillaId, programadaPara } = datos as DatosAviso;
 
   if (respuesta.actionIdentifier === ACCION_TOMADA) {
+    await cancelarInsistencia(pastillaId, programadaPara);
     await registrarTomaSiFalta(
       obtenerBase(),
       nuevaToma(
@@ -181,6 +230,7 @@ export async function manejarRespuesta(
       }
     }
   } else if (respuesta.actionIdentifier === ACCION_POSPONER) {
+    await cancelarInsistencia(pastillaId, programadaPara);
     const veces = siguientePosposicion(datos.veces ?? 0);
     if (veces === null) return;
     const datosNuevos: DatosAviso = {
@@ -203,4 +253,19 @@ export async function manejarRespuesta(
       },
     });
   }
+}
+
+/** Aviso de prueba que llega en 5 segundos, para revisar el sonido y el canal. */
+export async function enviarPruebaAviso() {
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: 'Prueba de aviso',
+      body: 'Así se ve tu recordatorio de pastilla.',
+    },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+      seconds: 5,
+      channelId: CANAL,
+    },
+  });
 }
