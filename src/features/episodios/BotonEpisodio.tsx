@@ -1,4 +1,4 @@
-import { ImageBackground, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Text } from '@/components/Text';
@@ -21,19 +21,19 @@ export function BotonEpisodio({ alTocar }: Props) {
         onPress={() => alTocar('desmayo')}
         style={[styles.card, corner]}
       >
-        <ImageBackground
-          source={ilustracion}
-          resizeMode="contain"
-          imageStyle={styles.imagen}
-          style={styles.fondo}
-        >
+        <View style={styles.fondo}>
+          <Image
+            source={ilustracion}
+            resizeMode="contain"
+            style={styles.figura}
+          />
           <Text variant="episode" style={styles.texto}>
             Me desmayé
           </Text>
           <Text variant="label" color="alertInk" style={styles.texto}>
             Un toque y queda guardado
           </Text>
-        </ImageBackground>
+        </View>
       </Touch>
       <Button
         label="Casi me desmayo"
@@ -57,8 +57,14 @@ const styles = StyleSheet.create({
     padding: space.xl,
     gap: space.xs,
   },
-  // La imagen ocupa toda la tarjeta; "contain" la muestra completa en cualquier ancho.
-  imagen: { width: '100%', height: '100%' },
+  // La figura ocupa la mitad de abajo; el texto va arriba y no se encima.
+  figura: {
+    position: 'absolute',
+    left: 0,
+    bottom: 0,
+    width: '100%',
+    height: sizes.episodeButton * 0.8,
+  },
   // La figura ocupa la izquierda y abajo: el texto va arriba a la derecha.
   texto: { textAlign: 'right' },
   link: { alignSelf: 'center' },
