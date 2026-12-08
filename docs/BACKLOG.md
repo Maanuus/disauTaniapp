@@ -39,7 +39,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | P2.2 | …ver y marcar las pastillas de hoy | Tarjeta en Hoy con "Tomar" | ✅ |
 | P2.3 | …recibir el recordatorio a la hora | Notificación en emulador/teléfono | ✅ |
 | P2.4 | …marcar Tomada o Posponer desde la notificación | Se registra sin abrir la app | ✅ |
-| P2.5 | …que las alertas no fallen | Reprogramar al abrir y reiniciar, insistencia, pantalla de diagnóstico | ⏳ |
+| P2.5 | …que las alertas no fallen | Insistencia a los 15 min, alarmas exactas, "Revisar mis alertas" y franja en Hoy (probar en teléfono) | 🔄 |
 | P2.6 | …horarios flexibles | Días de la semana, día por medio, inicio y fin | ⏳ |
 | P2.7 | …saber cuándo se me acaban | Stock y tarjeta de stock bajo en Hoy | ⏳ |
 | P2.8 | …ver mi adherencia | Semanal y mensual | ⏳ |

@@ -8,6 +8,7 @@ import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { useRegistrarEpisodio } from '@/features/episodios/useRegistrarEpisodio';
+import { FranjaAlertas } from '@/features/recordatorios/FranjaAlertas';
 import { TarjetaPastillasHoy } from '@/features/pastillas/TarjetaPastillasHoy';
 import { usePastillasDeHoy } from '@/features/pastillas/usePastillasDeHoy';
 import { colors, sizes } from '@/theme';
@@ -33,6 +34,7 @@ export default function Hoy() {
           </Touch>
         </Link>
       </View>
+      <FranjaAlertas />
       <BotonEpisodio alTocar={registrar} />
       {filas && <TarjetaPastillasHoy filas={filas} alMarcar={marcar} />}
       <Button
