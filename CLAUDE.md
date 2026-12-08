@@ -36,9 +36,12 @@ cero; la v1 (`../disauTaniapp`) es solo referencia de lectura.
 
 ## Reglas
 
-- **Español de Chile:** textos de la app, comentarios en el código, mensajes
-  de commit, títulos y descripciones de PR, y respuestas en el PR.
-- **Inglés:** nombres de variables, funciones, archivos y ramas.
+- **Todo en español de Chile:** textos de la app, comentarios, nombres de
+  variables, funciones, tipos, archivos, carpetas, tablas y columnas, ramas,
+  mensajes de commit, títulos y descripciones de PR y respuestas en el PR.
+  Excepciones: lo que imponen las librerías y convenciones (el prefijo `use`
+  de los hooks, los campos de auditoría `createdAt`, `updatedAt` y `deletedAt`, `index` y `_layout` de Expo Router, el tipo de Conventional
+  Commits, las APIs de terceros).
 - Conventional Commits con el tipo en inglés y el resto en español
   (`feat(episodios): registrar episodio con un toque`). Nunca commitear en
   `main`: rama `story/<id>-<tema>`.

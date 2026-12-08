@@ -5,8 +5,8 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.7 ✅. Siguiente: B0.8. Tras B0.3, B0.4 y B0.7 hace falta build nuevo
-  (`npm run android`): Nunito, `react-native-svg` y `expo-sqlite` (nativas).
+- B0.1–B0.7 y E1.1 ✅. Siguiente: E1.2. Hace falta build nuevo
+  (`npm run android`): Nunito, `react-native-svg`, `expo-sqlite` y `expo-crypto`.
 
 ## Decisiones (y por qué)
 
@@ -36,6 +36,20 @@ servir se borra. Nunca datos personales ni claves.
   `npx drizzle-kit generate` (se importan como .sql vía babel `inline-import`).
   Test con `node:sqlite` (Node 24) en vez de expo-sqlite, que no corre en Jest;
   por eso `tsconfig` incluye el tipo `node`. Fechas como texto ISO local.
+- **Arquitectura por módulos** (`src/features/<módulo>/`): `esquema.ts` (tabla),
+  `logica.ts` (puro, con test al lado), `repositorio.ts` (consultas),
+  `use*.ts` (hook) y la UI del módulo. `src/components` solo UI genérica;
+  `src/app` solo conecta. drizzle-kit lee `src/features/*/esquema.ts`.
+- **Todo en español**, incluidos nombres de código, archivos, tablas y columnas
+  (camelCase: `episodios.ocurridoEn`); los de auditoría por convención quedan en
+  inglés: `createdAt`, `updatedAt`, `deletedAt`. Lo anterior a E1.1 (componentes, tema,
+  `utils/toast.ts`) sigue con nombres en inglés hasta que se renombre.
+- **`expo-crypto`** (E1.1) para `randomUUID` (nativa, mismo build pendiente).
+  "Deshacer" borra la fila de verdad; el resto sigue con borrado suave.
+- **Botón de episodio con ilustración** (no carita): imagen
+  `assets/images/persona-recostada.webp` como fondo de la tarjeta (se probó
+  un calco en SVG y se veía peor). Es una imagen, así que un modo oscuro
+  pedirá otra versión. Se retiró `Carita.tsx`.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas

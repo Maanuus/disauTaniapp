@@ -59,8 +59,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 
   const pressAction = () => {
     onAction.current?.();
-    if (toast) {
-      setToast(hideToast(toast, toast.id));
+    if (id !== undefined) {
+      setToast((current) => hideToast(current, id));
     }
   };
 

@@ -15,7 +15,6 @@ import {
   type ColorToken,
   type TypeVariant,
 } from '@/theme';
-import { Carita } from '@/components/Carita';
 import { PastillaSonriente } from '@/components/PastillaSonriente';
 import { AA_NON_TEXT, AA_TEXT, contrastRatio } from '@/utils/contrast';
 
@@ -36,17 +35,8 @@ export default function ThemeCatalog() {
         <Text style={[type.label, { color: colors.teal }]}>Componentes →</Text>
       </Link>
 
-      <Section title="Carita y pastilla">
+      <Section title="Pastilla sonriente">
         <Row first>
-          <View style={[styles.faceBox, corner]}>
-            <Carita size={72} />
-          </View>
-          <View style={styles.rowText}>
-            <Text style={type.value}>Carita</Text>
-            <Text style={type.label}>72 · botón de episodio</Text>
-          </View>
-        </Row>
-        <Row first={false}>
           <PastillaSonriente size={72} />
           <View style={styles.rowText}>
             <Text style={type.value}>Pastilla sonriente</Text>
@@ -54,7 +44,6 @@ export default function ThemeCatalog() {
           </View>
         </Row>
         <Row first={false}>
-          <Carita size={32} />
           <PastillaSonriente size={32} />
           <Text style={type.label}>Tamaño 32</Text>
         </Row>
@@ -226,11 +215,6 @@ const styles = StyleSheet.create({
     borderTopColor: colors.line,
   },
   rowText: { flex: 1, gap: space.xs },
-  faceBox: {
-    backgroundColor: colors.alert,
-    borderRadius: radius.button,
-    padding: space.sm,
-  },
   swatch: {
     width: sizes.touchMin,
     height: sizes.touchMin,

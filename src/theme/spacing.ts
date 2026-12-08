@@ -26,7 +26,7 @@ export const sizes = {
   /** Alto de una fila de lista en tarjeta. */
   row: 72,
   /** Alto mínimo del botón de episodio. */
-  episodeButton: 140,
+  episodeButton: 210,
   /** Alto de la barra de progreso. */
   progress: 10,
   /** Alto de la barra de pestañas, sin el margen inferior seguro. */
