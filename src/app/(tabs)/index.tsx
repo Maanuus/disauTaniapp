@@ -5,9 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
+import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
+import { useRegistrarEpisodio } from '@/features/episodios/useRegistrarEpisodio';
 import { colors, sizes } from '@/theme';
 
 export default function Hoy() {
+  const registrar = useRegistrarEpisodio();
   return (
     <Screen>
       <View style={styles.header}>
@@ -26,7 +29,7 @@ export default function Hoy() {
           </Touch>
         </Link>
       </View>
-      <Text color="inkSoft">Aquí irá el resumen del día.</Text>
+      <BotonEpisodio alTocar={registrar} />
     </Screen>
   );
 }

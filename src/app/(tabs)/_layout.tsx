@@ -10,6 +10,7 @@ import { StyleSheet, View, type ColorValue } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { PuertaBaseDatos } from '@/db/PuertaBaseDatos';
 import { colors, radius, sizes, space, tabLabel } from '@/theme';
 
 /** Ícono de pestaña: la activa lleva una píldora menta detrás. */
@@ -29,7 +30,7 @@ function tabIcon(Icon: LucideIcon) {
   };
 }
 
-export default function TabsLayout() {
+function Pestanas() {
   const insets = useSafeAreaInsets();
   return (
     <Tabs
@@ -65,6 +66,14 @@ export default function TabsLayout() {
         options={{ title: 'Reportes', tabBarIcon: tabIcon(ChartColumn) }}
       />
     </Tabs>
+  );
+}
+
+export default function TabsLayout() {
+  return (
+    <PuertaBaseDatos>
+      <Pestanas />
+    </PuertaBaseDatos>
   );
 }
 

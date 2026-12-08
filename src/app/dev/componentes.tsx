@@ -7,6 +7,8 @@ import { PastillaSonriente } from '@/components/PastillaSonriente';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
+import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
+import { mensajeGuardado } from '@/features/episodios/logica';
 import { layout, space } from '@/theme';
 
 /** Catálogo de componentes base, con datos de ejemplo. */
@@ -38,6 +40,18 @@ export default function ComponentsCatalog() {
             <DoneLabel label="Tomada" />
           </Item>
         </ListCard>
+      </Section>
+
+      <Section title="Botón de episodio">
+        <BotonEpisodio
+          alTocar={(tipo) =>
+            showToast({
+              message: mensajeGuardado(tipo, new Date()),
+              actionLabel: 'Deshacer',
+              onAction: () => showToast({ message: 'Episodio deshecho' }),
+            })
+          }
+        />
       </Section>
 
       <Section title="Lista en tarjeta">
