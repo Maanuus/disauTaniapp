@@ -5,8 +5,8 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.6 ✅. Siguiente: B0.7. Tras B0.3 y B0.4 hace falta build nuevo
-  (`npm run android`): Nunito y `react-native-svg` (nativa).
+- B0.1–B0.7 ✅. Siguiente: B0.8. Tras B0.3, B0.4 y B0.7 hace falta build nuevo
+  (`npm run android`): Nunito, `react-native-svg` y `expo-sqlite` (nativas).
 
 ## Decisiones (y por qué)
 
@@ -32,6 +32,10 @@ servir se borra. Nunca datos personales ni claves.
 - **`lucide-react-native`** para los íconos (solo JS sobre `react-native-svg`,
   sin build nuevo). Pestañas: `Tabs` de Expo Router con `screenOptions`
   (píldora menta en el ícono activo), sin barra a medida.
+- **Drizzle + `expo-sqlite`** (B0.7): esquema tipado y migraciones generadas con
+  `npx drizzle-kit generate` (se importan como .sql vía babel `inline-import`).
+  Test con `node:sqlite` (Node 24) en vez de expo-sqlite, que no corre en Jest;
+  por eso `tsconfig` incluye el tipo `node`. Fechas como texto ISO local.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas
