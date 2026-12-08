@@ -23,7 +23,8 @@ export function BotonEpisodio({ alTocar }: Props) {
       >
         <ImageBackground
           source={ilustracion}
-          resizeMode="cover"
+          resizeMode="contain"
+          imageStyle={styles.imagen}
           style={styles.fondo}
         >
           <Text variant="episode" style={styles.texto}>
@@ -56,6 +57,8 @@ const styles = StyleSheet.create({
     padding: space.xl,
     gap: space.xs,
   },
+  // La imagen ocupa toda la tarjeta; "contain" la muestra completa en cualquier ancho.
+  imagen: { width: '100%', height: '100%' },
   // La figura ocupa la izquierda y abajo: el texto va arriba a la derecha.
   texto: { textAlign: 'right' },
   link: { alignSelf: 'center' },
