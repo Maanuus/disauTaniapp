@@ -68,6 +68,11 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Trampas conocidas
 
+- **Cifrado (S6.1a):** `useSQLCipher` exige build nuevo. Activarlo no cifra una
+  base existente: sin clave guardada se borra `disautonomia.db` (sin datos
+  reales). La clave va en `expo-secure-store`; se abre en `prepararBase()`,
+  que la puerta de arranque y las notificaciones (app cerrada) llaman.
+
 - **Avisos sin permiso:** sin `POST_NOTIFICATIONS` no se programa nada y no hay
   error visible. Revisar con `adb shell dumpsys package com.maanuus.disautaniapp`.
   En el emulador: `adb shell pm grant com.maanuus.disautaniapp android.permission.POST_NOTIFICATIONS`.
