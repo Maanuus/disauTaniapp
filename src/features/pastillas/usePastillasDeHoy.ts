@@ -22,12 +22,17 @@ export function usePastillasDeHoy() {
 
   const recargar = useCallback(async () => {
     const ahora = new Date();
-    const base = obtenerBase();
-    const [pastillas, registros] = await Promise.all([
-      listarPastillas(base),
-      listarTomasDelDia(base, aIsoLocal(ahora).slice(0, 10)),
-    ]);
-    setFilas(tomasDelDia(pastillas, registros, ahora));
+    try {
+      const base = obtenerBase();
+      const [pastillas, registros] = await Promise.all([
+        listarPastillas(base),
+        listarTomasDelDia(base, aIsoLocal(ahora).slice(0, 10)),
+      ]);
+      setFilas(tomasDelDia(pastillas, registros, ahora));
+    } catch {
+      // shortcut: sin base (web) la tarjeta se oculta en vez de tumbar Hoy; en el teléfono no debería pasar.
+      setFilas(null);
+    }
   }, []);
 
   useFocusEffect(
