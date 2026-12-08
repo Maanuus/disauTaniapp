@@ -1,4 +1,4 @@
-import { eq, isNull, like } from 'drizzle-orm';
+import { eq, gte, isNull, like } from 'drizzle-orm';
 
 import type { Base } from '@/db/cliente';
 
@@ -63,4 +63,17 @@ export function listarTomasDelDia(base: Base, dia: string) {
     .select()
     .from(tomas)
     .where(like(tomas.programadaPara, `${dia}%`));
+}
+
+/** Tomas respondidas desde el día `AAAA-MM-DD` en adelante. */
+export function listarTomasDesde(base: Base, dia: string) {
+  return base
+    .select()
+    .from(tomas)
+    .where(gte(tomas.programadaPara, `${dia}T00:00:00`));
+}
+
+/** Toma tomada desde un aviso: si ya había una (otro toque), no hace nada. */
+export async function registrarTomaSiFalta(base: Base, toma: NuevaToma) {
+  await base.insert(tomas).values(toma).onConflictDoNothing();
 }

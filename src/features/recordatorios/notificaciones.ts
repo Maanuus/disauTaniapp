@@ -1,0 +1,206 @@
+import * as Crypto from 'expo-crypto';
+import * as Notifications from 'expo-notifications';
+import { Alert, Platform } from 'react-native';
+
+import { obtenerBase } from '@/db/cliente';
+import { nuevaToma } from '@/features/pastillas/logica';
+import {
+  listarPastillas,
+  listarTomasDesde,
+  registrarTomaSiFalta,
+} from '@/features/pastillas/repositorio';
+import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
+
+import {
+  MINUTOS_POSPONER,
+  proximosAvisos,
+  siguientePosposicion,
+  type AvisoToma,
+  type DatosAviso,
+} from './logica';
+
+export const CANAL = 'medicacion';
+export const CATEGORIA = 'pastilla';
+export const ACCION_TOMADA = 'tomada';
+export const ACCION_POSPONER = 'posponer';
+export const TAREA_RESPUESTA = 'respuesta-pastilla';
+
+const datosDe = (programada: Notifications.NotificationRequest) =>
+  programada.content.data as Partial<DatosAviso>;
+
+/** Canal, acciones y tarea de fondo. Se llama una vez al abrir la app. */
+export async function prepararAvisos() {
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync(CANAL, {
+      name: 'Medicación',
+      // shortcut: 6 = HIGH; el enum no se exporta en esta versión del SDK.
+      importance: 6,
+      vibrationPattern: [0, 250, 250, 250],
+    });
+  }
+  await Notifications.setNotificationCategoryAsync(CATEGORIA, [
+    {
+      identifier: ACCION_TOMADA,
+      buttonTitle: 'Tomada',
+      options: { opensAppToForeground: false },
+    },
+    {
+      identifier: ACCION_POSPONER,
+      buttonTitle: `Posponer ${MINUTOS_POSPONER} min`,
+      options: { opensAppToForeground: false },
+    },
+  ]);
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: true,
+      shouldSetBadge: false,
+    }),
+  });
+  await Notifications.registerTaskAsync(TAREA_RESPUESTA);
+}
+
+export async function tienePermiso() {
+  return (await Notifications.getPermissionsAsync()).granted;
+}
+
+export async function pedirPermiso() {
+  return (await Notifications.requestPermissionsAsync()).granted;
+}
+
+/** Explica antes del diálogo del sistema, solo si todavía no se decidió. */
+export async function pedirPermisoConExplicacion() {
+  const { status } = await Notifications.getPermissionsAsync();
+  if (status !== 'undetermined') return;
+  await new Promise<void>((resolver) =>
+    Alert.alert(
+      'Avisos de pastillas',
+      'Para avisarte a la hora de cada toma necesito permiso para mostrar notificaciones.',
+      [
+        { text: 'Ahora no', style: 'cancel', onPress: () => resolver() },
+        {
+          text: 'Continuar',
+          onPress: () => {
+            pedirPermiso().finally(resolver);
+          },
+        },
+      ],
+    ),
+  );
+}
+
+function contenidoAviso(
+  aviso: AvisoToma,
+): Notifications.NotificationContentInput {
+  const datos: DatosAviso = {
+    tipo: 'toma',
+    pastillaId: aviso.pastillaId,
+    programadaPara: aviso.programadaPara,
+    veces: 0,
+  };
+  return {
+    title: 'Hora de tu pastilla',
+    body: `${aviso.nombre} · ${aviso.dosis}`,
+    categoryIdentifier: CATEGORIA,
+    data: datos,
+  };
+}
+
+// Las reconstrucciones se encadenan para que dos llamadas seguidas no dupliquen avisos.
+let enCurso: Promise<void> = Promise.resolve();
+
+/**
+ * Cancela los avisos de tomas y vuelve a programar la ventana desde la base.
+ * Los "posponer" no están en la base, así que se conservan.
+ */
+export function reconstruirRecordatorios(): Promise<void> {
+  enCurso = enCurso.then(hacerReconstruccion, hacerReconstruccion);
+  return enCurso;
+}
+
+async function hacerReconstruccion() {
+  if (!(await tienePermiso())) return;
+  const ahora = new Date();
+  const base = obtenerBase();
+  const [pastillas, tomas, programadas] = await Promise.all([
+    listarPastillas(base),
+    listarTomasDesde(base, aIsoLocal(ahora).slice(0, 10)),
+    Notifications.getAllScheduledNotificationsAsync(),
+  ]);
+  for (const programada of programadas) {
+    if (datosDe(programada).tipo !== 'posponer') {
+      await Notifications.cancelScheduledNotificationAsync(
+        programada.identifier,
+      );
+    }
+  }
+  for (const aviso of proximosAvisos(pastillas, tomas, ahora)) {
+    await Notifications.scheduleNotificationAsync({
+      content: contenidoAviso(aviso),
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date: desdeIsoLocal(aviso.programadaPara),
+        channelId: CANAL,
+      },
+    });
+  }
+}
+
+/** Responde a Tomada o Posponer, tenga la app abierta o no. */
+export async function manejarRespuesta(
+  respuesta: Notifications.NotificationResponse,
+) {
+  const datos = respuesta.notification.request.content.data as
+    Partial<DatosAviso> | undefined;
+  if (!datos?.pastillaId || !datos.programadaPara) return;
+  const { pastillaId, programadaPara } = datos as DatosAviso;
+
+  if (respuesta.actionIdentifier === ACCION_TOMADA) {
+    await registrarTomaSiFalta(
+      obtenerBase(),
+      nuevaToma(
+        pastillaId,
+        programadaPara,
+        'tomada',
+        Crypto.randomUUID(),
+        new Date(),
+      ),
+    );
+    const programadas = await Notifications.getAllScheduledNotificationsAsync();
+    for (const programada of programadas) {
+      const d = datosDe(programada);
+      if (
+        d.tipo === 'posponer' &&
+        d.pastillaId === pastillaId &&
+        d.programadaPara === programadaPara
+      ) {
+        await Notifications.cancelScheduledNotificationAsync(
+          programada.identifier,
+        );
+      }
+    }
+  } else if (respuesta.actionIdentifier === ACCION_POSPONER) {
+    const veces = siguientePosposicion(datos.veces ?? 0);
+    if (veces === null) return;
+    const datosNuevos: DatosAviso = {
+      tipo: 'posponer',
+      pastillaId,
+      programadaPara,
+      veces,
+    };
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: respuesta.notification.request.content.title,
+        body: respuesta.notification.request.content.body,
+        categoryIdentifier: CATEGORIA,
+        data: datosNuevos,
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: MINUTOS_POSPONER * 60,
+        channelId: CANAL,
+      },
+    });
+  }
+}

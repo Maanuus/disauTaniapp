@@ -9,6 +9,11 @@ servir se borra. Nunca datos personales ni claves.
   commit, falta probarla en emulador. Hace falta build nuevo
   (`npm run android`): Nunito, `react-native-svg`, `expo-sqlite`, `expo-crypto`
   y `@react-native-community/datetimepicker`.
+- **P2.3–P2.4** en `story/P2.3-recordatorios-pastillas`, sin commit ni
+  probar en emulador. Nativo: `expo-notifications` y `expo-task-manager`
+  (build nuevo). Plugin `expo-notifications` agregado a `app.json`.
+- **Posponer no se guarda en la base**: es una notificación programada con
+  `data.tipo = 'posponer'`; `reconstruirRecordatorios` la conserva. Límite de 3.
 - **Datetimepicker** (E1.3): selector nativo para corregir fecha y hora del
   episodio. Solo Android (`selectorFecha.android.ts`); iOS queda en stub.
 
@@ -57,6 +62,12 @@ servir se borra. Nunca datos personales ni claves.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas
+
+- **Avisos sin permiso:** sin `POST_NOTIFICATIONS` no se programa nada y no hay
+  error visible. Revisar con `adb shell dumpsys package com.maanuus.disautaniapp`.
+  En el emulador: `adb shell pm grant com.maanuus.disautaniapp android.permission.POST_NOTIFICATIONS`.
+- **Canal Android:** `sound: 'default'` en el canal rompe (expo lo toma como
+  sonido personalizado). El sonido del canal sale del sistema.
 
 - TS 6: tipos globales van en `types` de `tsconfig.json` (hoy `jest`).
 - **Entorno Android:** SDK `D:\Android\Sdk`, AVD `D:\Android\Avd`, JDK 17 en

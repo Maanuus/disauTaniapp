@@ -2,6 +2,10 @@ import * as Crypto from 'expo-crypto';
 import { useEffect, useState } from 'react';
 
 import { obtenerBase } from '@/db/cliente';
+import {
+  pedirPermisoConExplicacion,
+  reconstruirRecordatorios,
+} from '@/features/recordatorios/notificaciones';
 
 import type { Pastilla } from './esquema';
 import { aCambiosPastilla, type BorradorPastilla } from './logica';
@@ -43,10 +47,15 @@ export function useDetallePastilla(id: string) {
           createdAt: cambios.updatedAt,
           deletedAt: null,
         });
+        await pedirPermisoConExplicacion();
       } else {
         await actualizarPastilla(obtenerBase(), id, cambios);
       }
+      await reconstruirRecordatorios();
     },
-    borrar: () => borrarPastilla(obtenerBase(), id, aIsoLocal(new Date())),
+    borrar: async () => {
+      await borrarPastilla(obtenerBase(), id, aIsoLocal(new Date()));
+      await reconstruirRecordatorios();
+    },
   };
 }
