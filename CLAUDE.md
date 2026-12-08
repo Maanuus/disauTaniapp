@@ -23,6 +23,9 @@ cero; la v1 (`../disauTaniapp`) es solo referencia de lectura.
 1. Acordar el **entregable visible** y cómo se prueba.
 2. Lógica pura primero, con su test.
 3. Si es visual: componente en el catálogo `/dev` con datos de ejemplo.
+   Al diseñar, usar las skills `frontend-design` y `expo-design-system`
+   para proponer mejoras sobre `docs/DISENO.md`; la guía es la base, no un
+   techo. Los cambios a la guía se consultan antes de aplicarlos.
 4. Conectar datos y probar en emulador (o teléfono si es nativo).
 5. `npm run check` verde → commit(s) pequeños → marcar ✅ en el backlog.
 6. Explicar en pocas líneas el código nuevo y cómo funciona.
