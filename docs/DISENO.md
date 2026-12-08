@@ -4,6 +4,11 @@
 **A · Menta pulida** de su catálogo (`../disauTaniapp/src/dev/directions/menta.tsx`);
 en la v2 se reconstruye en el catálogo `/dev` (historias B0.3–B0.5).
 
+> **Abierta a retoques.** Esta guía es el punto de partida, no la versión
+> final. En cada historia visual se usan las skills `frontend-design` y
+> `expo-design-system` para buscar mejoras; si una mejora cambia la guía, se
+> consulta primero y luego se actualiza este archivo.
+
 ## Personalidad
 
 - **Calma, claridad, amabilidad.** La usa alguien que puede estar mareada.
