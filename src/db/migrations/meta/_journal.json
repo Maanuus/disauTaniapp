@@ -15,6 +15,13 @@
       "when": 1796749066709,
       "tag": "0001_detalles_episodio",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796753199048,
+      "tag": "0002_pastillas",
+      "breakpoints": true
     }
   ]
 }

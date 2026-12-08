@@ -34,6 +34,9 @@ export default function ThemeCatalog() {
       <Link href="/dev/componentes">
         <Text style={[type.label, { color: colors.teal }]}>Componentes →</Text>
       </Link>
+      <Link href="/dev/pastillas">
+        <Text style={[type.label, { color: colors.teal }]}>Pastillas →</Text>
+      </Link>
 
       <Section title="Pastilla sonriente">
         <Row first>

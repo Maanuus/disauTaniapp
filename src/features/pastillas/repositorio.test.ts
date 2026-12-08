@@ -1,0 +1,73 @@
+import { abrirBaseDePrueba } from '@/db/pruebas';
+
+import type { NuevaPastilla } from './esquema';
+import {
+  actualizarPastilla,
+  borrarPastilla,
+  insertarPastilla,
+  listarPastillas,
+  obtenerPastilla,
+} from './repositorio';
+
+const pastilla: NuevaPastilla = {
+  id: 'p1',
+  nombre: 'Fludrocortisona',
+  dosis: 0.1,
+  unidad: 'mg',
+  horarios: '["08:00"]',
+  notas: null,
+  createdAt: '2026-12-08T09:00:00',
+  updatedAt: '2026-12-08T09:00:00',
+  deletedAt: null,
+};
+
+test('guarda una pastilla y la lee igual', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, pastilla);
+  expect(await obtenerPastilla(base, 'p1')).toMatchObject(pastilla);
+});
+
+test('actualizarPastilla cambia solo lo enviado', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, pastilla);
+  await actualizarPastilla(base, 'p1', {
+    nombre: 'Fludro',
+    dosis: 0.2,
+    unidad: 'mg',
+    horarios: '["20:00"]',
+    notas: 'con comida',
+    updatedAt: '2026-12-09T10:00:00',
+  });
+  expect(await obtenerPastilla(base, 'p1')).toMatchObject({
+    nombre: 'Fludro',
+    dosis: 0.2,
+    horarios: '["20:00"]',
+    notas: 'con comida',
+  });
+});
+
+test('borrarPastilla es suave: sale de la lista pero el dato queda', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, pastilla);
+  await borrarPastilla(base, 'p1', '2026-12-09T09:00:00');
+  expect(await listarPastillas(base)).toEqual([]);
+  expect(await obtenerPastilla(base, 'p1')).toMatchObject({
+    deletedAt: '2026-12-09T09:00:00',
+  });
+});
+
+test('listarPastillas ordena por nombre y deja fuera las borradas', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, { ...pastilla, nombre: 'Zolpidem' });
+  await insertarPastilla(base, { ...pastilla, id: 'p2', nombre: 'Ácido' });
+  await insertarPastilla(base, {
+    ...pastilla,
+    id: 'p3',
+    nombre: 'Borrada',
+    deletedAt: '2026-12-09T11:00:00',
+  });
+  expect((await listarPastillas(base)).map((p) => p.nombre)).toEqual([
+    'Ácido',
+    'Zolpidem',
+  ]);
+});

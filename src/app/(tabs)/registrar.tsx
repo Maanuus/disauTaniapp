@@ -1,3 +1,6 @@
+import { router } from 'expo-router';
+
+import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 
@@ -6,6 +9,7 @@ export default function Registrar() {
     <Screen>
       <Text variant="screenTitle">Registrar</Text>
       <Text color="inkSoft">Aquí se registrará lo del día.</Text>
+      <Button label="Mis pastillas" onPress={() => router.push('/pastillas')} />
     </Screen>
   );
 }

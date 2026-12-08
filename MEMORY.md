@@ -5,10 +5,10 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.7, E1.1 y E1.2 ✅. E1.3 hecha en `story/E1.3-detalle-episodio`
-  (sin commit), falta probarla en emulador. Hace falta build nuevo
+- B0.1–B0.7 y E1.1–E1.3 ✅ (en main). P2.1 en `story/P2.1-pastillas`, sin
+  commit, falta probarla en emulador. Hace falta build nuevo
   (`npm run android`): Nunito, `react-native-svg`, `expo-sqlite`, `expo-crypto`
-  y `@react-native-community/datetimepicker` (E1.3).
+  y `@react-native-community/datetimepicker`.
 - **Datetimepicker** (E1.3): selector nativo para corregir fecha y hora del
   episodio. Solo Android (`selectorFecha.android.ts`); iOS queda en stub.
 
