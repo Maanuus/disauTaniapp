@@ -2,7 +2,7 @@ import * as Crypto from 'expo-crypto';
 import * as Notifications from 'expo-notifications';
 import { Alert, Platform } from 'react-native';
 
-import { obtenerBase } from '@/db/cliente';
+import { obtenerBase, prepararBase } from '@/db/cliente';
 import { nuevaToma } from '@/features/pastillas/logica';
 import {
   listarPastillas,
@@ -122,6 +122,7 @@ export function reconstruirRecordatorios(): Promise<void> {
 
 async function hacerReconstruccion() {
   if (!(await tienePermiso())) return;
+  await prepararBase();
   const ahora = new Date();
   const base = obtenerBase();
   const [pastillas, tomas, programadas] = await Promise.all([
@@ -203,6 +204,8 @@ export async function manejarRespuesta(
     Partial<DatosAviso> | undefined;
   if (!datos?.pastillaId || !datos.programadaPara) return;
   const { pastillaId, programadaPara } = datos as DatosAviso;
+  // Puede correr con la app cerrada: no hay puerta de arranque que abra la base.
+  await prepararBase();
 
   if (respuesta.actionIdentifier === ACCION_TOMADA) {
     await cancelarInsistencia(pastillaId, programadaPara);
