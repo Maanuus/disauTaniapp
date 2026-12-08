@@ -6,6 +6,8 @@ export const DIAS_DE_AVISOS = 2;
 /** Límite de avisos pendientes: iOS admite unos 64. */
 export const MAXIMO_AVISOS = 60;
 export const MINUTOS_POSPONER = 10;
+/** Si no responde el aviso, se repite una vez a estos minutos. */
+export const MINUTOS_INSISTIR = 15;
 export const MAXIMO_POSPOSICIONES = 3;
 
 export type AvisoToma = {
@@ -17,7 +19,7 @@ export type AvisoToma = {
 
 /** Datos que viajan en la notificación y vuelven al tocar una acción. */
 export type DatosAviso = {
-  tipo: 'toma' | 'posponer';
+  tipo: 'toma' | 'posponer' | 'insistencia';
   pastillaId: string;
   programadaPara: string;
   /** Cuántas veces se pospuso (0 en el aviso original). */
@@ -70,6 +72,13 @@ export function proximosAvisos(
   return avisos
     .sort((a, b) => a.programadaPara.localeCompare(b.programadaPara))
     .slice(0, maximo);
+}
+
+/** Hora de la insistencia para una toma: `programadaPara` + MINUTOS_INSISTIR. */
+export function horaInsistencia(programadaPara: string): string {
+  const instante = new Date(programadaPara);
+  instante.setMinutes(instante.getMinutes() + MINUTOS_INSISTIR);
+  return aIsoLocal(instante);
 }
 
 /** Número de la siguiente posposición, o `null` si ya se llegó al máximo. */

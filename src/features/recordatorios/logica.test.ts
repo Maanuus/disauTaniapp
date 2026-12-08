@@ -1,10 +1,19 @@
 import type { Pastilla, Toma } from '@/features/pastillas/esquema';
 
 import {
+  horaInsistencia,
   MAXIMO_POSPOSICIONES,
   proximosAvisos,
   siguientePosposicion,
 } from './logica';
+
+test('la insistencia va 15 minutos después de la toma', () => {
+  expect(horaInsistencia('2026-12-08T20:00:00')).toBe('2026-12-08T20:15:00');
+});
+
+test('la insistencia cruza la medianoche', () => {
+  expect(horaInsistencia('2026-12-08T23:50:00')).toBe('2026-12-09T00:05:00');
+});
 
 const pastilla = (
   id: string,

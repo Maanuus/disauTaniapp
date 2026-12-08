@@ -9,11 +9,16 @@ servir se borra. Nunca datos personales ni claves.
   commit, falta probarla en emulador. Hace falta build nuevo
   (`npm run android`): Nunito, `react-native-svg`, `expo-sqlite`, `expo-crypto`
   y `@react-native-community/datetimepicker`.
-- **P2.3–P2.4** en `story/P2.3-recordatorios-pastillas`, sin commit ni
-  probar en emulador. Nativo: `expo-notifications` y `expo-task-manager`
-  (build nuevo). Plugin `expo-notifications` agregado a `app.json`.
+- **P2.3–P2.4** ✅ (PR #17, en main). Nativo: `expo-notifications` y
+  `expo-task-manager`. Plugin `expo-notifications` en `app.json`.
+- **P2.5** en `story/P2.5-alertas-confiables`, sin commit, sin probar en
+  teléfono. Build nuevo: permiso `SCHEDULE_EXACT_ALARM` en `app.json`.
 - **Posponer no se guarda en la base**: es una notificación programada con
   `data.tipo = 'posponer'`; `reconstruirRecordatorios` la conserva. Límite de 3.
+- **Batería (P2.5):** `expo-battery` NO sirve para saber si la app está
+  excluida de la optimización (solo da el ahorro de energía del sistema).
+  Se muestran los pasos y un botón a `android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS`
+  (`Linking.sendIntent`, sin dependencia). No se detecta el estado.
 - **Datetimepicker** (E1.3): selector nativo para corregir fecha y hora del
   episodio. Solo Android (`selectorFecha.android.ts`); iOS queda en stub.
 

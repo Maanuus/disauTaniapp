@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { StyleSheet } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
@@ -26,6 +27,11 @@ export default function Ajustes() {
       </Touch>
       <Text variant="screenTitle">Ajustes</Text>
       <Text color="inkSoft">Aquí irán la política, el aviso médico y más.</Text>
+      <Button
+        label="Revisar mis alertas"
+        variant="link"
+        onPress={() => router.push('/alertas')}
+      />
     </Screen>
   );
 }
