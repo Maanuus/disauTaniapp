@@ -1,6 +1,12 @@
 import { aIsoLocal } from '@/utils/fechas';
 
-import type { Pastilla, Unidad } from './esquema';
+import type {
+  EstadoRegistro,
+  NuevaToma,
+  Pastilla,
+  Toma,
+  Unidad,
+} from './esquema';
 
 /** Lo que se ve en el formulario; la dosis es texto mientras se escribe. */
 export type BorradorPastilla = {
@@ -104,5 +110,80 @@ export function dePastilla(pastilla: Pastilla): BorradorPastilla {
     unidad: pastilla.unidad,
     horarios: JSON.parse(pastilla.horarios),
     notas: pastilla.notas ?? '',
+  };
+}
+
+export type EstadoToma = 'pendiente' | 'tomada' | 'omitida' | 'perdida';
+
+/** Una toma del día: un horario de una pastilla, con su estado calculado. */
+export type FilaToma = {
+  pastillaId: string;
+  nombre: string;
+  dosis: string;
+  programadaPara: string;
+  hora: string;
+  /** Id de la fila guardada, o null si todavía no se respondió. */
+  tomaId: string | null;
+  estado: EstadoToma;
+  /** Hora en que se marcó, solo si hay registro. */
+  registradaEn: string | null;
+};
+
+/** Toma pendiente o perdida, según la hora; las respondidas siguen su estado. */
+export function tomasDelDia(
+  pastillas: Pastilla[],
+  registros: Toma[],
+  ahora: Date,
+): FilaToma[] {
+  const ahoraIso = aIsoLocal(ahora);
+  const dia = ahoraIso.slice(0, 10);
+  const porClave = new Map(
+    registros.map((r) => [`${r.pastillaId}|${r.programadaPara}`, r]),
+  );
+  const filas: FilaToma[] = [];
+  for (const pastilla of pastillas) {
+    for (const hora of JSON.parse(pastilla.horarios) as string[]) {
+      const programadaPara = `${dia}T${hora}:00`;
+      const registro = porClave.get(`${pastilla.id}|${programadaPara}`);
+      filas.push({
+        pastillaId: pastilla.id,
+        nombre: pastilla.nombre,
+        dosis: `${String(pastilla.dosis).replace('.', ',')} ${pastilla.unidad}`,
+        programadaPara,
+        hora,
+        tomaId: registro?.id ?? null,
+        estado: registro
+          ? registro.estado
+          : programadaPara < ahoraIso
+            ? 'perdida'
+            : 'pendiente',
+        registradaEn: registro?.registradaEn ?? null,
+      });
+    }
+  }
+  return filas.sort(
+    (a, b) =>
+      a.programadaPara.localeCompare(b.programadaPara) ||
+      a.nombre.localeCompare(b.nombre, 'es'),
+  );
+}
+
+/** Registro nuevo de una toma respondida ahora. */
+export function nuevaToma(
+  pastillaId: string,
+  programadaPara: string,
+  estado: EstadoRegistro,
+  id: string,
+  ahora: Date,
+): NuevaToma {
+  const iso = aIsoLocal(ahora);
+  return {
+    id,
+    pastillaId,
+    programadaPara,
+    estado,
+    registradaEn: iso,
+    createdAt: iso,
+    updatedAt: iso,
   };
 }

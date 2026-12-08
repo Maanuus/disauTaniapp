@@ -5,8 +5,11 @@ import {
   actualizarPastilla,
   borrarPastilla,
   insertarPastilla,
+  insertarToma,
   listarPastillas,
+  listarTomasDelDia,
   obtenerPastilla,
+  quitarToma,
 } from './repositorio';
 
 const pastilla: NuevaPastilla = {
@@ -70,4 +73,26 @@ test('listarPastillas ordena por nombre y deja fuera las borradas', async () => 
     'Ácido',
     'Zolpidem',
   ]);
+});
+
+test('listarTomasDelDia trae solo las tomas de ese día, y quitarToma las borra', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, pastilla);
+  const toma = (id: string, programadaPara: string) => ({
+    id,
+    pastillaId: 'p1',
+    programadaPara,
+    estado: 'tomada' as const,
+    registradaEn: programadaPara,
+    createdAt: programadaPara,
+    updatedAt: programadaPara,
+  });
+  await insertarToma(base, toma('t1', '2026-12-08T08:00:00'));
+  await insertarToma(base, toma('t2', '2026-12-09T08:00:00'));
+
+  const delDia = await listarTomasDelDia(base, '2026-12-08');
+  expect(delDia.map((t) => t.id)).toEqual(['t1']);
+
+  await quitarToma(base, 't1');
+  expect(await listarTomasDelDia(base, '2026-12-08')).toEqual([]);
 });

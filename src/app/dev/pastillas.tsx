@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/Text';
 import { FormularioPastilla } from '@/features/pastillas/FormularioPastilla';
 import { ListaPastillas } from '@/features/pastillas/ListaPastillas';
+import { TarjetaPastillasHoy } from '@/features/pastillas/TarjetaPastillasHoy';
 import { borradorVacio } from '@/features/pastillas/logica';
 import { colors, layout, space } from '@/theme';
 
@@ -33,6 +34,43 @@ export default function CatalogoPastillas() {
         onElegir={() => {}}
       />
       <ListaPastillas filas={[]} onElegir={() => {}} />
+
+      <Text variant="section">Pastillas de hoy</Text>
+      <TarjetaPastillasHoy
+        filas={[
+          {
+            pastillaId: '1',
+            nombre: 'Fludrocortisona',
+            dosis: '0,1 mg',
+            programadaPara: '2026-12-08T08:00:00',
+            hora: '08:00',
+            tomaId: 't1',
+            estado: 'tomada',
+            registradaEn: '2026-12-08T08:12:00',
+          },
+          {
+            pastillaId: '1',
+            nombre: 'Fludrocortisona',
+            dosis: '0,1 mg',
+            programadaPara: '2026-12-08T20:00:00',
+            hora: '20:00',
+            tomaId: null,
+            estado: 'pendiente',
+            registradaEn: null,
+          },
+          {
+            pastillaId: '2',
+            nombre: 'Ibuprofeno',
+            dosis: '400 mg',
+            programadaPara: '2026-12-08T14:00:00',
+            hora: '14:00',
+            tomaId: null,
+            estado: 'perdida',
+            registradaEn: null,
+          },
+        ]}
+        alMarcar={() => {}}
+      />
 
       <Text variant="section">Formulario vacío</Text>
       <FormularioPastilla inicial={borradorVacio()} onGuardar={() => {}} />

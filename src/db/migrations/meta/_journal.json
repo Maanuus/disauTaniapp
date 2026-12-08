@@ -22,6 +22,13 @@
       "when": 1796753199048,
       "tag": "0002_pastillas",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796764472863,
+      "tag": "0003_tomas",
+      "breakpoints": true
     }
   ]
 }
