@@ -1,12 +1,13 @@
-import { StyleSheet, View } from 'react-native';
+import { ImageBackground, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
-import { Carita } from '@/components/Carita';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
 import { colors, corner, radius, sizes, space } from '@/theme';
 
 import type { TipoEpisodio } from './esquema';
+
+const ilustracion = require('@/assets/images/persona-recostada.webp');
 
 type Props = { alTocar: (tipo: TipoEpisodio) => void };
 
@@ -20,13 +21,18 @@ export function BotonEpisodio({ alTocar }: Props) {
         onPress={() => alTocar('desmayo')}
         style={[styles.card, corner]}
       >
-        <Carita size={72} />
-        <View style={styles.text}>
-          <Text variant="episode">Me desmayé</Text>
-          <Text variant="label" color="alertInk">
+        <ImageBackground
+          source={ilustracion}
+          resizeMode="cover"
+          style={styles.fondo}
+        >
+          <Text variant="episode" style={styles.texto}>
+            Me desmayé
+          </Text>
+          <Text variant="label" color="alertInk" style={styles.texto}>
             Un toque y queda guardado
           </Text>
-        </View>
+        </ImageBackground>
       </Touch>
       <Button
         label="Casi me desmayo"
@@ -41,14 +47,16 @@ export function BotonEpisodio({ alTocar }: Props) {
 const styles = StyleSheet.create({
   wrap: { gap: space.xs },
   card: {
-    minHeight: sizes.episodeButton,
     backgroundColor: colors.alert,
     borderRadius: radius.episode,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space.lg,
-    padding: space.xl,
+    overflow: 'hidden',
   },
-  text: { flex: 1, gap: space.xs },
+  fondo: {
+    minHeight: sizes.episodeButton,
+    padding: space.xl,
+    gap: space.xs,
+  },
+  // La figura ocupa la izquierda y abajo: el texto va arriba a la derecha.
+  texto: { textAlign: 'right' },
   link: { alignSelf: 'center' },
 });
