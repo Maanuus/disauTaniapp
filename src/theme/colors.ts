@@ -15,6 +15,10 @@ export const colors = {
   inkMuted: '#6B8C89',
   line: '#E1ECE9',
   alert: '#FFC2C7',
+  /** Cara de la carita (decorativo, nunca texto). */
+  alertSoft: '#FFE3E5',
+  /** Mejillas de la carita y la pastilla (decorativo). */
+  alertCheek: '#FF9AA5',
   alertInk: '#5B1A24',
   warning: '#FFF1DB',
   warningInk: '#8A4B00',
@@ -49,4 +53,6 @@ export const nonTextPairs: readonly Pair[] = [
   ['mintStrong', 'mint'],
   ['inkMuted', 'surface'],
   ['inkMuted', 'bg'],
+  ['alertInk', 'alertSoft'],
+  ['alertInk', 'alert'],
 ];

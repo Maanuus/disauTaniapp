@@ -5,8 +5,8 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.3 ✅. Siguiente: B0.4. Tras B0.3 hace falta build nuevo
-  (`npm run android`) para ver Nunito en el emulador.
+- B0.1–B0.4 ✅. Siguiente: B0.5. Tras B0.3 y B0.4 hace falta build nuevo
+  (`npm run android`): Nunito y `react-native-svg` (nativa).
 
 ## Decisiones (y por qué)
 
@@ -27,6 +27,8 @@ servir se borra. Nunca datos personales ni claves.
 - **Nunito** (`@expo-google-fonts/nunito`) incrustada con el plugin de
   expo-font (sin espera al abrir); en web, `useFonts` (`fonts.web.ts`).
   Se usa como familia `Nunito` + `fontWeight`, igual en las 3 plataformas.
+- **`react-native-svg`** para carita y pastilla (curvas limpias, igual que
+  la v1). Pastilla en menta/blanca: el rosa queda solo para episodio.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas

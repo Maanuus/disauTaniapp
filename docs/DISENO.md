@@ -42,6 +42,7 @@ están ahí mismo (`textPairs`, `nonTextPairs`) y un test exige su contraste.
 | `inkMuted` | `#6B8C89` | Íconos inactivos, deshabilitado |
 | `line` | `#E1ECE9` | Separadores dentro de tarjetas |
 | `alert` | `#FFC2C7` | Botón de episodio |
+| `alertSoft` / `alertCheek` | `#FFE3E5` / `#FF9AA5` | Cara y mejillas de la carita (decorativo, nunca texto) |
 | `alertInk` | `#5B1A24` | Texto sobre rosa |
 | `warning` / `warningInk` | `#FFF1DB` / `#8A4B00` | Avisos suaves (atrasada, stock bajo) |
 
