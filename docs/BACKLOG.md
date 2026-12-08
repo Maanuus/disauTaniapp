@@ -91,6 +91,26 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 
 Ideas que **no se hacen** hasta cerrar lo anterior.
 
+### Épica 7 — Pulso desde el reloj (Health Connect)
+
+Ella tiene un reloj y no lo usa; ver su pulso junto a los episodios es la
+razón para empezar a usarlo. Solo **lectura** desde Health Connect (local,
+en el teléfono); nada sale del dispositivo.
+
+| ID | Como usuaria quiero… | Entregable | Estado |
+|---|---|---|---|
+| W7.0 | (dev) saber si su reloj sirve | Modelo confirmado: escribe pulso en Health Connect y cada cuánto lo mide | ⏳ |
+| W7.1 | …conectar mi reloj | Permisos de Health Connect con pantalla que explica por qué (build nuevo) | ⏳ |
+| W7.2 | …ver mi pulso alrededor de un episodio | Gráfico de los 30 min antes y después en el detalle del episodio | ⏳ |
+| W7.3 | …ver mi pulso en reposo y sueño en el tiempo | Tendencia en Reportes | ⏳ |
+| W7.4 | …que mi médico lo vea | Pulso alrededor de episodios en el PDF | ⏳ |
+
+Notas: la frecuencia de medición depende del reloj (a menudo cada varios
+minutos en segundo plano). La presión arterial del reloj no se considera.
+Una app propia en el reloj (Wear OS, Kotlin) sería un proyecto aparte.
+
+### Otras ideas
+
 - Modo oscuro.
 - Sincronizar controles con el calendario del teléfono.
 - Pruebas e2e con Maestro.

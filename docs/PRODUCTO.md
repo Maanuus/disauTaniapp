@@ -17,7 +17,9 @@ Menos toques, textos grandes, cero fricción.
 
 Multiusuario, sincronización, compartir datos con terceros, servidor,
 cuentas, tiendas de aplicaciones (se distribuye por build interno),
-relojes inteligentes, y cualquier recomendación médica o diagnóstico. La
+y cualquier recomendación médica o diagnóstico. El reloj inteligente queda
+para después del MVP y solo para **leer** el pulso desde Health Connect
+(Épica 7 del backlog). La
 app **registra y recuerda**, no aconseja. Debe mostrar el aviso "Esta app no
 reemplaza la atención médica".
 
