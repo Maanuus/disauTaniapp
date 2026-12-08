@@ -1,5 +1,5 @@
 /** Cuánto dura un aviso en pantalla. */
-export const TOAST_DURATION_MS = 5000;
+export const TOAST_DURATION_MS = 10000;
 
 export type Toast = {
   /** Cambia con cada aviso nuevo, para distinguirlo del anterior. */

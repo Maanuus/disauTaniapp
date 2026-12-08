@@ -56,7 +56,7 @@ export default function ComponentsCatalog() {
 
       <Section title="Aviso">
         <ListCard>
-          <Item name="Con Deshacer" detail="Se va solo a los 5 s">
+          <Item name="Con Deshacer" detail="Se va solo a los 10 s">
             <Button
               label="Mostrar"
               onPress={() =>

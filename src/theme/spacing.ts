@@ -29,6 +29,11 @@ export const sizes = {
   episodeButton: 140,
   /** Alto de la barra de progreso. */
   progress: 10,
+  /** Alto de la barra de pestañas, sin el margen inferior seguro. */
+  tabBar: 72,
+  /** Píldora que marca la pestaña activa. */
+  tabPillWidth: 64,
+  tabPillHeight: 32,
   icon: 24,
   iconEpisode: 28,
   iconStroke: 2,

@@ -8,7 +8,9 @@ import {
 } from 'lucide-react-native';
 import { StyleSheet, View, type ColorValue } from 'react-native';
 
-import { colors, font, radius, sizes, space } from '@/theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { colors, radius, sizes, space, tabLabel } from '@/theme';
 
 /** Ícono de pestaña: la activa lleva una píldora menta detrás. */
 function tabIcon(Icon: LucideIcon) {
@@ -28,14 +30,22 @@ function tabIcon(Icon: LucideIcon) {
 }
 
 export default function TabsLayout() {
+  const insets = useSafeAreaInsets();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.teal,
         tabBarInactiveTintColor: colors.inkSoft,
-        tabBarStyle: styles.bar,
-        tabBarLabelStyle: styles.label,
+        tabBarStyle: [
+          styles.bar,
+          // El margen inferior seguro se suma: la barra no queda bajo los gestos.
+          {
+            height: sizes.tabBar + insets.bottom,
+            paddingBottom: insets.bottom + space.sm,
+          },
+        ],
+        tabBarLabelStyle: tabLabel,
       }}
     >
       <Tabs.Screen
@@ -60,17 +70,14 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   bar: {
-    height: sizes.row,
     paddingTop: space.sm,
-    paddingBottom: space.sm,
     backgroundColor: colors.surface,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: colors.line,
   },
-  label: { ...font.semibold, fontSize: 14 },
   pill: {
-    width: 64,
-    height: 32,
+    width: sizes.tabPillWidth,
+    height: sizes.tabPillHeight,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',

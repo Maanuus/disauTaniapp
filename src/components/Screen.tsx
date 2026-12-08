@@ -1,27 +1,18 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, layout } from '@/theme';
 
-type Props = {
-  children: React.ReactNode;
-  /** Con scroll por defecto; sin él, el contenido llena la pantalla. */
-  scroll?: boolean;
-};
-
-/** Fondo, padding de pantalla y margen superior seguro. */
-export function Screen({ children, scroll = true }: Props) {
+/** Fondo, scroll, padding de pantalla y margen superior seguro. */
+export function Screen({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
-  const padding = { paddingTop: insets.top + layout.screenPadding };
-  if (!scroll) {
-    return (
-      <View style={[styles.screen, styles.content, padding]}>{children}</View>
-    );
-  }
   return (
     <ScrollView
       style={styles.screen}
-      contentContainerStyle={[styles.content, padding]}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: insets.top + layout.screenPadding },
+      ]}
     >
       {children}
     </ScrollView>
