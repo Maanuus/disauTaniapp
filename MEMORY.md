@@ -6,7 +6,8 @@ servir se borra. Nunca datos personales ni claves.
 ## Estado
 
 - B0.1 ✅: Expo SDK 58 (plantilla default sin ejemplos), `npm run check`.
-  Siguiente: B0.2 (entorno Android).
+- B0.2 ✅: development build abre en el emulador Pixel_10 con recarga en
+  caliente. Siguiente: B0.3 (tema Menta pulida).
 
 ## Decisiones (y por qué)
 
@@ -29,6 +30,10 @@ servir se borra. Nunca datos personales ni claves.
   No se actualizan solas: volver a bajarlas al cambiar de SDK. `DISENO.md`
   manda sobre sus ejemplos con estilo iOS; decir que no a `agents:setup`.
 
+- **`expo-dev-client` (B0.2):** development build propio en vez de Expo Go,
+  porque SQLCipher y las notificaciones confiables necesitan código nativo.
+  Builds locales con `npx expo run:android`, sin EAS (nada sale del PC).
+
 - **Fechas en hora local del dispositivo**, mostradas como día/mes/año
   (`dd/mm/aaaa`, ej. 08/12/2026). Nunca UTC en pantalla; la lógica de fechas va en funciones
   puras con test.
@@ -38,6 +43,18 @@ servir se borra. Nunca datos personales ni claves.
 - TS 6 no carga tipos globales solo: `types: ["jest"]` en `tsconfig.json`.
   Si falta un tipo global (p. ej. `node`), agregarlo ahí.
 - Prettier ignora `*.md` a propósito: los docs se escriben a mano.
+- **Entorno Android:** SDK en `D:\Android\Sdk`, AVD en `D:\Android\Avd`,
+  JDK 17 (Microsoft) en `JAVA_HOME`. El JBR de Android Studio es 25: no usarlo.
+  Terminales abiertas antes de definir variables no las ven: abrir una nueva.
+- **Ruta larga en Windows:** con CMake 3.22.1, ninja falla con "Filename
+  longer than 260 characters" (la ruta lleva el proyecto dos veces: mover el
+  proyecto no alcanza, `subst` tampoco). Arreglo: `LongPathsEnabled` (ya
+  activo) + CMake 3.31.6 en `D:\Android\Sdk\cmake` +
+  `android.cmakeVersion=3.31.6` en el `gradle.properties` de Gradle home.
+- `sdkmanager` ahora delega en "Android CLI", que manda métricas: usar
+  `--no-metrics` o bajar paquetes del repositorio de Google a mano.
+- **Primer `npm run android`:** abrir el emulador antes (si no, Expo intenta
+  abrirlo y falla). La app necesita Metro (`npm start`) corriendo.
 
 Heredadas de la v1:
 
