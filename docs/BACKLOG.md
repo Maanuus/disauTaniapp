@@ -20,7 +20,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | B0.3 | Tema Menta pulida + Nunito | `theme.ts` con test de contraste, visible en `/dev` | ✅ |
 | B0.4 | Carita y pastilla sonriente | Ambas en `/dev` | ✅ |
 | B0.5 | Componentes base (Screen, Text, Button, lista en tarjeta, Toast) | `/dev/componentes` | ✅ |
-| B0.6 | Pestañas Hoy · Registrar · Calendario · Reportes + Ajustes | Navegación vacía en el emulador | ⏳ |
+| B0.6 | Pestañas Hoy · Registrar · Calendario · Reportes + Ajustes | Navegación vacía en el emulador | ✅ |
 | B0.7 | Base local con una tabla y migraciones | Test que guarda y lee un registro | ⏳ |
 
 ## Épica 1 — Episodio
