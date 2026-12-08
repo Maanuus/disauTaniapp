@@ -46,6 +46,10 @@ servir se borra. Nunca datos personales ni claves.
   `utils/toast.ts`) sigue con nombres en inglés hasta que se renombre.
 - **`expo-crypto`** (E1.1) para `randomUUID` (nativa, mismo build pendiente).
   "Deshacer" borra la fila de verdad; el resto sigue con borrado suave.
+- **Botón de episodio con ilustración** (no carita): imagen
+  `assets/images/persona-recostada.webp` como fondo de la tarjeta (se probó
+  un calco en SVG y se veía peor). Es una imagen, así que un modo oscuro
+  pedirá otra versión. Se retiró `Carita.tsx`.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas

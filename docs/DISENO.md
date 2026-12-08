@@ -42,7 +42,7 @@ están ahí mismo (`textPairs`, `nonTextPairs`) y un test exige su contraste.
 | `inkMuted` | `#6B8C89` | Íconos inactivos, deshabilitado |
 | `line` | `#E1ECE9` | Separadores dentro de tarjetas |
 | `alert` | `#FFC2C7` | Botón de episodio |
-| `alertSoft` / `alertCheek` | `#FFE3E5` / `#FF9AA5` | Cara y mejillas de la carita (decorativo, nunca texto) |
+| `alertSoft` / `alertCheek` | `#FFE3E5` / `#FF9AA5` | Tonos suaves de rosa para dibujos, como las mejillas de la pastilla (decorativo, nunca texto) |
 | `alertInk` | `#5B1A24` | Texto sobre rosa |
 | `warning` / `warningInk` | `#FFF1DB` / `#8A4B00` | Avisos suaves (atrasada, stock bajo) |
 
@@ -78,14 +78,16 @@ sistema.
 - Radios: botón de episodio 32, tarjetas 24, botones 18, chips/pastillas 999.
   Todo radio que no sea cápsula lleva `corner` (esquinas continuas en iOS).
 - Zonas táctiles mínimo 48 × 48 (filas de lista 72 de alto). El botón de
-  episodio mide al menos 140 de alto.
+  episodio mide al menos 210 de alto.
 - Íconos Lucide, trazo 2, 24 px (28 en el botón de episodio), color `teal`.
 
 ## Patrones
 
-- **Botón de episodio:** tarjeta `alert` a todo el ancho con la carita y
-  "Me desmayé · Un toque y queda guardado". Debajo, "Casi me desmayo" como
-  enlace subrayado en `alertInk`.
+- **Botón de episodio:** tarjeta `alert` a todo el ancho, con la ilustración
+  de una persona recostada de fondo (`assets/images/persona-recostada.webp`,
+  una imagen: sus colores no salen del tema) y "Me desmayé · Un toque y queda
+  guardado" arriba a la derecha, sobre el espacio libre. Debajo, "Casi me
+  desmayo" como enlace subrayado en `alertInk`.
 - **Lista en tarjeta:** `surface`, radio 24, filas de 72 con separador `line`.
   Nombre en `ink` negrita, detalle en `inkSoft` (hora · dosis).
 - **Acción suave:** botón `mint` con texto `ink`. Si es urgente (atrasada),
