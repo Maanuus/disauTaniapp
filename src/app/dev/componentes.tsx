@@ -1,0 +1,123 @@
+import { Link } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
+
+import { Button, DoneLabel } from '@/components/Button';
+import { ListCard } from '@/components/ListCard';
+import { PastillaSonriente } from '@/components/PastillaSonriente';
+import { Screen } from '@/components/Screen';
+import { Text } from '@/components/Text';
+import { useToast } from '@/components/Toast';
+import { layout, space } from '@/theme';
+
+/** Catálogo de componentes base, con datos de ejemplo. */
+export default function ComponentsCatalog() {
+  const showToast = useToast();
+  const noop = () => {};
+
+  return (
+    <Screen>
+      <Text variant="screenTitle">Componentes</Text>
+      <Link href="/dev" style={styles.link}>
+        <Text variant="label" color="teal">
+          ← Tema
+        </Text>
+      </Link>
+
+      <Section title="Botones">
+        <ListCard>
+          <Item name="Suave" detail="Acción normal">
+            <Button label="+250" onPress={noop} />
+          </Item>
+          <Item name="Urgente" detail="Algo atrasado">
+            <Button label="Tomar" variant="urgent" onPress={noop} />
+          </Item>
+          <Item name="Enlace" detail="Acción secundaria">
+            <Button label="Casi me desmayo" variant="link" onPress={noop} />
+          </Item>
+          <Item name="Hecho" detail="Resultado, sin botón">
+            <DoneLabel label="Tomada" />
+          </Item>
+        </ListCard>
+      </Section>
+
+      <Section title="Lista en tarjeta">
+        <ListCard>
+          <Item name="Propranolol" detail="08:00 · 10 mg">
+            <PastillaSonriente size={40} />
+          </Item>
+          <Item name="Fludrocortisona" detail="14:00 · 0,1 mg">
+            <PastillaSonriente size={40} />
+          </Item>
+          <Item name="Magnesio" detail="21:00 · 300 mg">
+            <PastillaSonriente size={40} />
+          </Item>
+        </ListCard>
+      </Section>
+
+      <Section title="Aviso">
+        <ListCard>
+          <Item name="Con Deshacer" detail="Se va solo a los 5 s">
+            <Button
+              label="Mostrar"
+              onPress={() =>
+                showToast({
+                  message: 'Episodio registrado a las 14:32',
+                  actionLabel: 'Deshacer',
+                  onAction: () => showToast({ message: 'Episodio deshecho' }),
+                })
+              }
+            />
+          </Item>
+          <Item name="Sin acción" detail="Uno nuevo reemplaza al anterior">
+            <Button
+              label="Mostrar"
+              onPress={() => showToast({ message: 'Pastilla guardada' })}
+            />
+          </Item>
+        </ListCard>
+      </Section>
+    </Screen>
+  );
+}
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <View style={styles.section}>
+      <Text variant="section">{title}</Text>
+      {children}
+    </View>
+  );
+}
+
+/** Fila con nombre y detalle a la izquierda y el elemento a la derecha. */
+function Item({
+  name,
+  detail,
+  children,
+}: {
+  name: string;
+  detail: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <View style={styles.itemText}>
+        <Text variant="value">{name}</Text>
+        <Text variant="label">{detail}</Text>
+      </View>
+      {children}
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  section: { marginTop: layout.sectionGap - layout.blockGap, gap: space.sm },
+  itemText: { flex: 1, gap: space.xs },
+  link: { alignSelf: 'flex-start' },
+});

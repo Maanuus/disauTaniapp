@@ -5,7 +5,7 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.4 ✅. Siguiente: B0.5. Tras B0.3 y B0.4 hace falta build nuevo
+- B0.1–B0.6 ✅. Siguiente: B0.7. Tras B0.3 y B0.4 hace falta build nuevo
   (`npm run android`): Nunito y `react-native-svg` (nativa).
 
 ## Decisiones (y por qué)
@@ -29,6 +29,9 @@ servir se borra. Nunca datos personales ni claves.
   Se usa como familia `Nunito` + `fontWeight`, igual en las 3 plataformas.
 - **`react-native-svg`** para carita y pastilla (curvas limpias, igual que
   la v1). Pastilla en menta/blanca: el rosa queda solo para episodio.
+- **`lucide-react-native`** para los íconos (solo JS sobre `react-native-svg`,
+  sin build nuevo). Pestañas: `Tabs` de Expo Router con `screenOptions`
+  (píldora menta en el ícono activo), sin barra a medida.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas
