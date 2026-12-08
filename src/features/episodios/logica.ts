@@ -6,14 +6,14 @@ import {
 } from '@/utils/fechas';
 import { TOAST_DURATION_MS } from '@/utils/toast';
 
-import type { Episodio, TipoEpisodio } from './esquema';
+import type { Episodio, NuevoEpisodio, TipoEpisodio } from './esquema';
 
 /** Episodio recién guardado: la fila lista para insertar. */
 export function nuevoEpisodio(
   tipo: TipoEpisodio,
   id: string,
   ahora: Date,
-): Episodio {
+): NuevoEpisodio {
   const iso = aIsoLocal(ahora);
   return {
     id,
@@ -60,7 +60,7 @@ export type DiaDeEpisodios = {
 
 /** Agrupa por día, lo más nuevo primero: "Desmayo · 14:32". */
 export function agruparPorDia(
-  lista: Episodio[],
+  lista: Pick<Episodio, 'id' | 'tipo' | 'ocurridoEn'>[],
   ahora: Date,
 ): DiaDeEpisodios[] {
   const dias: DiaDeEpisodios[] = [];

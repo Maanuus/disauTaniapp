@@ -29,7 +29,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 |---|---|---|---|
 | E1.1 | …registrar un episodio con un toque desde Hoy | Toque → guardado → aviso con "Deshacer" | ✅ |
 | E1.2 | …ver mis episodios | Lista por fecha | ✅ |
-| E1.3 | …completar los detalles después | Detalle editable, todo opcional, borrado suave | ⏳ |
+| E1.3 | …completar los detalles después | Detalle editable, todo opcional, borrado suave | ✅ |
 
 ## Épica 2 — Pastillas y recordatorios
 

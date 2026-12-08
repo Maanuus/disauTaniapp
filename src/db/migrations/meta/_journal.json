@@ -8,6 +8,13 @@
       "when": 1796740228741,
       "tag": "0000_episodios",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796749066709,
+      "tag": "0001_detalles_episodio",
+      "breakpoints": true
     }
   ]
 }

@@ -5,8 +5,12 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1–B0.7 y E1.1 ✅. Siguiente: E1.2. Hace falta build nuevo
-  (`npm run android`): Nunito, `react-native-svg`, `expo-sqlite` y `expo-crypto`.
+- B0.1–B0.7, E1.1 y E1.2 ✅. E1.3 hecha en `story/E1.3-detalle-episodio`
+  (sin commit), falta probarla en emulador. Hace falta build nuevo
+  (`npm run android`): Nunito, `react-native-svg`, `expo-sqlite`, `expo-crypto`
+  y `@react-native-community/datetimepicker` (E1.3).
+- **Datetimepicker** (E1.3): selector nativo para corregir fecha y hora del
+  episodio. Solo Android (`selectorFecha.android.ts`); iOS queda en stub.
 
 ## Decisiones (y por qué)
 
