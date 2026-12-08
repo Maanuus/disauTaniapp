@@ -29,6 +29,10 @@ servir se borra. Nunca datos personales ni claves.
   No se actualizan solas: volver a bajarlas al cambiar de SDK. `DISENO.md`
   manda sobre sus ejemplos con estilo iOS; decir que no a `agents:setup`.
 
+- **Fechas en hora local del dispositivo**, mostradas como día/mes/año
+  (`d/m/aaaa`). Nunca UTC en pantalla; la lógica de fechas va en funciones
+  puras con test.
+
 ## Trampas conocidas
 
 - TS 6 no carga tipos globales solo: `types: ["jest"]` en `tsconfig.json`.
