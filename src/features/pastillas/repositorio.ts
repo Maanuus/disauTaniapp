@@ -1,8 +1,14 @@
-import { eq, isNull } from 'drizzle-orm';
+import { eq, isNull, like } from 'drizzle-orm';
 
 import type { Base } from '@/db/cliente';
 
-import { pastillas, type NuevaPastilla, type Pastilla } from './esquema';
+import {
+  pastillas,
+  tomas,
+  type NuevaPastilla,
+  type NuevaToma,
+  type Pastilla,
+} from './esquema';
 import type { CambiosPastilla } from './logica';
 
 export async function insertarPastilla(base: Base, pastilla: NuevaPastilla) {
@@ -40,4 +46,21 @@ export async function listarPastillas(base: Base): Promise<Pastilla[]> {
     .from(pastillas)
     .where(isNull(pastillas.deletedAt));
   return filas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+export async function insertarToma(base: Base, toma: NuevaToma) {
+  await base.insert(tomas).values(toma);
+}
+
+/** Quita un registro de toma: sirve para "Deshacer". */
+export async function quitarToma(base: Base, id: string) {
+  await base.delete(tomas).where(eq(tomas.id, id));
+}
+
+/** Tomas respondidas del día `AAAA-MM-DD`. */
+export function listarTomasDelDia(base: Base, dia: string) {
+  return base
+    .select()
+    .from(tomas)
+    .where(like(tomas.programadaPara, `${dia}%`));
 }
