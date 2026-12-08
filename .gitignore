@@ -25,6 +25,7 @@ expo-env.d.ts
 *.p12
 *.mobileprovision
 .claude/settings.local.json
+CLAUDE.local.md
 
 # OS / editors
 .DS_Store
