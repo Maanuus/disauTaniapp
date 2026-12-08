@@ -58,3 +58,13 @@ cero; la v1 (`../disauTaniapp`) es solo referencia de lectura.
 - `npm test`: solo Jest. `npm run format`: ordena el formato.
 - `npx expo install <paquete>`: instalar dependencias (versión compatible
   con el SDK). Si las deja en `dependencies` y son de desarrollo, moverlas.
+
+## Modelos
+
+- **Opus 5.5 para pensar:** acordar el entregable de una historia, diseño,
+  decisiones de producto y depurar problemas difíciles.
+- **Sonnet 5.5 o Haiku 5.5 para ejecutar:** escribir código y tests, aplicar
+  formato, tareas mecánicas y subagentes de búsqueda o lectura. Son más
+  rápidos y baratos.
+- Si una tarea de ejecución se complica (varios intentos fallidos o una
+  decisión de diseño), volver a Opus en vez de insistir.
