@@ -1,7 +1,8 @@
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Settings } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
@@ -30,11 +31,17 @@ export default function Hoy() {
         </Link>
       </View>
       <BotonEpisodio alTocar={registrar} />
+      <Button
+        label="Ver mis episodios"
+        onPress={() => router.push('/episodios')}
+        style={styles.verEpisodios}
+      />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  verEpisodios: { alignSelf: 'flex-start' },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,4 +1,4 @@
-import { aIsoLocal, formatearHora } from './fechas';
+import { aIsoLocal, desdeIsoLocal, formatearHora, tituloDia } from './fechas';
 
 const fecha = new Date(2026, 11, 8, 4, 2, 5); // 8 dic 2026, 04:02:05 local
 
@@ -8,4 +8,18 @@ test('aIsoLocal usa la hora local con ceros a la izquierda', () => {
 
 test('formatearHora muestra horas y minutos', () => {
   expect(formatearHora(fecha)).toBe('04:02');
+});
+
+test('desdeIsoLocal es la inversa de aIsoLocal', () => {
+  expect(aIsoLocal(desdeIsoLocal('2026-12-08T04:02:05'))).toBe(
+    '2026-12-08T04:02:05',
+  );
+});
+
+test('tituloDia: Hoy, Ayer y el resto con día de la semana', () => {
+  const ahora = new Date(2026, 11, 8, 0, 5);
+  expect(tituloDia(new Date(2026, 11, 8, 23, 59), ahora)).toBe('Hoy');
+  expect(tituloDia(new Date(2026, 11, 7, 23, 59), ahora)).toBe('Ayer');
+  expect(tituloDia(new Date(2026, 11, 6), ahora)).toBe('Domingo 6/12');
+  expect(tituloDia(new Date(2026, 10, 30), ahora)).toBe('Lunes 30/11');
 });

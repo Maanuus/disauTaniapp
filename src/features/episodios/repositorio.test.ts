@@ -1,7 +1,11 @@
 import { abrirBaseDePrueba } from '@/db/pruebas';
 
 import { nuevoEpisodio } from './logica';
-import { insertarEpisodio, quitarEpisodio } from './repositorio';
+import {
+  insertarEpisodio,
+  listarEpisodios,
+  quitarEpisodio,
+} from './repositorio';
 import { episodios } from './esquema';
 
 const episodio = nuevoEpisodio(
@@ -24,4 +28,20 @@ test('quitarEpisodio borra solo ese episodio', async () => {
   expect((await base.select().from(episodios)).map((e) => e.id)).toEqual([
     'b2',
   ]);
+});
+
+test('listarEpisodios deja fuera los borrados y ordena lo nuevo primero', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarEpisodio(base, episodio);
+  await insertarEpisodio(base, {
+    ...episodio,
+    id: 'b2',
+    ocurridoEn: '2026-12-09T10:00:00',
+  });
+  await insertarEpisodio(base, {
+    ...episodio,
+    id: 'c3',
+    deletedAt: '2026-12-09T11:00:00',
+  });
+  expect((await listarEpisodios(base)).map((e) => e.id)).toEqual(['b2', 'a1']);
 });
