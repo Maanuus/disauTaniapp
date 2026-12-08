@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import * as Crypto from 'expo-crypto';
 import { useCallback, useRef } from 'react';
 
@@ -31,9 +32,12 @@ export function useRegistrarEpisodio() {
       };
       const mostrarGuardado = ({ id, tipo, hora }: UltimoEpisodio) =>
         mostrar({
-          message: mensajeGuardado(tipo, hora),
+          message: mensajeGuardado(hora),
           actionLabel: 'Deshacer',
           onAction: () => deshacer(id),
+          secondaryLabel: 'Detalles',
+          onSecondary: () =>
+            router.push({ pathname: '/episodios/[id]', params: { id } }),
         });
 
       const ahora = new Date();

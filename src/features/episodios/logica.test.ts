@@ -20,13 +20,8 @@ test('nuevoEpisodio guarda la hora local y no queda borrado', () => {
   });
 });
 
-test('mensajeGuardado nombra el tipo y la hora', () => {
-  expect(mensajeGuardado('desmayo', hora)).toBe(
-    'Desmayo registrado a las 14:32',
-  );
-  expect(mensajeGuardado('casiDesmayo', hora)).toBe(
-    'Casi desmayo registrado a las 14:32',
-  );
+test('mensajeGuardado da la hora corta', () => {
+  expect(mensajeGuardado(hora)).toBe('Registrado a las 14:32');
 });
 
 test('esToqueRepetido ignora el mismo tipo dentro de los 10 s', () => {

@@ -28,9 +28,9 @@ export function nuevoEpisodio(
 const nombreTipo = (tipo: TipoEpisodio) =>
   tipo === 'desmayo' ? 'Desmayo' : 'Casi desmayo';
 
-/** Texto del aviso: "Desmayo registrado a las 14:32". */
-export function mensajeGuardado(tipo: TipoEpisodio, hora: Date): string {
-  return `${nombreTipo(tipo)} registrado a las ${formatearHora(hora)}`;
+/** Texto corto del aviso: "Registrado a las 14:32". El tipo se ve en Detalles. */
+export function mensajeGuardado(hora: Date): string {
+  return `Registrado a las ${formatearHora(hora)}`;
 }
 
 export type UltimoEpisodio = { id: string; tipo: TipoEpisodio; hora: Date };
