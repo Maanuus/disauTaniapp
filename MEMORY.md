@@ -5,7 +5,8 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Estado
 
-- B0.1 ✅ y B0.2 ✅ (development build en el emulador). Siguiente: B0.3.
+- B0.1–B0.3 ✅. Siguiente: B0.4. Tras B0.3 hace falta build nuevo
+  (`npm run android`) para ver Nunito en el emulador.
 
 ## Decisiones (y por qué)
 
@@ -23,6 +24,9 @@ servir se borra. Nunca datos personales ni claves.
   plugin (MCP remoto y telemetría). Rebajarlas al cambiar de SDK.
   `DISENO.md` manda sobre sus ejemplos iOS.
 - **Fechas en hora local**, en pantalla `dd/mm/aaaa`; lógica en funciones puras.
+- **Nunito** (`@expo-google-fonts/nunito`) incrustada con el plugin de
+  expo-font (sin espera al abrir); en web, `useFonts` (`fonts.web.ts`).
+  Se usa como familia `Nunito` + `fontWeight`, igual en las 3 plataformas.
 - **ID de la app:** `com.maanuus.disautaniapp`. No cambiar tras instalarla.
 
 ## Trampas conocidas
