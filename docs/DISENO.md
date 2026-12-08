@@ -26,7 +26,8 @@ en la v2 se reconstruye en el catálogo `/dev` (historias B0.3–B0.5).
 
 ## Colores
 
-Fuente en código: el módulo de tema (B0.3), con test de contraste.
+Fuente en código: `src/theme/colors.ts`. Los pares texto/fondo que usa la app
+están ahí mismo (`textPairs`, `nonTextPairs`) y un test exige su contraste.
 
 | Token | Hex | Uso |
 |---|---|---|
@@ -52,25 +53,29 @@ Reglas:
 
 ## Tipografía
 
-**Nunito** (`font.regular/semibold/bold/extrabold` en `@/theme`).
+**Nunito** (`font.regular/semibold/bold/extrabold` en `@/theme`: familia
+`Nunito` + `fontWeight`). Las pantallas usan los estilos con nombre de `type`,
+nunca `fontSize` sueltos.
 
-| Rol | Tamaño | Peso |
+| Rol (`type.*`) | Tamaño / alto de línea | Peso |
 |---|---|---|
-| Título de pantalla | 34 | 800 |
-| Botón de episodio | 30 | 800 |
-| Título de sección | 18 | 700 |
-| Valor / nombre | 17–18 | 700 |
-| Cuerpo | 16 | 400 |
-| Etiqueta | 14–15 | 600 |
+| Título de pantalla (`screenTitle`) | 34 / 41 | 800 |
+| Botón de episodio (`episode`) | 30 / 36 | 800 |
+| Título de sección (`section`) | 18 / 24 | 700 |
+| Valor / nombre (`value`) | 17 / 23 | 700 |
+| Cuerpo (`body`) | 16 / 22 | 400 |
+| Etiqueta (`label`) | 15 / 20 | 600 |
 
 Mínimo 14 px. Solo mayúscula inicial. Respetar el tamaño de fuente del
 sistema.
 
 ## Forma y espacio
 
+- Escala de espacios de 4 en 4 (`space`): 4, 8, 12, 16, 20, 24, 32.
 - Padding de pantalla 20; separación entre bloques 12; antes de un título de
-  sección 20.
+  sección 20 (`layout`).
 - Radios: botón de episodio 32, tarjetas 24, botones 18, chips/pastillas 999.
+  Todo radio que no sea cápsula lleva `corner` (esquinas continuas en iOS).
 - Zonas táctiles mínimo 48 × 48 (filas de lista 72 de alto). El botón de
   episodio mide al menos 140 de alto.
 - Íconos Lucide, trazo 2, 24 px (28 en el botón de episodio), color `teal`.
