@@ -10,6 +10,9 @@ cero; la v1 (`../disauTaniapp`) es solo referencia de lectura.
 1. Leer `MEMORY.md` (estado y decisiones).
 2. Mirar en `docs/BACKLOG.md` la historia 🔄 en curso o la siguiente ⏳.
 3. Trabajar **una historia a la vez**, en su propia rama.
+4. Revisar la lista de skills y cargar las que apliquen antes de escribir:
+   `ponytail` en todo código (el cambio más chico que resuelve), `frontend-design`
+   y `expo-design-system` en lo visual, `expo-router` en navegación.
 
 ## Documentos
 

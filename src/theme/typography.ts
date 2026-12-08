@@ -45,4 +45,11 @@ export const type = {
   },
 } as const satisfies Record<string, TextStyle>;
 
+/** Etiqueta de pestaña. Sin color: lo pone la pestaña (activa o no). */
+export const tabLabel = {
+  ...font.semibold,
+  fontSize: 14,
+  lineHeight: 20,
+} as const satisfies TextStyle;
+
 export type TypeVariant = keyof typeof type;

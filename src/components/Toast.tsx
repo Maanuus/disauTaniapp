@@ -3,14 +3,15 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useMemo,
+  useRef,
   useState,
 } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { SlideInDown, SlideOutDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/Text';
+import { Touch } from '@/components/Touch';
 import { colors, corner, layout, radius, sizes, space } from '@/theme';
 import {
   hideToast,
@@ -33,16 +34,15 @@ export function useToast(): Show {
   return show;
 }
 
-/** Un aviso a la vez, se va solo a los 5 s o al tocar su acción. */
+/** Un aviso a la vez, se va solo a los 10 s o al tocar su acción. */
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const [toast, setToast] = useState<Toast | null>(null);
-  const [onAction, setOnAction] = useState<(() => void) | undefined>();
+  const onAction = useRef<(() => void) | undefined>(undefined);
 
   const show = useCallback<Show>(({ onAction: action, ...input }) => {
+    onAction.current = action;
     setToast((current) => showToast(current, input));
-    // Se guarda dentro de una función para que React no la ejecute.
-    setOnAction(() => action);
   }, []);
 
   const id = toast?.id;
@@ -58,23 +58,22 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   }, [id]);
 
   const pressAction = () => {
-    onAction?.();
+    onAction.current?.();
     if (toast) {
       setToast(hideToast(toast, toast.id));
     }
   };
 
-  const value = useMemo(() => show, [show]);
-
   return (
-    <ToastContext.Provider value={value}>
+    <ToastContext.Provider value={show}>
       {children}
       {toast && (
         <View
+          // Queda sobre la barra de pestañas; en otras pantallas flota igual.
           pointerEvents="box-none"
           style={[
             styles.host,
-            { bottom: insets.bottom + layout.screenPadding },
+            { bottom: insets.bottom + sizes.tabBar + space.sm },
           ]}
         >
           <Animated.View
@@ -88,7 +87,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               {toast.message}
             </Text>
             {toast.actionLabel && (
-              <Pressable
+              <Touch
                 accessibilityRole="button"
                 onPress={pressAction}
                 style={styles.action}
@@ -96,7 +95,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <Text variant="value" color="mint">
                   {toast.actionLabel}
                 </Text>
-              </Pressable>
+              </Touch>
             )}
           </Animated.View>
         </View>
