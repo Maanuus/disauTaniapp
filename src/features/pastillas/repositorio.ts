@@ -1,0 +1,43 @@
+import { eq, isNull } from 'drizzle-orm';
+
+import type { Base } from '@/db/cliente';
+
+import { pastillas, type NuevaPastilla, type Pastilla } from './esquema';
+import type { CambiosPastilla } from './logica';
+
+export async function insertarPastilla(base: Base, pastilla: NuevaPastilla) {
+  await base.insert(pastillas).values(pastilla);
+}
+
+export async function obtenerPastilla(base: Base, id: string) {
+  const [fila] = await base
+    .select()
+    .from(pastillas)
+    .where(eq(pastillas.id, id));
+  return fila ?? null;
+}
+
+export async function actualizarPastilla(
+  base: Base,
+  id: string,
+  cambios: CambiosPastilla,
+) {
+  await base.update(pastillas).set(cambios).where(eq(pastillas.id, id));
+}
+
+/** Borrado suave: la pastilla sale de la lista pero el historial de tomas queda. */
+export async function borrarPastilla(base: Base, id: string, ahora: string) {
+  await base
+    .update(pastillas)
+    .set({ deletedAt: ahora })
+    .where(eq(pastillas.id, id));
+}
+
+/** Pastillas no borradas, por nombre. Se ordena en JS: SQLite no ordena tildes bien. */
+export async function listarPastillas(base: Base): Promise<Pastilla[]> {
+  const filas = await base
+    .select()
+    .from(pastillas)
+    .where(isNull(pastillas.deletedAt));
+  return filas.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+}
