@@ -30,8 +30,12 @@ cero; la v1 (`../disauTaniapp`) es solo referencia de lectura.
 
 ## Reglas
 
-- Textos de la app en español de Chile; código, variables y commits en inglés.
-- Conventional Commits. Nunca commitear en `main`: rama `story/<id>-<tema>`.
+- **Español de Chile:** textos de la app, comentarios en el código, mensajes
+  de commit, títulos y descripciones de PR, y respuestas en el PR.
+- **Inglés:** nombres de variables, funciones, archivos y ramas.
+- Conventional Commits con el tipo en inglés y el resto en español
+  (`feat(episodios): registrar episodio con un toque`). Nunca commitear en
+  `main`: rama `story/<id>-<tema>`.
 - **No agregar funcionalidades fuera de la historia actual.** Ideas nuevas →
   sección "Estacionamiento" del backlog.
 - **Una dependencia por historia**, y solo si hace falta. Anotar el porqué en

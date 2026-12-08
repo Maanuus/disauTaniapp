@@ -10,3 +10,9 @@ pequeñas, cada una con un entregable visible ([backlog](docs/BACKLOG.md)).
 - [Producto](docs/PRODUCTO.md)
 - [Diseño](docs/DISENO.md)
 - [Backlog](docs/BACKLOG.md)
+
+## Cómo se construye
+
+Desarrollada con asistencia de [Claude Code](https://claude.com/claude-code).
+Cada cambio se planifica como historia, se revisa y se fusiona por pull
+request.
