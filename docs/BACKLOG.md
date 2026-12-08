@@ -36,7 +36,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | ID | Como usuaria quiero… | Entregable | Estado |
 |---|---|---|---|
 | P2.1 | …agregar y editar mis pastillas | Formulario (nombre, dosis, horarios diarios) + lista | ✅ |
-| P2.2 | …ver y marcar las pastillas de hoy | Tarjeta en Hoy con "Tomar" | 🔄 |
+| P2.2 | …ver y marcar las pastillas de hoy | Tarjeta en Hoy con "Tomar" | ✅ |
 | P2.3 | …recibir el recordatorio a la hora | Notificación en emulador/teléfono | ⏳ |
 | P2.4 | …marcar Tomada o Posponer desde la notificación | Se registra sin abrir la app | ⏳ |
 | P2.5 | …que las alertas no fallen | Reprogramar al abrir y reiniciar, insistencia, pantalla de diagnóstico | ⏳ |
