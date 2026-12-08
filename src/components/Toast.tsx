@@ -21,7 +21,9 @@ import {
   type ToastInput,
 } from '@/utils/toast';
 
-type Show = (input: ToastInput & { onAction?: () => void }) => void;
+type Show = (
+  input: ToastInput & { onAction?: () => void; onSecondary?: () => void },
+) => void;
 
 const ToastContext = createContext<Show | null>(null);
 
@@ -39,11 +41,16 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   const [toast, setToast] = useState<Toast | null>(null);
   const onAction = useRef<(() => void) | undefined>(undefined);
+  const onSecondary = useRef<(() => void) | undefined>(undefined);
 
-  const show = useCallback<Show>(({ onAction: action, ...input }) => {
-    onAction.current = action;
-    setToast((current) => showToast(current, input));
-  }, []);
+  const show = useCallback<Show>(
+    ({ onAction: action, onSecondary: secondary, ...input }) => {
+      onAction.current = action;
+      onSecondary.current = secondary;
+      setToast((current) => showToast(current, input));
+    },
+    [],
+  );
 
   const id = toast?.id;
   useEffect(() => {
@@ -57,8 +64,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(timer);
   }, [id]);
 
-  const pressAction = () => {
-    onAction.current?.();
+  const pressAction = (
+    accion: React.MutableRefObject<(() => void) | undefined>,
+  ) => {
+    accion.current?.();
     if (id !== undefined) {
       setToast((current) => hideToast(current, id));
     }
@@ -86,10 +95,22 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <Text variant="value" color="surface" style={styles.message}>
               {toast.message}
             </Text>
+            {/* El secundario va a la izquierda y la acción principal, a la derecha. */}
+            {toast.secondaryLabel && (
+              <Touch
+                accessibilityRole="button"
+                onPress={() => pressAction(onSecondary)}
+                style={styles.action}
+              >
+                <Text variant="value" color="mint">
+                  {toast.secondaryLabel}
+                </Text>
+              </Touch>
+            )}
             {toast.actionLabel && (
               <Touch
                 accessibilityRole="button"
-                onPress={pressAction}
+                onPress={() => pressAction(onAction)}
                 style={styles.action}
               >
                 <Text variant="value" color="mint">

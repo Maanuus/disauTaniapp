@@ -23,6 +23,22 @@ const vacio: Detalle = {
   notas: '',
 };
 
+test('un casi desmayo no guarda duración aunque la hayan elegido', () => {
+  const cambios = aCambios(
+    { ...vacio, tipo: 'casiDesmayo', duracion: 'segundos' },
+    new Date(2026, 11, 8, 16, 0),
+  );
+  expect(cambios.duracion).toBeNull();
+});
+
+test('un desmayo sí guarda la duración', () => {
+  const cambios = aCambios(
+    { ...vacio, duracion: 'segundos' },
+    new Date(2026, 11, 8, 16, 0),
+  );
+  expect(cambios.duracion).toBe('segundos');
+});
+
 test('alternar agrega o quita un valor sin tocar la lista original', () => {
   const lista = ['mareo'];
   expect(alternar(lista, 'sudor')).toEqual(['mareo', 'sudor']);

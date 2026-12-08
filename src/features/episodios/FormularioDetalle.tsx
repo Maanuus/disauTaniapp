@@ -12,6 +12,7 @@ import {
   conFecha,
   conHora,
   hastaAhora,
+  llevaDuracion,
   type Detalle,
 } from './detalle';
 import { abrirSelector } from './selectorFecha';
@@ -112,20 +113,22 @@ export function FormularioDetalle({ inicial, onGuardar, onBorrar }: Props) {
         />
       </Grupo>
 
-      <Grupo titulo="Duración">
-        {(Object.keys(DURACION) as Duracion[]).map((duracion) => (
-          <Chip
-            key={duracion}
-            label={DURACION[duracion]}
-            selected={detalle.duracion === duracion}
-            onPress={() =>
-              cambiar({
-                duracion: detalle.duracion === duracion ? null : duracion,
-              })
-            }
-          />
-        ))}
-      </Grupo>
+      {llevaDuracion(detalle.tipo) && (
+        <Grupo titulo="Duración">
+          {(Object.keys(DURACION) as Duracion[]).map((duracion) => (
+            <Chip
+              key={duracion}
+              label={DURACION[duracion]}
+              selected={detalle.duracion === duracion}
+              onPress={() =>
+                cambiar({
+                  duracion: detalle.duracion === duracion ? null : duracion,
+                })
+              }
+            />
+          ))}
+        </Grupo>
+      )}
 
       <Grupo titulo="Qué estaba haciendo">
         {(Object.keys(ACTIVIDAD) as Actividad[]).map((actividad) => (

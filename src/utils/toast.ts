@@ -7,6 +7,8 @@ export type Toast = {
   message: string;
   /** Texto del botón del aviso (por ejemplo "Deshacer"). */
   actionLabel?: string;
+  /** Segundo botón opcional, a la derecha del primero (por ejemplo "Detalles"). */
+  secondaryLabel?: string;
 };
 
 export type ToastInput = Omit<Toast, 'id'>;

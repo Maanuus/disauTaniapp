@@ -56,7 +56,7 @@ export default function ComponentsCatalog() {
         <BotonEpisodio
           alTocar={(tipo) =>
             showToast({
-              message: mensajeGuardado(tipo, new Date()),
+              message: mensajeGuardado(new Date()),
               actionLabel: 'Deshacer',
               onAction: () => showToast({ message: 'Episodio deshecho' }),
             })

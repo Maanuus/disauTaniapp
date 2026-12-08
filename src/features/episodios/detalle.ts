@@ -1,6 +1,11 @@
 import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
-import type { Episodio, Sintoma } from './esquema';
+import type { Episodio, Sintoma, TipoEpisodio } from './esquema';
+
+/** El casi desmayo no lleva duración: no se muestra ni se guarda. */
+export function llevaDuracion(tipo: TipoEpisodio): boolean {
+  return tipo === 'desmayo';
+}
 
 /** Alterna un valor en una selección múltiple (chips). */
 export function alternar<T>(lista: T[], valor: T): T[] {
@@ -78,7 +83,7 @@ export function aCambios(detalle: Detalle, ahora: Date) {
   return {
     tipo: detalle.tipo,
     ocurridoEn: aIsoLocal(detalle.ocurridoEn),
-    duracion: detalle.duracion,
+    duracion: llevaDuracion(detalle.tipo) ? detalle.duracion : null,
     actividad: detalle.actividad,
     sintomas:
       detalle.sintomas.length > 0 ? JSON.stringify(detalle.sintomas) : null,
