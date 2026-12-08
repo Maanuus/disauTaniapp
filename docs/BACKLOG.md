@@ -15,7 +15,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 
 | ID | Historia | Entregable | Estado |
 |---|---|---|---|
-| B0.1 | Proyecto Expo con TS estricto, ESLint, Prettier, Jest y `npm run check` | App "Hola" en web y `check` verde | ⏳ |
+| B0.1 | Proyecto Expo con TS estricto, ESLint, Prettier, Jest y `npm run check` | App "Hola" en web y `check` verde | ✅ |
 | B0.2 | Entorno Android en el PC (Android Studio, emulador, `adb`) | La app abre en el emulador con development build | ⏳ |
 | B0.3 | Tema Menta pulida + Nunito | `theme.ts` con test de contraste, visible en `/dev` | ⏳ |
 | B0.4 | Carita y pastilla sonriente | Ambas en `/dev` | ⏳ |

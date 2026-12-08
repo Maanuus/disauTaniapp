@@ -53,4 +53,8 @@ cero; la v1 (`../disauTaniapp`) es solo referencia de lectura.
 
 ## Comandos
 
-Se completan en la historia B0.1.
+- `npm run web`: la app en el navegador (diseño y catálogo `/dev`).
+- `npm run check`: tipos + ESLint + Prettier + Jest. Debe quedar verde.
+- `npm test`: solo Jest. `npm run format`: ordena el formato.
+- `npx expo install <paquete>`: instalar dependencias (versión compatible
+  con el SDK). Si las deja en `dependencies` y son de desarrollo, moverlas.
