@@ -8,6 +8,7 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
+import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
 import { mensajeGuardado } from '@/features/episodios/logica';
 import { layout, space } from '@/theme';
 
@@ -51,6 +52,31 @@ export default function ComponentsCatalog() {
               onAction: () => showToast({ message: 'Episodio deshecho' }),
             })
           }
+        />
+      </Section>
+
+      <Section title="Lista de episodios">
+        <ListaEpisodios
+          dias={[
+            {
+              dia: '2026-12-08',
+              titulo: 'Hoy',
+              filas: [
+                { id: 'a', texto: 'Desmayo · 14:32' },
+                { id: 'b', texto: 'Casi desmayo · 08:10' },
+              ],
+            },
+            {
+              dia: '2026-12-07',
+              titulo: 'Ayer',
+              filas: [{ id: 'c', texto: 'Casi desmayo · 21:05' }],
+            },
+            {
+              dia: '2026-12-04',
+              titulo: 'Viernes 4/12',
+              filas: [{ id: 'd', texto: 'Desmayo · 11:48' }],
+            },
+          ]}
         />
       </Section>
 

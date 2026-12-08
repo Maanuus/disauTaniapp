@@ -1,4 +1,9 @@
-import { aIsoLocal, formatearHora } from '@/utils/fechas';
+import {
+  aIsoLocal,
+  desdeIsoLocal,
+  formatearHora,
+  tituloDia,
+} from '@/utils/fechas';
 import { TOAST_DURATION_MS } from '@/utils/toast';
 
 import type { Episodio, TipoEpisodio } from './esquema';
@@ -20,10 +25,12 @@ export function nuevoEpisodio(
   };
 }
 
+const nombreTipo = (tipo: TipoEpisodio) =>
+  tipo === 'desmayo' ? 'Desmayo' : 'Casi desmayo';
+
 /** Texto del aviso: "Desmayo registrado a las 14:32". */
 export function mensajeGuardado(tipo: TipoEpisodio, hora: Date): string {
-  const nombre = tipo === 'desmayo' ? 'Desmayo' : 'Casi desmayo';
-  return `${nombre} registrado a las ${formatearHora(hora)}`;
+  return `${nombreTipo(tipo)} registrado a las ${formatearHora(hora)}`;
 }
 
 export type UltimoEpisodio = { id: string; tipo: TipoEpisodio; hora: Date };
@@ -42,4 +49,36 @@ export function esToqueRepetido(
     ultimo.tipo === tipo &&
     ahora.getTime() - ultimo.hora.getTime() < TOAST_DURATION_MS
   );
+}
+
+export type DiaDeEpisodios = {
+  /** Día en ISO (`2026-12-08`), sirve de clave. */
+  dia: string;
+  titulo: string;
+  filas: { id: string; texto: string }[];
+};
+
+/** Agrupa por día, lo más nuevo primero: "Desmayo · 14:32". */
+export function agruparPorDia(
+  lista: Episodio[],
+  ahora: Date,
+): DiaDeEpisodios[] {
+  const dias: DiaDeEpisodios[] = [];
+  const ordenados = [...lista].sort((a, b) =>
+    b.ocurridoEn.localeCompare(a.ocurridoEn),
+  );
+  for (const episodio of ordenados) {
+    const dia = episodio.ocurridoEn.slice(0, 10);
+    let grupo = dias[dias.length - 1];
+    if (grupo?.dia !== dia) {
+      grupo = { dia, titulo: tituloDia(desdeIsoLocal(dia), ahora), filas: [] };
+      dias.push(grupo);
+    }
+    const hora = formatearHora(desdeIsoLocal(episodio.ocurridoEn));
+    grupo.filas.push({
+      id: episodio.id,
+      texto: `${nombreTipo(episodio.tipo)} · ${hora}`,
+    });
+  }
+  return dias;
 }

@@ -13,5 +13,18 @@
       "Bash(git branch:*)"
     ],
     "deny": ["Read(./.env)", "Read(./.env.*)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"Si vas a escribir código y aún no cargaste el skill ponytail en esta sesión, cárgalo ahora (Skill ponytail). Lo visual: frontend-design y expo-design-system; navegación: expo-router.\"}}'"
+          }
+        ]
+      }
+    ]
   }
 }

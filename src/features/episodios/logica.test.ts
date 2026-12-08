@@ -1,4 +1,10 @@
-import { esToqueRepetido, mensajeGuardado, nuevoEpisodio } from './logica';
+import type { TipoEpisodio } from './esquema';
+import {
+  agruparPorDia,
+  esToqueRepetido,
+  mensajeGuardado,
+  nuevoEpisodio,
+} from './logica';
 
 const hora = new Date(2026, 11, 8, 14, 32, 1);
 const ultimo = { id: 'a', tipo: 'desmayo', hora } as const;
@@ -34,4 +40,40 @@ test('esToqueRepetido deja pasar otro tipo, pasados los 10 s o sin episodio prev
   expect(esToqueRepetido(ultimo, 'casiDesmayo', pronto)).toBe(false);
   expect(esToqueRepetido(ultimo, 'desmayo', despues)).toBe(false);
   expect(esToqueRepetido(null, 'desmayo', pronto)).toBe(false);
+});
+
+describe('agruparPorDia', () => {
+  const ahora = new Date(2026, 11, 8, 18, 0);
+  const crear = (id: string, tipo: TipoEpisodio, hora: Date) =>
+    nuevoEpisodio(tipo, id, hora);
+
+  test('agrupa por día con lo más nuevo primero', () => {
+    const dias = agruparPorDia(
+      [
+        crear('a', 'desmayo', new Date(2026, 11, 7, 9, 5)),
+        crear('b', 'casiDesmayo', new Date(2026, 11, 8, 8, 0)),
+        crear('c', 'desmayo', new Date(2026, 11, 8, 14, 32)),
+      ],
+      ahora,
+    );
+    expect(dias).toEqual([
+      {
+        dia: '2026-12-08',
+        titulo: 'Hoy',
+        filas: [
+          { id: 'c', texto: 'Desmayo · 14:32' },
+          { id: 'b', texto: 'Casi desmayo · 08:00' },
+        ],
+      },
+      {
+        dia: '2026-12-07',
+        titulo: 'Ayer',
+        filas: [{ id: 'a', texto: 'Desmayo · 09:05' }],
+      },
+    ]);
+  });
+
+  test('sin episodios no hay días', () => {
+    expect(agruparPorDia([], ahora)).toEqual([]);
+  });
 });
