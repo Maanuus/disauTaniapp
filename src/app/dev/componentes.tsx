@@ -2,6 +2,7 @@ import { Link } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, DoneLabel } from '@/components/Button';
+import { Chip } from '@/components/Chip';
 import { ListCard } from '@/components/ListCard';
 import { PastillaSonriente } from '@/components/PastillaSonriente';
 import { Screen } from '@/components/Screen';
@@ -41,6 +42,14 @@ export default function ComponentsCatalog() {
             <DoneLabel label="Tomada" />
           </Item>
         </ListCard>
+      </Section>
+
+      <Section title="Chips">
+        <View style={styles.chips}>
+          <Chip label="Mareo" selected onPress={noop} />
+          <Chip label="Sudor" selected={false} onPress={noop} />
+          <Chip label="Náuseas" selected={false} onPress={noop} />
+        </View>
       </Section>
 
       <Section title="Botón de episodio">
@@ -160,4 +169,5 @@ const styles = StyleSheet.create({
   section: { marginTop: layout.sectionGap - layout.blockGap, gap: space.sm },
   itemText: { flex: 1, gap: space.xs },
   link: { alignSelf: 'flex-start' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
 });

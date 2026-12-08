@@ -1,7 +1,9 @@
+import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { ListCard } from '@/components/ListCard';
 import { Text } from '@/components/Text';
+import { Touch } from '@/components/Touch';
 import { layout, space } from '@/theme';
 
 import type { DiaDeEpisodios } from './logica';
@@ -18,9 +20,19 @@ export function ListaEpisodios({ dias }: { dias: DiaDeEpisodios[] }) {
           <Text variant="section">{dia.titulo}</Text>
           <ListCard>
             {dia.filas.map((fila) => (
-              <Text key={fila.id} variant="value" style={styles.fila}>
-                {fila.texto}
-              </Text>
+              <Touch
+                key={fila.id}
+                accessibilityRole="button"
+                onPress={() =>
+                  router.push({
+                    pathname: '/episodios/[id]',
+                    params: { id: fila.id },
+                  })
+                }
+                style={styles.fila}
+              >
+                <Text variant="value">{fila.texto}</Text>
+              </Touch>
             ))}
           </ListCard>
         </View>

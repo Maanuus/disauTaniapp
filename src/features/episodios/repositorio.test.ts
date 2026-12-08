@@ -2,11 +2,40 @@ import { abrirBaseDePrueba } from '@/db/pruebas';
 
 import { nuevoEpisodio } from './logica';
 import {
+  actualizarEpisodio,
+  borrarEpisodio,
   insertarEpisodio,
   listarEpisodios,
+  obtenerEpisodio,
   quitarEpisodio,
 } from './repositorio';
 import { episodios } from './esquema';
+
+test('actualizarEpisodio cambia solo los campos enviados', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarEpisodio(base, episodio);
+  await actualizarEpisodio(base, 'a1', { duracion: 'segundos', notas: 'hola' });
+  expect(await obtenerEpisodio(base, 'a1')).toMatchObject({
+    tipo: 'desmayo',
+    duracion: 'segundos',
+    notas: 'hola',
+  });
+});
+
+test('borrarEpisodio es suave: sale de la lista pero el dato queda', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarEpisodio(base, episodio);
+  await borrarEpisodio(base, 'a1', '2026-12-09T09:00:00');
+  expect(await listarEpisodios(base)).toEqual([]);
+  expect(await obtenerEpisodio(base, 'a1')).toMatchObject({
+    deletedAt: '2026-12-09T09:00:00',
+  });
+});
+
+test('obtenerEpisodio devuelve null si no existe', async () => {
+  const base = await abrirBaseDePrueba();
+  expect(await obtenerEpisodio(base, 'nada')).toBeNull();
+});
 
 const episodio = nuevoEpisodio(
   'desmayo',
@@ -17,7 +46,7 @@ const episodio = nuevoEpisodio(
 test('guarda un episodio y lo lee igual', async () => {
   const base = await abrirBaseDePrueba();
   await insertarEpisodio(base, episodio);
-  expect(await base.select().from(episodios)).toEqual([episodio]);
+  expect(await base.select().from(episodios)).toMatchObject([episodio]);
 });
 
 test('quitarEpisodio borra solo ese episodio', async () => {
