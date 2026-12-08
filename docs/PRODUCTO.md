@@ -32,7 +32,8 @@ reemplaza la atención médica".
 - Detalles: duración, qué hacía (de pie, sentada, ducha, ejercicio, comida
   reciente), calor, síntomas previos, si se golpeó, recuperación, notas,
   ciclo menstrual.
-- Editable después. Nunca borrado físico: borrado suave.
+- Editable después. Nunca borrado físico: borrado suave. Única excepción:
+  "Deshacer" en los 10 s tras el toque borra la fila (fue un error, no un dato).
 
 ### Pastillas
 - Nombre, dosis, unidad, horarios (varios al día), días de la semana o
