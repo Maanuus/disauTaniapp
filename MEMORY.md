@@ -19,6 +19,12 @@ servir se borra. Nunca datos personales ni claves.
   excluida de la optimización (solo da el ahorro de energía del sistema).
   Se muestran los pasos y un botón a `android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS`
   (`Linking.sendIntent`, sin dependencia). No se detecta el estado.
+- **Copia (S6.1b):** cifrado en JS (`@noble/ciphers`, `@noble/hashes`:
+  AES-GCM + PBKDF2 con 310 000 iteraciones, lento a propósito). `expo-file-system`,
+  `expo-sharing` y `expo-document-picker` para el archivo. Son 4 dependencias
+  en una historia (acordado). Jest necesita `@noble` en `transformIgnorePatterns`.
+  Restaurar **no borra**: inserta lo que falta y actualiza solo si la copia es
+  más nueva (`updatedAt`). Lo que ya hay y es posterior se conserva.
 - **Datetimepicker** (E1.3): selector nativo para corregir fecha y hora del
   episodio. Solo Android (`selectorFecha.android.ts`); iOS queda en stub.
 

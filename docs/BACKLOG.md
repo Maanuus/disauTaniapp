@@ -49,7 +49,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | ID | Historia | Entregable | Estado |
 |---|---|---|---|
 | S6.1a | Base cifrada con SQLCipher y clave en el almacén seguro | Datos ilegibles fuera de la app; todo sigue funcionando (build nuevo) | 🔄 |
-| S6.1b | Copia cifrada con contraseña propia, para exportar y restaurar | Exportar un archivo y restaurarlo en otra instalación | ⏳ |
+| S6.1b | Copia cifrada con contraseña propia, para exportar y restaurar | Exportar un archivo y restaurarlo sin borrar lo que hay (build nuevo) | 🔄 |
 
 > **Hito MVP:** Épica 0 + Épica 1 + P2.1–P2.5 + S6.1a + S6.1b → se instala en el
 > teléfono de ella para uso real.

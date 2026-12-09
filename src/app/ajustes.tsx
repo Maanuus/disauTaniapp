@@ -32,6 +32,11 @@ export default function Ajustes() {
         variant="link"
         onPress={() => router.push('/alertas')}
       />
+      <Button
+        label="Copia de seguridad"
+        variant="link"
+        onPress={() => router.push('/copia')}
+      />
     </Screen>
   );
 }
