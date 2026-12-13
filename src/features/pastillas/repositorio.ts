@@ -88,6 +88,11 @@ export function listarTomasDesde(base: Base, dia: string) {
     .where(gte(tomas.programadaPara, `${dia}T00:00:00`));
 }
 
+/** Tomas marcadas desde ese instante, para calcular el stock. */
+export function listarTomasRegistradasDesde(base: Base, iso: string) {
+  return base.select().from(tomas).where(gte(tomas.registradaEn, iso));
+}
+
 /** Respuesta desde un aviso: si ya había una toma, la reemplaza (gana la última respuesta). */
 export async function registrarToma(base: Base, toma: NuevaToma) {
   await base

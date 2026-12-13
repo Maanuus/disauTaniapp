@@ -17,7 +17,7 @@ import { colors, sizes } from '@/theme';
 
 export default function DetallePastilla() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { pastilla, guardar, borrar } = useDetallePastilla(id);
+  const { pastilla, quedan, guardar, borrar } = useDetallePastilla(id);
   const mostrar = useToast();
   const nueva = pastilla === null && id === 'nueva';
 
@@ -72,7 +72,7 @@ export default function DetallePastilla() {
       {(nueva || pastilla) && (
         <FormularioPastilla
           key={pastilla?.id ?? 'nueva'}
-          inicial={pastilla ? dePastilla(pastilla) : borradorVacio()}
+          inicial={pastilla ? dePastilla(pastilla, quedan) : borradorVacio()}
           onGuardar={onGuardar}
           onBorrar={nueva ? undefined : onBorrar}
         />

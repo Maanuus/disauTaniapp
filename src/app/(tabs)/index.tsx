@@ -11,12 +11,13 @@ import { useRegistrarEpisodio } from '@/features/episodios/useRegistrarEpisodio'
 import { RegistroElectrolitos } from '@/features/electrolitos/RegistroElectrolitos';
 import { FranjaAlertas } from '@/features/recordatorios/FranjaAlertas';
 import { TarjetaPastillasHoy } from '@/features/pastillas/TarjetaPastillasHoy';
+import { TarjetaStockBajo } from '@/features/pastillas/TarjetaStockBajo';
 import { usePastillasDeHoy } from '@/features/pastillas/usePastillasDeHoy';
 import { colors, sizes } from '@/theme';
 
 export default function Hoy() {
   const registrar = useRegistrarEpisodio();
-  const { filas, marcar } = usePastillasDeHoy();
+  const { filas, alertas, marcar } = usePastillasDeHoy();
   return (
     <Screen>
       <View style={styles.header}>
@@ -38,6 +39,10 @@ export default function Hoy() {
       <FranjaAlertas />
       <BotonEpisodio alTocar={registrar} />
       {filas && <TarjetaPastillasHoy filas={filas} alMarcar={marcar} />}
+      <TarjetaStockBajo
+        alertas={alertas}
+        onElegir={(id) => router.push(`/pastillas/${id}`)}
+      />
       <Button
         label="Ver mis episodios"
         onPress={() => router.push('/episodios')}

@@ -5,6 +5,7 @@ import { Text } from '@/components/Text';
 import { FormularioPastilla } from '@/features/pastillas/FormularioPastilla';
 import { ListaPastillas } from '@/features/pastillas/ListaPastillas';
 import { TarjetaPastillasHoy } from '@/features/pastillas/TarjetaPastillasHoy';
+import { TarjetaStockBajo } from '@/features/pastillas/TarjetaStockBajo';
 import { borradorVacio } from '@/features/pastillas/logica';
 import { colors, layout, space } from '@/theme';
 
@@ -70,6 +71,20 @@ export default function CatalogoPastillas() {
           },
         ]}
         alMarcar={() => {}}
+      />
+
+      <Text variant="section">Stock bajo</Text>
+      <TarjetaStockBajo
+        alertas={[
+          {
+            pastillaId: '1',
+            nombre: 'Fludrocortisona',
+            quedan: 6,
+            hasta: '2026-12-18',
+          },
+          { pastillaId: '2', nombre: 'Ibuprofeno', quedan: 0.5, hasta: null },
+        ]}
+        onElegir={() => {}}
       />
 
       <Text variant="section">Formulario vacío</Text>

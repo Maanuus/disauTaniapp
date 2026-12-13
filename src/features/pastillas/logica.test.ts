@@ -25,6 +25,9 @@ const completo: BorradorPastilla = {
   inicio: null,
   termino: null,
   notas: '  con comida  ',
+  stock: '',
+  porToma: '1',
+  conteo: null,
 };
 
 test('un borrador vacío falta en todos los campos', () => {
@@ -82,6 +85,9 @@ test('aCambiosPastilla limpia el texto y deja notas vacías como null', () => {
     diasSemana: null,
     inicio: null,
     termino: null,
+    stock: null,
+    porToma: null,
+    stockDesde: null,
     updatedAt: '2026-12-08T09:00:00',
   });
 });
@@ -119,6 +125,9 @@ test('dePastilla arma el borrador para editar', () => {
       diasSemana: null,
       inicio: null,
       termino: null,
+      stock: null,
+      porToma: null,
+      stockDesde: null,
       createdAt: '',
       updatedAt: '',
       deletedAt: null,
@@ -132,6 +141,9 @@ test('dePastilla arma el borrador para editar', () => {
     diasSemana: [],
     inicio: null,
     termino: null,
+    stock: '',
+    porToma: '1',
+    conteo: null,
     notas: '',
   });
 });
@@ -164,6 +176,9 @@ describe('repetición', () => {
     diasSemana: null,
     inicio: null,
     termino: null,
+    stock: null,
+    porToma: null,
+    stockDesde: null,
     createdAt: '',
     updatedAt: '',
     deletedAt: null,
@@ -242,6 +257,9 @@ describe('tomasDelDia', () => {
     diasSemana: null,
     inicio: null,
     termino: null,
+    stock: null,
+    porToma: null,
+    stockDesde: null,
     createdAt: '2026-12-01T09:00:00',
     updatedAt: '2026-12-01T09:00:00',
     deletedAt: null,
