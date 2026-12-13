@@ -6,8 +6,11 @@ import { Chip } from '@/components/Chip';
 import { Text } from '@/components/Text';
 import { abrirSelector } from '@/features/episodios/selectorFecha';
 import { colors, corner, radius, space, type } from '@/theme';
+import { desdeIsoLocal } from '@/utils/fechas';
 
 import {
+  aDia,
+  aFechaTexto,
   aHoraTexto,
   camposInvalidos,
   desdeHoraTexto,
@@ -15,14 +18,34 @@ import {
   type BorradorPastilla,
   type CampoPastilla,
 } from './logica';
-import { UNIDADES } from './esquema';
+import { REPETICIONES, UNIDADES, type Repeticion } from './esquema';
 
 const ETIQUETA_CAMPO: Record<CampoPastilla, string> = {
   nombre: 'nombre',
   dosis: 'dosis',
   unidad: 'unidad',
   horarios: 'al menos un horario',
+  dias: 'al menos un día de la semana',
+  inicio: 'fecha de inicio',
+  termino: 'fecha de término posterior al inicio',
 };
+
+const REPETICION: Record<Repeticion, string> = {
+  diaria: 'Todos los días',
+  diaMedio: 'Día por medio',
+  semanal: 'Días de la semana',
+};
+
+/** Lunes = 1 … domingo = 7, como en la lógica. */
+const DIAS: [number, string][] = [
+  [1, 'Lun'],
+  [2, 'Mar'],
+  [3, 'Mié'],
+  [4, 'Jue'],
+  [5, 'Vie'],
+  [6, 'Sáb'],
+  [7, 'Dom'],
+];
 
 /** Sin tope de hora: los horarios son diarios, no pasados. */
 const SIN_TOPE = new Date(2099, 11, 31, 23, 59);
@@ -118,6 +141,79 @@ export function FormularioPastilla({ inicial, onGuardar, onBorrar }: Props) {
           </View>
         ))}
         <Button label="Agregar horario" onPress={agregarHorario} />
+      </Grupo>
+
+      <Grupo titulo="Repetición">
+        <View style={styles.chips}>
+          {REPETICIONES.map((repeticion) => (
+            <Chip
+              key={repeticion}
+              label={REPETICION[repeticion]}
+              selected={borrador.repeticion === repeticion}
+              onPress={() => cambiar({ repeticion })}
+            />
+          ))}
+        </View>
+        {borrador.repeticion === 'semanal' && (
+          <View style={styles.chips}>
+            {DIAS.map(([numero, etiqueta]) => (
+              <Chip
+                key={numero}
+                label={etiqueta}
+                selected={borrador.diasSemana.includes(numero)}
+                onPress={() =>
+                  cambiar({
+                    diasSemana: borrador.diasSemana.includes(numero)
+                      ? borrador.diasSemana.filter((d) => d !== numero)
+                      : [...borrador.diasSemana, numero],
+                  })
+                }
+              />
+            ))}
+          </View>
+        )}
+        {borrador.repeticion === 'diaMedio' && (
+          <Chip
+            label={`Inicio: ${borrador.inicio ? aFechaTexto(borrador.inicio) : 'elegir fecha'}`}
+            selected={false}
+            onPress={() =>
+              abrirSelector(
+                'date',
+                borrador.inicio ? desdeIsoLocal(borrador.inicio) : new Date(),
+                SIN_TOPE,
+                (elegida) => cambiar({ inicio: aDia(elegida) }),
+              )
+            }
+          />
+        )}
+      </Grupo>
+
+      <Grupo titulo="Término (opcional)">
+        <View style={styles.horario}>
+          <Chip
+            label={
+              borrador.termino
+                ? `Hasta ${aFechaTexto(borrador.termino)}`
+                : 'Sin fecha de término'
+            }
+            selected={false}
+            onPress={() =>
+              abrirSelector(
+                'date',
+                borrador.termino ? desdeIsoLocal(borrador.termino) : new Date(),
+                SIN_TOPE,
+                (elegida) => cambiar({ termino: aDia(elegida) }),
+              )
+            }
+          />
+          {borrador.termino && (
+            <Button
+              label="Quitar"
+              variant="link"
+              onPress={() => cambiar({ termino: null })}
+            />
+          )}
+        </View>
       </Grupo>
 
       <Grupo titulo="Notas">

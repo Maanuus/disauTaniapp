@@ -7,6 +7,7 @@ import {
   prepararAvisos,
   reconstruirRecordatorios,
 } from './notificaciones';
+import { programarRenovacion } from './tareaSegundoPlano';
 
 const avisarFallo = () => console.warn('No se pudieron actualizar los avisos');
 
@@ -14,6 +15,7 @@ const avisarFallo = () => console.warn('No se pudieron actualizar los avisos');
 export function useRecordatorios() {
   useEffect(() => {
     prepararAvisos().then(reconstruirRecordatorios).catch(avisarFallo);
+    programarRenovacion().catch(avisarFallo);
     const respuesta = Notifications.addNotificationResponseReceivedListener(
       (r) => manejarRespuesta(r).catch(avisarFallo),
     );

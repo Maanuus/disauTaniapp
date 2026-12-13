@@ -1,5 +1,6 @@
 import { eq } from 'drizzle-orm';
 
+import { electrolitos } from '@/features/electrolitos/esquema';
 import { episodios } from '@/features/episodios/esquema';
 import { pastillas, tomas } from '@/features/pastillas/esquema';
 import { aIsoLocal } from '@/utils/fechas';
@@ -7,7 +8,7 @@ import { aIsoLocal } from '@/utils/fechas';
 import type { Base } from './cliente';
 import { planFusion } from './fusionCopia';
 
-const TABLAS = { pastillas, episodios, tomas };
+const TABLAS = { pastillas, episodios, tomas, electrolitos };
 type Nombre = keyof typeof TABLAS;
 type Fila = { id: string; updatedAt: string };
 

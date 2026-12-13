@@ -13,7 +13,9 @@ export type Duracion = (typeof DURACIONES)[number];
 
 export const ACTIVIDADES = [
   'dePie',
+  'caminando',
   'sentada',
+  'enLaMicro',
   'ducha',
   'ejercicio',
   'despuesDeComer',

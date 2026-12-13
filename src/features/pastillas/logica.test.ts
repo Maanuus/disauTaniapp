@@ -8,6 +8,8 @@ import {
   nuevaToma,
   ordenarHorarios,
   textoHorarios,
+  textoRepeticion,
+  tocaElDia,
   tomasDelDia,
   type BorradorPastilla,
 } from './logica';
@@ -18,6 +20,10 @@ const completo: BorradorPastilla = {
   dosis: '0,1',
   unidad: 'mg',
   horarios: ['20:00', '08:00'],
+  repeticion: 'diaria',
+  diasSemana: [],
+  inicio: null,
+  termino: null,
   notas: '  con comida  ',
 };
 
@@ -72,7 +78,31 @@ test('aCambiosPastilla limpia el texto y deja notas vacías como null', () => {
     unidad: 'mg',
     horarios: '["08:00","20:00"]',
     notas: null,
+    repeticion: 'diaria',
+    diasSemana: null,
+    inicio: null,
+    termino: null,
     updatedAt: '2026-12-08T09:00:00',
+  });
+});
+
+test('aCambiosPastilla guarda días solo si es semanal, y el inicio solo si es día por medio', () => {
+  const ahora = new Date(2026, 11, 8, 9, 0, 0);
+  expect(
+    aCambiosPastilla(
+      { ...completo, repeticion: 'semanal', diasSemana: [5, 1] },
+      ahora,
+    ),
+  ).toMatchObject({ repeticion: 'semanal', diasSemana: '[1,5]', inicio: null });
+  expect(
+    aCambiosPastilla(
+      { ...completo, repeticion: 'diaMedio', inicio: '2026-12-08' },
+      ahora,
+    ),
+  ).toMatchObject({
+    repeticion: 'diaMedio',
+    diasSemana: null,
+    inicio: '2026-12-08',
   });
 });
 
@@ -85,6 +115,10 @@ test('dePastilla arma el borrador para editar', () => {
       unidad: 'mg',
       horarios: '["08:00"]',
       notas: null,
+      repeticion: null,
+      diasSemana: null,
+      inicio: null,
+      termino: null,
       createdAt: '',
       updatedAt: '',
       deletedAt: null,
@@ -94,7 +128,96 @@ test('dePastilla arma el borrador para editar', () => {
     dosis: '0,1',
     unidad: 'mg',
     horarios: ['08:00'],
+    repeticion: 'diaria',
+    diasSemana: [],
+    inicio: null,
+    termino: null,
     notas: '',
+  });
+});
+
+test('una repetición semanal sin días o diaria con fin antes del inicio no se guarda', () => {
+  expect(
+    camposInvalidos({ ...completo, repeticion: 'semanal', diasSemana: [] }),
+  ).toEqual(['dias']);
+  expect(
+    camposInvalidos({ ...completo, repeticion: 'diaMedio', inicio: null }),
+  ).toEqual(['inicio']);
+  expect(
+    camposInvalidos({
+      ...completo,
+      inicio: '2026-12-10',
+      termino: '2026-12-01',
+    }),
+  ).toEqual(['termino']);
+});
+
+describe('repetición', () => {
+  const base: Pastilla = {
+    id: 'p1',
+    nombre: 'Fludro',
+    dosis: 1,
+    unidad: 'mg',
+    horarios: '["08:00"]',
+    notas: null,
+    repeticion: null,
+    diasSemana: null,
+    inicio: null,
+    termino: null,
+    createdAt: '',
+    updatedAt: '',
+    deletedAt: null,
+  };
+
+  test('sin repetición (copias anteriores) toca todos los días', () => {
+    expect(tocaElDia(base, '2026-12-08')).toBe(true);
+  });
+
+  test('día por medio alterna desde el inicio, también al cruzar meses', () => {
+    const p = {
+      ...base,
+      repeticion: 'diaMedio' as const,
+      inicio: '2026-12-30',
+    };
+    expect(tocaElDia(p, '2026-12-30')).toBe(true);
+    expect(tocaElDia(p, '2026-12-31')).toBe(false);
+    expect(tocaElDia(p, '2027-01-01')).toBe(true);
+    expect(tocaElDia(p, '2026-12-29')).toBe(false);
+  });
+
+  test('días de la semana: 1 es lunes, 7 domingo', () => {
+    // 2026-12-07 es lunes; 2026-12-13 es domingo.
+    const p = { ...base, repeticion: 'semanal' as const, diasSemana: '[1,3]' };
+    expect(tocaElDia(p, '2026-12-07')).toBe(true);
+    expect(tocaElDia(p, '2026-12-08')).toBe(false);
+    expect(tocaElDia(p, '2026-12-09')).toBe(true);
+    expect(tocaElDia(p, '2026-12-13')).toBe(false);
+  });
+
+  test('el término corta la repetición, incluido ese día', () => {
+    const p = { ...base, termino: '2026-12-10' };
+    expect(tocaElDia(p, '2026-12-10')).toBe(true);
+    expect(tocaElDia(p, '2026-12-11')).toBe(false);
+  });
+
+  test('textoRepeticion resume cómo se repite', () => {
+    expect(textoRepeticion(base)).toBe('Todos los días');
+    expect(
+      textoRepeticion({
+        repeticion: 'semanal',
+        diasSemana: '[1,3,5]',
+        inicio: null,
+        termino: null,
+      }),
+    ).toBe('Lun · Mié · Vie');
+    expect(
+      textoRepeticion({
+        repeticion: 'diaMedio',
+        diasSemana: null,
+        inicio: '2026-12-08',
+        termino: '2027-01-31',
+      }),
+    ).toBe('Día por medio desde 08/12/2026 · hasta 31/01/2027');
   });
 });
 
@@ -115,6 +238,10 @@ describe('tomasDelDia', () => {
     unidad: 'mg',
     horarios: JSON.stringify(horarios),
     notas: null,
+    repeticion: null,
+    diasSemana: null,
+    inicio: null,
+    termino: null,
     createdAt: '2026-12-01T09:00:00',
     updatedAt: '2026-12-01T09:00:00',
     deletedAt: null,

@@ -5,6 +5,7 @@ import type { Base } from '@/db/cliente';
 import {
   pastillas,
   tomas,
+  type EstadoRegistro,
   type NuevaPastilla,
   type NuevaToma,
   type Pastilla,
@@ -52,6 +53,20 @@ export async function insertarToma(base: Base, toma: NuevaToma) {
   await base.insert(tomas).values(toma);
 }
 
+/** Cambia una toma ya respondida (Tomada ↔ Omitida) y su hora de registro. */
+export async function actualizarEstadoToma(
+  base: Base,
+  id: string,
+  estado: EstadoRegistro,
+  registradaEn: string,
+  updatedAt: string,
+) {
+  await base
+    .update(tomas)
+    .set({ estado, registradaEn, updatedAt })
+    .where(eq(tomas.id, id));
+}
+
 /** Quita un registro de toma: sirve para "Deshacer". */
 export async function quitarToma(base: Base, id: string) {
   await base.delete(tomas).where(eq(tomas.id, id));
@@ -73,7 +88,17 @@ export function listarTomasDesde(base: Base, dia: string) {
     .where(gte(tomas.programadaPara, `${dia}T00:00:00`));
 }
 
-/** Toma tomada desde un aviso: si ya había una (otro toque), no hace nada. */
-export async function registrarTomaSiFalta(base: Base, toma: NuevaToma) {
-  await base.insert(tomas).values(toma).onConflictDoNothing();
+/** Respuesta desde un aviso: si ya había una toma, la reemplaza (gana la última respuesta). */
+export async function registrarToma(base: Base, toma: NuevaToma) {
+  await base
+    .insert(tomas)
+    .values(toma)
+    .onConflictDoUpdate({
+      target: [tomas.pastillaId, tomas.programadaPara],
+      set: {
+        estado: toma.estado,
+        registradaEn: toma.registradaEn,
+        updatedAt: toma.updatedAt,
+      },
+    });
 }

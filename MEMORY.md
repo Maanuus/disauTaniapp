@@ -27,6 +27,16 @@ servir se borra. Nunca datos personales ni claves.
   más nueva (`updatedAt`). Lo que ya hay y es posterior se conserva.
 - **Datetimepicker** (E1.3): selector nativo para corregir fecha y hora del
   episodio. Solo Android (`selectorFecha.android.ts`); iOS queda en stub.
+- **Renovación de avisos (P2.6):** ventana de 14 días; la tarea
+  `renovar-avisos` (`expo-background-task`, cada 6 h mínimo) la rehace con la app
+  cerrada. Dependencia nueva: build nuevo. Tras cambiar `app.json`, correr
+  `npx expo prebuild --clean` (el `android/` viejo no tenía alarmas exactas ni
+  SQLCipher). `allowBackup: false`: no sale nada a Google Drive.
+- **Trampa R8 (release):** con minificación activa, WorkManager queda sin
+  constructor (`WorkDatabase_Impl.<init>`) y la app se cierra al abrir. Se
+  desactiva con `plugins/sinOfuscadoRelease.js`. Subir cuando haya reglas keep.
+- **Electrolitos (R3.5):** solo registro de hora, sin avisos. Tipo fijo
+  (cápsula o bebida) más nombre libre opcional. Va en Hoy, debajo de "Ver mis episodios".
 
 ## Decisiones (y por qué)
 

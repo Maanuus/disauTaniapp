@@ -38,7 +38,9 @@ const DURACION: Record<Duracion, string> = {
 };
 const ACTIVIDAD: Record<Actividad, string> = {
   dePie: 'De pie',
+  caminando: 'Caminando',
   sentada: 'Sentada',
+  enLaMicro: 'En la micro',
   ducha: 'Ducha',
   ejercicio: 'Ejercicio',
   despuesDeComer: 'Después de comer',

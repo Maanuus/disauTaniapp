@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, layout } from '@/theme';
 
-/** Fondo, scroll, padding de pantalla y margen superior seguro. */
+/** Fondo, scroll y márgenes seguros arriba y abajo (la barra del sistema tapa el borde inferior). */
 export function Screen({ children }: { children: React.ReactNode }) {
   const insets = useSafeAreaInsets();
   return (
@@ -11,7 +11,10 @@ export function Screen({ children }: { children: React.ReactNode }) {
       style={styles.screen}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + layout.screenPadding },
+        {
+          paddingTop: insets.top + layout.screenPadding,
+          paddingBottom: insets.bottom + layout.screenPadding,
+        },
       ]}
     >
       {children}

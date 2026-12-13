@@ -3,8 +3,15 @@ import { real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 export const UNIDADES = ['mg', 'comprimido', 'gotas', 'ml'] as const;
 export type Unidad = (typeof UNIDADES)[number];
 
+export const REPETICIONES = ['diaria', 'diaMedio', 'semanal'] as const;
+export type Repeticion = (typeof REPETICIONES)[number];
+
 // Horarios como lista JSON de textos "HH:MM" (ver logica.ts).
 // Fechas como texto ISO en hora local; borrado suave con deletedAt.
+// Repetición: null = diaria (las filas anteriores a P2.6 quedan así).
+// diasSemana: lista JSON de 1 (lunes) a 7 (domingo), solo si es semanal.
+// inicio: "AAAA-MM-DD" del primer día, solo si es día por medio.
+// termino: "AAAA-MM-DD", opcional; después no se programan tomas.
 export const pastillas = sqliteTable('pastillas', {
   id: text('id').primaryKey(), // UUID
   nombre: text('nombre').notNull(),
@@ -12,6 +19,10 @@ export const pastillas = sqliteTable('pastillas', {
   unidad: text('unidad', { enum: UNIDADES }).notNull(),
   horarios: text('horarios').notNull(),
   notas: text('notas'),
+  repeticion: text('repeticion', { enum: REPETICIONES }),
+  diasSemana: text('diasSemana'),
+  inicio: text('inicio'),
+  termino: text('termino'),
   createdAt: text('createdAt').notNull(),
   updatedAt: text('updatedAt').notNull(),
   deletedAt: text('deletedAt'),

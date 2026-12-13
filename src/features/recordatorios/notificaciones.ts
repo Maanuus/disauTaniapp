@@ -7,12 +7,13 @@ import { nuevaToma } from '@/features/pastillas/logica';
 import {
   listarPastillas,
   listarTomasDesde,
-  registrarTomaSiFalta,
+  registrarToma,
 } from '@/features/pastillas/repositorio';
 import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
 import {
   horaInsistencia,
+  insistenciasPendientes,
   MINUTOS_POSPONER,
   proximosAvisos,
   siguientePosposicion,
@@ -145,6 +146,13 @@ async function hacerReconstruccion() {
       await programarFecha(contenidoInsistencia(aviso), insistencia);
     }
   }
+  // Tomas vencidas hace poco: solo les queda la insistencia.
+  for (const aviso of insistenciasPendientes(pastillas, tomas, ahora)) {
+    await programarFecha(
+      contenidoInsistencia(aviso),
+      horaInsistencia(aviso.programadaPara),
+    );
+  }
 }
 
 async function programarFecha(
@@ -209,7 +217,7 @@ export async function manejarRespuesta(
 
   if (respuesta.actionIdentifier === ACCION_TOMADA) {
     await cancelarInsistencia(pastillaId, programadaPara);
-    await registrarTomaSiFalta(
+    await registrarToma(
       obtenerBase(),
       nuevaToma(
         pastillaId,

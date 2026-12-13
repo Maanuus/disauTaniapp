@@ -4,6 +4,7 @@ import type {
   EstadoRegistro,
   NuevaToma,
   Pastilla,
+  Repeticion,
   Toma,
   Unidad,
 } from './esquema';
@@ -14,10 +15,18 @@ export type BorradorPastilla = {
   dosis: string;
   unidad: Unidad | null;
   horarios: string[];
+  repeticion: Repeticion;
+  /** Lunes = 1 … domingo = 7; solo se usa si es semanal. */
+  diasSemana: number[];
+  /** "AAAA-MM-DD"; solo se usa si es día por medio. */
+  inicio: string | null;
+  /** "AAAA-MM-DD", opcional. */
+  termino: string | null;
   notas: string;
 };
 
-export type CampoPastilla = 'nombre' | 'dosis' | 'unidad' | 'horarios';
+export type CampoPastilla =
+  'nombre' | 'dosis' | 'unidad' | 'horarios' | 'dias' | 'inicio' | 'termino';
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DOSIS = /^\d+([.,]\d+)?$/;
@@ -27,6 +36,10 @@ export const borradorVacio = (): BorradorPastilla => ({
   dosis: '',
   unidad: null,
   horarios: [],
+  repeticion: 'diaria',
+  diasSemana: [],
+  inicio: null,
+  termino: null,
   notas: '',
 });
 
@@ -45,7 +58,78 @@ export function camposInvalidos(borrador: BorradorPastilla): CampoPastilla[] {
   ) {
     invalidos.push('horarios');
   }
+  if (borrador.repeticion === 'semanal' && borrador.diasSemana.length === 0) {
+    invalidos.push('dias');
+  }
+  if (borrador.repeticion === 'diaMedio' && borrador.inicio === null) {
+    invalidos.push('inicio');
+  }
+  if (
+    borrador.termino !== null &&
+    borrador.inicio !== null &&
+    borrador.termino < borrador.inicio
+  ) {
+    invalidos.push('termino');
+  }
   return invalidos;
+}
+
+/** "AAAA-MM-DD" de una fecha local. */
+export const aDia = (fecha: Date) => aIsoLocal(fecha).slice(0, 10);
+
+const aMilisUtc = (dia: string) => {
+  const [anio, mes, dia2] = dia.split('-').map(Number);
+  return Date.UTC(anio, mes - 1, dia2);
+};
+
+/** Días enteros entre dos "AAAA-MM-DD"; en UTC, el cambio de hora no lo altera. */
+const diasEntre = (desde: string, hasta: string) =>
+  Math.round((aMilisUtc(hasta) - aMilisUtc(desde)) / 86_400_000);
+
+/** Lunes = 1 … domingo = 7. */
+const diaDeLaSemana = (dia: string) => {
+  const js = new Date(aMilisUtc(dia)).getUTCDay();
+  return js === 0 ? 7 : js;
+};
+
+/** Si la pastilla toca ese día ("AAAA-MM-DD"). Repetición null = diaria. */
+export function tocaElDia(pastilla: Pastilla, dia: string): boolean {
+  if (pastilla.inicio && dia < pastilla.inicio) return false;
+  if (pastilla.termino && dia > pastilla.termino) return false;
+  if (pastilla.repeticion === 'diaMedio') {
+    return (
+      pastilla.inicio !== null && diasEntre(pastilla.inicio, dia) % 2 === 0
+    );
+  }
+  if (pastilla.repeticion === 'semanal') {
+    const dias = JSON.parse(pastilla.diasSemana ?? '[]') as number[];
+    return dias.includes(diaDeLaSemana(dia));
+  }
+  return true;
+}
+
+const DIAS_CORTOS = ['', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+/** "AAAA-MM-DD" a "dd/mm/aaaa". */
+export const aFechaTexto = (dia: string) =>
+  `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`;
+
+/** Cómo se repite, para la lista: "Lun · Mié · Vie", "Día por medio desde 08/12/2026"... */
+export function textoRepeticion(
+  pastilla: Pick<Pastilla, 'repeticion' | 'diasSemana' | 'inicio' | 'termino'>,
+): string {
+  let base = 'Todos los días';
+  if (pastilla.repeticion === 'diaMedio') {
+    base = pastilla.inicio
+      ? `Día por medio desde ${aFechaTexto(pastilla.inicio)}`
+      : 'Día por medio';
+  } else if (pastilla.repeticion === 'semanal') {
+    const dias = JSON.parse(pastilla.diasSemana ?? '[]') as number[];
+    base = dias.map((d) => DIAS_CORTOS[d]).join(' · ');
+  }
+  return pastilla.termino
+    ? `${base} · hasta ${aFechaTexto(pastilla.termino)}`
+    : base;
 }
 
 /** Horarios sin repetir y en orden: "08:00", "20:00". */
@@ -80,6 +164,10 @@ export type CambiosPastilla = {
   unidad: Unidad;
   horarios: string;
   notas: string | null;
+  repeticion: Repeticion;
+  diasSemana: string | null;
+  inicio: string | null;
+  termino: string | null;
   updatedAt: string;
 };
 
@@ -92,12 +180,20 @@ export function aCambiosPastilla(
     return null;
   }
   const notas = borrador.notas.trim();
+  // Solo se guarda lo que aplica a la repetición elegida.
   return {
     nombre: borrador.nombre.trim(),
     dosis: Number(borrador.dosis.trim().replace(',', '.')),
     unidad: borrador.unidad,
     horarios: JSON.stringify(ordenarHorarios(borrador.horarios)),
     notas: notas === '' ? null : notas,
+    repeticion: borrador.repeticion,
+    diasSemana:
+      borrador.repeticion === 'semanal'
+        ? JSON.stringify([...borrador.diasSemana].sort())
+        : null,
+    inicio: borrador.repeticion === 'diaMedio' ? borrador.inicio : null,
+    termino: borrador.termino,
     updatedAt: aIsoLocal(ahora),
   };
 }
@@ -109,6 +205,10 @@ export function dePastilla(pastilla: Pastilla): BorradorPastilla {
     dosis: String(pastilla.dosis).replace('.', ','),
     unidad: pastilla.unidad,
     horarios: JSON.parse(pastilla.horarios),
+    repeticion: pastilla.repeticion ?? 'diaria',
+    diasSemana: JSON.parse(pastilla.diasSemana ?? '[]'),
+    inicio: pastilla.inicio,
+    termino: pastilla.termino,
     notas: pastilla.notas ?? '',
   };
 }
@@ -142,6 +242,7 @@ export function tomasDelDia(
   );
   const filas: FilaToma[] = [];
   for (const pastilla of pastillas) {
+    if (!tocaElDia(pastilla, dia)) continue;
     for (const hora of JSON.parse(pastilla.horarios) as string[]) {
       const programadaPara = `${dia}T${hora}:00`;
       const registro = porClave.get(`${pastilla.id}|${programadaPara}`);
