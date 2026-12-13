@@ -42,7 +42,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | P2.5 | …que las alertas no fallen | Insistencia a los 15 min, alarmas exactas, "Revisar mis alertas" y franja en Hoy (probar en teléfono) | 🔄 |
 | P2.6 | …horarios flexibles | Días de la semana, día por medio, inicio y término opcional (probar en emulador) | 🔄 |
 | P2.7 | …saber cuándo se me acaban | Stock y tarjeta de stock bajo en Hoy (probar en emulador) | 🔄 |
-| P2.8 | …ver mi adherencia | Semanal y mensual | ⏳ |
+| P2.8 | …ver mi adherencia | Reportes: semana y mes, día por día y por pastilla (probar en emulador) | 🔄 |
 
 ## Épica 6a — Cifrado (parte del MVP)
 

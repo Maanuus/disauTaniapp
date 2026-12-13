@@ -123,8 +123,22 @@ const diaDeLaSemana = (dia: string) => {
   return js === 0 ? 7 : js;
 };
 
+/** Lo que define cuándo se toma una pastilla. */
+export type Horario = Pick<
+  Pastilla,
+  'horarios' | 'repeticion' | 'diasSemana' | 'inicio' | 'termino'
+>;
+
+/** Si cambió algo que mueve las tomas (repetición null = diaria). */
+export const cambiaElHorario = (antes: Horario, despues: Horario) =>
+  antes.horarios !== despues.horarios ||
+  (antes.repeticion ?? 'diaria') !== (despues.repeticion ?? 'diaria') ||
+  antes.diasSemana !== despues.diasSemana ||
+  antes.inicio !== despues.inicio ||
+  antes.termino !== despues.termino;
+
 /** Si la pastilla toca ese día ("AAAA-MM-DD"). Repetición null = diaria. */
-export function tocaElDia(pastilla: Pastilla, dia: string): boolean {
+export function tocaElDia(pastilla: Horario, dia: string): boolean {
   if (pastilla.inicio && dia < pastilla.inicio) return false;
   if (pastilla.termino && dia > pastilla.termino) return false;
   if (pastilla.repeticion === 'diaMedio') {

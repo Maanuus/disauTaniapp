@@ -62,3 +62,21 @@ export const tomas = sqliteTable(
 
 export type Toma = typeof tomas.$inferSelect;
 export type NuevaToma = typeof tomas.$inferInsert;
+
+// Historial de horarios, para calcular la adherencia de días pasados. Solo se
+// llena cuando un horario cambia: una pastilla sin filas usa el actual.
+// Cada versión rige desde `desde` hasta la siguiente. id = "pastillaId|desde".
+export const horariosPastilla = sqliteTable('horariosPastilla', {
+  id: text('id').primaryKey(),
+  pastillaId: text('pastillaId').notNull(),
+  desde: text('desde').notNull(), // ISO local
+  horarios: text('horarios').notNull(),
+  repeticion: text('repeticion', { enum: REPETICIONES }),
+  diasSemana: text('diasSemana'),
+  inicio: text('inicio'),
+  termino: text('termino'),
+  createdAt: text('createdAt').notNull(),
+  updatedAt: text('updatedAt').notNull(),
+});
+
+export type HorarioPastilla = typeof horariosPastilla.$inferSelect;

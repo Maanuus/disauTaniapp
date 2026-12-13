@@ -6,6 +6,7 @@ import {
   borrarPastilla,
   insertarPastilla,
   insertarToma,
+  listarHorarios,
   listarPastillas,
   listarTomasDelDia,
   obtenerPastilla,
@@ -130,4 +131,43 @@ test('registrarToma: la última respuesta reemplaza a la anterior', async () => 
     estado: 'tomada',
     registradaEn: '2026-12-08T08:20:00',
   });
+});
+
+test('el historial de horarios solo se llena cuando el horario cambia', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, pastilla);
+  const cambios = {
+    nombre: 'Fludrocortisona',
+    dosis: 0.1,
+    unidad: 'mg' as const,
+    horarios: '["08:00"]',
+    notas: null,
+    repeticion: 'diaria' as const,
+    diasSemana: null,
+    inicio: null,
+    termino: null,
+    stock: 10,
+    porToma: 1,
+    stockDesde: '2026-12-09T10:00:00',
+    updatedAt: '2026-12-09T10:00:00',
+  };
+  await actualizarPastilla(base, 'p1', cambios);
+  expect(await listarHorarios(base)).toEqual([]);
+
+  await actualizarPastilla(base, 'p1', {
+    ...cambios,
+    horarios: '["20:00"]',
+    updatedAt: '2026-12-10T10:00:00',
+  });
+  await actualizarPastilla(base, 'p1', {
+    ...cambios,
+    horarios: '["21:00"]',
+    updatedAt: '2026-12-11T10:00:00',
+  });
+  const historial = await listarHorarios(base);
+  expect(historial.map((h) => [h.desde, h.horarios])).toEqual([
+    ['2026-12-08T09:00:00', '["08:00"]'],
+    ['2026-12-10T10:00:00', '["20:00"]'],
+    ['2026-12-11T10:00:00', '["21:00"]'],
+  ]);
 });

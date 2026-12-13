@@ -35,6 +35,8 @@ export const sizes = {
   tabPillWidth: 64,
   tabPillHeight: 32,
   icon: 24,
+  /** Ícono dentro de una marca de 24. */
+  iconSmall: 16,
   iconEpisode: 28,
   iconStroke: 2,
 } as const;
