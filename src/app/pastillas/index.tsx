@@ -7,7 +7,7 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
 import { ListaPastillas } from '@/features/pastillas/ListaPastillas';
-import { textoHorarios } from '@/features/pastillas/logica';
+import { textoHorarios, textoRepeticion } from '@/features/pastillas/logica';
 import { PASTILLA_NUEVA } from '@/features/pastillas/useDetallePastilla';
 import { usePastillas } from '@/features/pastillas/usePastillas';
 import { colors, sizes } from '@/theme';
@@ -36,7 +36,7 @@ export default function Pastillas() {
           filas={pastillas.map((p) => ({
             id: p.id,
             titulo: `${p.nombre} · ${String(p.dosis).replace('.', ',')} ${p.unidad}`,
-            detalle: textoHorarios(JSON.parse(p.horarios)),
+            detalle: `${textoRepeticion(p)} · ${textoHorarios(JSON.parse(p.horarios))}`,
           }))}
           onElegir={(id) =>
             router.push({ pathname: '/pastillas/[id]', params: { id } })

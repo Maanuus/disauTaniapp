@@ -39,6 +39,10 @@ test('actualizarPastilla cambia solo lo enviado', async () => {
     unidad: 'mg',
     horarios: '["20:00"]',
     notas: 'con comida',
+    repeticion: 'diaria',
+    diasSemana: null,
+    inicio: null,
+    termino: null,
     updatedAt: '2026-12-09T10:00:00',
   });
   expect(await obtenerPastilla(base, 'p1')).toMatchObject({

@@ -1,8 +1,9 @@
 import type { Pastilla, Toma } from '@/features/pastillas/esquema';
+import { tocaElDia } from '@/features/pastillas/logica';
 import { aIsoLocal } from '@/utils/fechas';
 
 /** Días hacia adelante que se programan (la ventana se rehace al abrir la app). */
-export const DIAS_DE_AVISOS = 2;
+export const DIAS_DE_AVISOS = 14;
 /** Límite de avisos pendientes: iOS admite unos 64. */
 export const MAXIMO_AVISOS = 60;
 export const MINUTOS_POSPONER = 10;
@@ -52,6 +53,7 @@ export function proximosAvisos(
     ).slice(0, 10);
     for (const pastilla of pastillas) {
       if (pastilla.deletedAt) continue;
+      if (!tocaElDia(pastilla, dia)) continue;
       for (const hora of JSON.parse(pastilla.horarios) as string[]) {
         const programadaPara = `${dia}T${hora}:00`;
         if (
