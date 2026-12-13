@@ -7,7 +7,7 @@ import { nuevaToma } from '@/features/pastillas/logica';
 import {
   listarPastillas,
   listarTomasDesde,
-  registrarTomaSiFalta,
+  registrarToma,
 } from '@/features/pastillas/repositorio';
 import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
@@ -209,7 +209,7 @@ export async function manejarRespuesta(
 
   if (respuesta.actionIdentifier === ACCION_TOMADA) {
     await cancelarInsistencia(pastillaId, programadaPara);
-    await registrarTomaSiFalta(
+    await registrarToma(
       obtenerBase(),
       nuevaToma(
         pastillaId,

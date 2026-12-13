@@ -88,7 +88,17 @@ export function listarTomasDesde(base: Base, dia: string) {
     .where(gte(tomas.programadaPara, `${dia}T00:00:00`));
 }
 
-/** Toma tomada desde un aviso: si ya había una (otro toque), no hace nada. */
-export async function registrarTomaSiFalta(base: Base, toma: NuevaToma) {
-  await base.insert(tomas).values(toma).onConflictDoNothing();
+/** Respuesta desde un aviso: si ya había una toma, la reemplaza (gana la última respuesta). */
+export async function registrarToma(base: Base, toma: NuevaToma) {
+  await base
+    .insert(tomas)
+    .values(toma)
+    .onConflictDoUpdate({
+      target: [tomas.pastillaId, tomas.programadaPara],
+      set: {
+        estado: toma.estado,
+        registradaEn: toma.registradaEn,
+        updatedAt: toma.updatedAt,
+      },
+    });
 }

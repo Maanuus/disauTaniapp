@@ -10,6 +10,7 @@ import {
   listarTomasDelDia,
   obtenerPastilla,
   quitarToma,
+  registrarToma,
 } from './repositorio';
 
 const pastilla: NuevaPastilla = {
@@ -99,4 +100,31 @@ test('listarTomasDelDia trae solo las tomas de ese día, y quitarToma las borra'
 
   await quitarToma(base, 't1');
   expect(await listarTomasDelDia(base, '2026-12-08')).toEqual([]);
+});
+
+test('registrarToma: la última respuesta reemplaza a la anterior', async () => {
+  const base = await abrirBaseDePrueba();
+  await insertarPastilla(base, pastilla);
+  const respuesta = (
+    id: string,
+    estado: 'tomada' | 'omitida',
+    hora: string,
+  ) => ({
+    id,
+    pastillaId: 'p1',
+    programadaPara: '2026-12-08T08:00:00',
+    estado,
+    registradaEn: hora,
+    createdAt: hora,
+    updatedAt: hora,
+  });
+  await registrarToma(base, respuesta('t1', 'omitida', '2026-12-08T08:10:00'));
+  await registrarToma(base, respuesta('t2', 'tomada', '2026-12-08T08:20:00'));
+
+  const delDia = await listarTomasDelDia(base, '2026-12-08');
+  expect(delDia).toHaveLength(1);
+  expect(delDia[0]).toMatchObject({
+    estado: 'tomada',
+    registradaEn: '2026-12-08T08:20:00',
+  });
 });
