@@ -3,6 +3,7 @@ import { eq, gte, isNull, like } from 'drizzle-orm';
 import type { Base } from '@/db/cliente';
 
 import {
+  horariosPastilla,
   pastillas,
   tomas,
   type EstadoRegistro,
@@ -10,7 +11,7 @@ import {
   type NuevaToma,
   type Pastilla,
 } from './esquema';
-import type { CambiosPastilla } from './logica';
+import { cambiaElHorario, type CambiosPastilla, type Horario } from './logica';
 
 export async function insertarPastilla(base: Base, pastilla: NuevaPastilla) {
   await base.insert(pastillas).values(pastilla);
@@ -29,7 +30,45 @@ export async function actualizarPastilla(
   id: string,
   cambios: CambiosPastilla,
 ) {
+  const antes = await obtenerPastilla(base, id);
+  const cambia = antes !== null && cambiaElHorario(antes, cambios);
+  // El horario anterior, si todavía no estaba en el historial.
+  if (cambia) await guardarHorario(base, id, antes, antes.createdAt);
   await base.update(pastillas).set(cambios).where(eq(pastillas.id, id));
+  if (cambia) await guardarHorario(base, id, cambios, cambios.updatedAt, true);
+}
+
+async function guardarHorario(
+  base: Base,
+  pastillaId: string,
+  { horarios, repeticion, diasSemana, inicio, termino }: Horario,
+  desde: string,
+  reemplazar = false,
+) {
+  const horario = { horarios, repeticion, diasSemana, inicio, termino };
+  const insercion = base.insert(horariosPastilla).values({
+    ...horario,
+    id: `${pastillaId}|${desde}`,
+    pastillaId,
+    desde,
+    createdAt: desde,
+    updatedAt: desde,
+  });
+  await (reemplazar
+    ? insercion.onConflictDoUpdate({
+        target: horariosPastilla.id,
+        set: horario,
+      })
+    : insercion.onConflictDoNothing());
+}
+
+export function listarHorarios(base: Base) {
+  return base.select().from(horariosPastilla);
+}
+
+/** También las borradas: su historial cuenta para la adherencia. */
+export function listarPastillasConBorradas(base: Base) {
+  return base.select().from(pastillas);
 }
 
 /** Borrado suave: la pastilla sale de la lista pero el historial de tomas queda. */

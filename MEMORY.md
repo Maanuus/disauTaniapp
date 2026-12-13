@@ -42,6 +42,10 @@ servir se borra. Nunca datos personales ni claves.
   lo que queda = conteo − tomas "Tomada" × `porToma`. Aviso solo en Hoy cuando no
   cubre 7 días más. Sin notificación ni umbral configurable.
 
+- **Adherencia (P2.8):** semana y mes calendario en Reportes. Los horarios
+  anteriores van en `horariosPastilla`, que solo se llena al cambiar un horario
+  (sin filas = vale el actual). Lo respondido siempre cuenta.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1
@@ -88,6 +92,9 @@ servir se borra. Nunca datos personales ni claves.
 
 ## Trampas conocidas
 
+- **Web sin memoria:** `expo start --web` se cayó 3 veces con el heap de Node
+  lleno (causa sin revisar). Para ver una pantalla:
+  `npx expo export --platform web` y `npx expo serve dist`.
 - **Cifrado (S6.1a):** `useSQLCipher` exige build nuevo. Activarlo no cifra una
   base existente: sin clave guardada se borra `disautonomia.db` (sin datos
   reales). La clave va en `expo-secure-store`; se abre en `prepararBase()`,
