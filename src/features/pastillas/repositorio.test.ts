@@ -44,6 +44,9 @@ test('actualizarPastilla cambia solo lo enviado', async () => {
     diasSemana: null,
     inicio: null,
     termino: null,
+    stock: null,
+    porToma: null,
+    stockDesde: null,
     updatedAt: '2026-12-09T10:00:00',
   });
   expect(await obtenerPastilla(base, 'p1')).toMatchObject({

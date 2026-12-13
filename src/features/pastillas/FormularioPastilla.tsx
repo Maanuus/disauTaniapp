@@ -28,6 +28,8 @@ const ETIQUETA_CAMPO: Record<CampoPastilla, string> = {
   dias: 'al menos un día de la semana',
   inicio: 'fecha de inicio',
   termino: 'fecha de término posterior al inicio',
+  stock: 'cuántas te quedan (un número)',
+  porToma: 'cuántas usas en cada toma',
 };
 
 const REPETICION: Record<Repeticion, string> = {
@@ -214,6 +216,32 @@ export function FormularioPastilla({ inicial, onGuardar, onBorrar }: Props) {
             />
           )}
         </View>
+      </Grupo>
+
+      <Grupo titulo="¿Cuántas te quedan? (opcional)">
+        <TextInput
+          value={borrador.stock}
+          onChangeText={(stock) => cambiar({ stock })}
+          placeholder="Ej. 30"
+          placeholderTextColor={colors.inkSoft}
+          keyboardType="decimal-pad"
+          accessibilityLabel="Cuántas te quedan"
+          style={[type.body, corner, styles.campo]}
+        />
+        {borrador.stock.trim() !== '' && (
+          <>
+            <Text color="inkSoft">Cuántas usas en cada toma</Text>
+            <TextInput
+              value={borrador.porToma}
+              onChangeText={(porToma) => cambiar({ porToma })}
+              placeholder="Ej. 1 o 0,5"
+              placeholderTextColor={colors.inkSoft}
+              keyboardType="decimal-pad"
+              accessibilityLabel="Cuántas usas en cada toma"
+              style={[type.body, corner, styles.campo]}
+            />
+          </>
+        )}
       </Grupo>
 
       <Grupo titulo="Notas">

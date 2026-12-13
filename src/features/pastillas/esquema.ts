@@ -12,6 +12,8 @@ export type Repeticion = (typeof REPETICIONES)[number];
 // diasSemana: lista JSON de 1 (lunes) a 7 (domingo), solo si es semanal.
 // inicio: "AAAA-MM-DD" del primer día, solo si es día por medio.
 // termino: "AAAA-MM-DD", opcional; después no se programan tomas.
+// stock: unidades contadas en stockDesde; porToma: cuántas usa cada toma.
+// Lo que queda se calcula (ver stock.ts); null = no lleva stock.
 export const pastillas = sqliteTable('pastillas', {
   id: text('id').primaryKey(), // UUID
   nombre: text('nombre').notNull(),
@@ -23,6 +25,9 @@ export const pastillas = sqliteTable('pastillas', {
   diasSemana: text('diasSemana'),
   inicio: text('inicio'),
   termino: text('termino'),
+  stock: real('stock'),
+  porToma: real('porToma'),
+  stockDesde: text('stockDesde'),
   createdAt: text('createdAt').notNull(),
   updatedAt: text('updatedAt').notNull(),
   deletedAt: text('deletedAt'),

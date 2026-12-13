@@ -23,13 +23,34 @@ export type BorradorPastilla = {
   /** "AAAA-MM-DD", opcional. */
   termino: string | null;
   notas: string;
+  /** Cuántas quedan; vacío = no lleva stock. */
+  stock: string;
+  porToma: string;
+  /** Lo mostrado al abrir: si no cambia, se conserva el conteo guardado. */
+  conteo: {
+    texto: string;
+    stock: number;
+    porToma: number;
+    stockDesde: string;
+  } | null;
 };
 
 export type CampoPastilla =
-  'nombre' | 'dosis' | 'unidad' | 'horarios' | 'dias' | 'inicio' | 'termino';
+  | 'nombre'
+  | 'dosis'
+  | 'unidad'
+  | 'horarios'
+  | 'dias'
+  | 'inicio'
+  | 'termino'
+  | 'stock'
+  | 'porToma';
 
 const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
 const DOSIS = /^\d+([.,]\d+)?$/;
+
+const aNumero = (texto: string) => Number(texto.trim().replace(',', '.'));
+const aTexto = (numero: number) => String(numero).replace('.', ',');
 
 export const borradorVacio = (): BorradorPastilla => ({
   nombre: '',
@@ -41,6 +62,9 @@ export const borradorVacio = (): BorradorPastilla => ({
   inicio: null,
   termino: null,
   notas: '',
+  stock: '',
+  porToma: '1',
+  conteo: null,
 });
 
 /** Campos que faltan o están mal. Lista vacía = se puede guardar. */
@@ -70,6 +94,13 @@ export function camposInvalidos(borrador: BorradorPastilla): CampoPastilla[] {
     borrador.termino < borrador.inicio
   ) {
     invalidos.push('termino');
+  }
+  if (borrador.stock.trim() !== '') {
+    if (!DOSIS.test(borrador.stock.trim())) invalidos.push('stock');
+    const porToma = borrador.porToma.trim();
+    if (!DOSIS.test(porToma) || aNumero(porToma) <= 0) {
+      invalidos.push('porToma');
+    }
   }
   return invalidos;
 }
@@ -168,6 +199,9 @@ export type CambiosPastilla = {
   diasSemana: string | null;
   inicio: string | null;
   termino: string | null;
+  stock: number | null;
+  porToma: number | null;
+  stockDesde: string | null;
   updatedAt: string;
 };
 
@@ -194,12 +228,35 @@ export function aCambiosPastilla(
         : null,
     inicio: borrador.repeticion === 'diaMedio' ? borrador.inicio : null,
     termino: borrador.termino,
+    ...aStock(borrador, ahora),
     updatedAt: aIsoLocal(ahora),
   };
 }
 
-/** Pastilla guardada a borrador para editarla. */
-export function dePastilla(pastilla: Pastilla): BorradorPastilla {
+/** Un conteo nuevo solo si cambió la cantidad o el uso por toma. */
+function aStock(borrador: BorradorPastilla, ahora: Date) {
+  const { conteo } = borrador;
+  if (borrador.stock.trim() === '') {
+    return { stock: null, porToma: null, stockDesde: null };
+  }
+  const porToma = aNumero(borrador.porToma);
+  if (conteo && borrador.stock === conteo.texto && porToma === conteo.porToma) {
+    return { stock: conteo.stock, porToma, stockDesde: conteo.stockDesde };
+  }
+  return {
+    stock: aNumero(borrador.stock),
+    porToma,
+    stockDesde: aIsoLocal(ahora),
+  };
+}
+
+/** Pastilla guardada a borrador para editarla. `quedan` es lo que se muestra. */
+export function dePastilla(
+  pastilla: Pastilla,
+  quedan: number | null = pastilla.stock,
+): BorradorPastilla {
+  const texto = quedan === null ? '' : aTexto(quedan);
+  const { stock, porToma, stockDesde } = pastilla;
   return {
     nombre: pastilla.nombre,
     dosis: String(pastilla.dosis).replace('.', ','),
@@ -210,6 +267,12 @@ export function dePastilla(pastilla: Pastilla): BorradorPastilla {
     inicio: pastilla.inicio,
     termino: pastilla.termino,
     notas: pastilla.notas ?? '',
+    stock: texto,
+    porToma: porToma === null ? '1' : aTexto(porToma),
+    conteo:
+      stock !== null && porToma !== null && stockDesde !== null
+        ? { texto, stock, porToma, stockDesde }
+        : null,
   };
 }
 

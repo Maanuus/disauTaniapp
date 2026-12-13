@@ -38,6 +38,10 @@ servir se borra. Nunca datos personales ni claves.
 - **Electrolitos (R3.5):** solo registro de hora, sin avisos. Tipo fijo
   (cápsula o bebida) más nombre libre opcional. Va en Hoy, debajo de "Ver mis episodios".
 
+- **Stock (P2.7):** no se descuenta; se guarda el conteo (`stock`, `stockDesde`) y
+  lo que queda = conteo − tomas "Tomada" × `porToma`. Aviso solo en Hoy cuando no
+  cubre 7 días más. Sin notificación ni umbral configurable.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

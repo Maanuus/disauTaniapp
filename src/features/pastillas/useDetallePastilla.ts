@@ -13,8 +13,10 @@ import {
   actualizarPastilla,
   borrarPastilla,
   insertarPastilla,
+  listarTomasRegistradasDesde,
   obtenerPastilla,
 } from './repositorio';
+import { restante } from './stock';
 import { aIsoLocal } from '@/utils/fechas';
 
 /** Id de la ruta para crear una pastilla nueva. */
@@ -30,12 +32,25 @@ export function useDetallePastilla(id: string) {
     nueva ? null : undefined,
   );
 
+  const [quedan, setQuedan] = useState<number | null>(null);
+
   useEffect(() => {
-    if (!nueva) obtenerPastilla(obtenerBase(), id).then(setPastilla);
+    if (nueva) return;
+    const cargar = async () => {
+      const base = obtenerBase();
+      const fila = await obtenerPastilla(base, id);
+      if (fila?.stockDesde) {
+        const tomas = await listarTomasRegistradasDesde(base, fila.stockDesde);
+        setQuedan(restante(fila, tomas));
+      }
+      setPastilla(fila);
+    };
+    cargar();
   }, [id, nueva]);
 
   return {
     pastilla,
+    quedan,
     guardar: async (borrador: BorradorPastilla) => {
       const ahora = new Date();
       const cambios = aCambiosPastilla(borrador, ahora);

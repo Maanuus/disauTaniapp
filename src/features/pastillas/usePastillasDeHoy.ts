@@ -14,13 +14,17 @@ import {
   insertarToma,
   listarPastillas,
   listarTomasDelDia,
+  listarTomasRegistradasDesde,
   quitarToma,
 } from './repositorio';
+import { alertasStock, inicioConteo, type AlertaStock } from './stock';
 
 /** Tomas de hoy; se recargan al volver a la pantalla. Marcar avisa con "Deshacer". */
 export function usePastillasDeHoy() {
   const mostrar = useToast();
   const [filas, setFilas] = useState<FilaToma[] | null>(null);
+
+  const [alertas, setAlertas] = useState<AlertaStock[]>([]);
 
   const recargar = useCallback(async () => {
     const ahora = new Date();
@@ -31,9 +35,17 @@ export function usePastillasDeHoy() {
         listarTomasDelDia(base, aIsoLocal(ahora).slice(0, 10)),
       ]);
       setFilas(tomasDelDia(pastillas, registros, ahora));
+      const desde = inicioConteo(pastillas);
+      const contadas = desde
+        ? await listarTomasRegistradasDesde(base, desde)
+        : [];
+      // Las de hoy van aparte: una respondida antes del conteo también cuenta.
+      const porId = new Map([...contadas, ...registros].map((t) => [t.id, t]));
+      setAlertas(alertasStock(pastillas, [...porId.values()], ahora));
     } catch {
       // shortcut: sin base (web) la tarjeta se oculta en vez de tumbar Hoy; en el teléfono no debería pasar.
       setFilas(null);
+      setAlertas([]);
     }
   }, []);
 
@@ -98,5 +110,5 @@ export function usePastillasDeHoy() {
     });
   };
 
-  return { filas, marcar };
+  return { filas, alertas, marcar };
 }
