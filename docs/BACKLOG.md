@@ -62,6 +62,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | R3.2 | …anotar síntomas 0–3 en menos de 10 s | ⏳ |
 | R3.3 | …anotar mediciones con avisos de rango suaves | ⏳ |
 | R3.4 | …hacer el test de pie guiado | ⏳ |
+| R3.5 | …anotar cuándo tomo electrolitos (cápsula o bebida, con nombre opcional) desde Hoy | ✅ |
 
 ## Épica 4 — Controles médicos
 
