@@ -5,6 +5,7 @@ import type { Base } from '@/db/cliente';
 import {
   pastillas,
   tomas,
+  type EstadoRegistro,
   type NuevaPastilla,
   type NuevaToma,
   type Pastilla,
@@ -50,6 +51,20 @@ export async function listarPastillas(base: Base): Promise<Pastilla[]> {
 
 export async function insertarToma(base: Base, toma: NuevaToma) {
   await base.insert(tomas).values(toma);
+}
+
+/** Cambia una toma ya respondida (Tomada ↔ Omitida) y su hora de registro. */
+export async function actualizarEstadoToma(
+  base: Base,
+  id: string,
+  estado: EstadoRegistro,
+  registradaEn: string,
+  updatedAt: string,
+) {
+  await base
+    .update(tomas)
+    .set({ estado, registradaEn, updatedAt })
+    .where(eq(tomas.id, id));
 }
 
 /** Quita un registro de toma: sirve para "Deshacer". */

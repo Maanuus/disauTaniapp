@@ -60,19 +60,22 @@ export function TarjetaPastillasHoy({
                   {textoEstado(fila)}
                 </Text>
               </View>
-              {!respondida && (
-                <View style={styles.acciones}>
+              {/* Siempre se ofrece la opción contraria: se puede cambiar Omitida o Tomada. */}
+              <View style={styles.acciones}>
+                {estado !== 'tomada' && (
                   <Button
                     label="Tomar"
                     onPress={() => alMarcar(fila, 'tomada')}
                   />
+                )}
+                {estado !== 'omitida' && (
                   <Button
                     label="Omitir"
                     variant="link"
                     onPress={() => alMarcar(fila, 'omitida')}
                   />
-                </View>
-              )}
+                )}
+              </View>
             </View>
           );
         })}

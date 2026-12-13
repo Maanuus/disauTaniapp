@@ -10,6 +10,7 @@ import { aIsoLocal, formatearHora } from '@/utils/fechas';
 import type { EstadoRegistro } from './esquema';
 import { nuevaToma, tomasDelDia, type FilaToma } from './logica';
 import {
+  actualizarEstadoToma,
   insertarToma,
   listarPastillas,
   listarTomasDelDia,
@@ -42,9 +43,23 @@ export function usePastillasDeHoy() {
     }, [recargar]),
   );
 
-  const deshacer = async (id: string) => {
+  /** Vuelve la toma a como estaba antes de marcarla (o la quita si no había nada). */
+  const deshacer = async (anterior: FilaToma, id: string) => {
     try {
-      await quitarToma(obtenerBase(), id);
+      const base = obtenerBase();
+      if (anterior.tomaId === null) {
+        await quitarToma(base, id);
+      } else {
+        // Con tomaId solo puede estar tomada u omitida.
+        const ahoraIso = aIsoLocal(new Date());
+        await actualizarEstadoToma(
+          base,
+          id,
+          anterior.estado as EstadoRegistro,
+          anterior.registradaEn ?? ahoraIso,
+          ahoraIso,
+        );
+      }
       await reconstruirRecordatorios();
       await recargar();
     } catch {
@@ -52,15 +67,21 @@ export function usePastillasDeHoy() {
     }
   };
 
-  /** Marca una toma como tomada u omitida, con la hora real. */
+  /** Marca una toma como tomada u omitida, con la hora real. Si ya estaba respondida, la cambia. */
   const marcar = async (fila: FilaToma, estado: EstadoRegistro) => {
     const ahora = new Date();
-    const id = Crypto.randomUUID();
+    const ahoraIso = aIsoLocal(ahora);
+    const id = fila.tomaId ?? Crypto.randomUUID();
     try {
-      await insertarToma(
-        obtenerBase(),
-        nuevaToma(fila.pastillaId, fila.programadaPara, estado, id, ahora),
-      );
+      const base = obtenerBase();
+      if (fila.tomaId === null) {
+        await insertarToma(
+          base,
+          nuevaToma(fila.pastillaId, fila.programadaPara, estado, id, ahora),
+        );
+      } else {
+        await actualizarEstadoToma(base, id, estado, ahoraIso, ahoraIso);
+      }
     } catch {
       mostrar({ message: 'No se pudo guardar. Toca de nuevo.' });
       return;
@@ -73,7 +94,7 @@ export function usePastillasDeHoy() {
           ? `Tomada a las ${formatearHora(ahora)}`
           : `Omitida a las ${formatearHora(ahora)}`,
       actionLabel: 'Deshacer',
-      onAction: () => deshacer(id),
+      onAction: () => deshacer(fila, id),
     });
   };
 
