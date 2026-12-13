@@ -76,6 +76,43 @@ export function proximosAvisos(
     .slice(0, maximo);
 }
 
+/**
+ * Tomas de hoy ya vencidas, sin responder, cuya insistencia aún no llega.
+ * Sirve para no perder la insistencia al reconstruir los avisos a mitad de camino.
+ */
+export function insistenciasPendientes(
+  pastillas: Pastilla[],
+  tomas: Toma[],
+  ahora: Date,
+): AvisoToma[] {
+  const ahoraIso = aIsoLocal(ahora);
+  const dia = ahoraIso.slice(0, 10);
+  const respondidas = new Set(
+    tomas.map((t) => `${t.pastillaId}|${t.programadaPara}`),
+  );
+  const avisos: AvisoToma[] = [];
+  for (const pastilla of pastillas) {
+    if (pastilla.deletedAt || !tocaElDia(pastilla, dia)) continue;
+    for (const hora of JSON.parse(pastilla.horarios) as string[]) {
+      const programadaPara = `${dia}T${hora}:00`;
+      if (
+        programadaPara > ahoraIso ||
+        horaInsistencia(programadaPara) <= ahoraIso ||
+        respondidas.has(`${pastilla.id}|${programadaPara}`)
+      ) {
+        continue;
+      }
+      avisos.push({
+        pastillaId: pastilla.id,
+        nombre: pastilla.nombre,
+        dosis: `${String(pastilla.dosis).replace('.', ',')} ${pastilla.unidad}`,
+        programadaPara,
+      });
+    }
+  }
+  return avisos;
+}
+
 /** Hora de la insistencia para una toma: `programadaPara` + MINUTOS_INSISTIR. */
 export function horaInsistencia(programadaPara: string): string {
   const instante = new Date(programadaPara);

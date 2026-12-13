@@ -2,6 +2,7 @@ import type { Pastilla, Toma } from '@/features/pastillas/esquema';
 
 import {
   horaInsistencia,
+  insistenciasPendientes,
   MAXIMO_POSPOSICIONES,
   proximosAvisos,
   siguientePosposicion,
@@ -133,4 +134,40 @@ test('las posposiciones se limitan al máximo', () => {
     MAXIMO_POSPOSICIONES,
   );
   expect(siguientePosposicion(MAXIMO_POSPOSICIONES)).toBeNull();
+});
+
+describe('insistenciasPendientes', () => {
+  const ahoraInsistir = new Date(2026, 11, 8, 20, 10, 0); // 10 min después de las 20:00
+
+  test('una toma vencida hace 10 min sin responder sigue con insistencia', () => {
+    const avisos = insistenciasPendientes(
+      [pastilla('a', ['20:00'])],
+      [],
+      ahoraInsistir,
+    );
+    expect(avisos.map((a) => a.programadaPara)).toEqual([
+      '2026-12-08T20:00:00',
+    ]);
+  });
+
+  test('no incluye tomas ya respondidas, futuras ni con insistencia vencida', () => {
+    const pastillas = [pastilla('a', ['20:00', '21:00', '08:00'])];
+    expect(
+      insistenciasPendientes(
+        pastillas,
+        [toma('a', '2026-12-08T20:00:00')],
+        ahoraInsistir,
+      ),
+    ).toEqual([]);
+    expect(
+      insistenciasPendientes(
+        [pastilla('a', ['20:00'])],
+        [],
+        new Date(2026, 11, 8, 20, 20, 0),
+      ),
+    ).toEqual([]);
+    expect(
+      insistenciasPendientes([pastilla('a', ['21:00'])], [], ahoraInsistir),
+    ).toEqual([]);
+  });
 });

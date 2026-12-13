@@ -13,6 +13,7 @@ import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
 import {
   horaInsistencia,
+  insistenciasPendientes,
   MINUTOS_POSPONER,
   proximosAvisos,
   siguientePosposicion,
@@ -144,6 +145,13 @@ async function hacerReconstruccion() {
     if (insistencia > ahoraIso) {
       await programarFecha(contenidoInsistencia(aviso), insistencia);
     }
+  }
+  // Tomas vencidas hace poco: solo les queda la insistencia.
+  for (const aviso of insistenciasPendientes(pastillas, tomas, ahora)) {
+    await programarFecha(
+      contenidoInsistencia(aviso),
+      horaInsistencia(aviso.programadaPara),
+    );
   }
 }
 
