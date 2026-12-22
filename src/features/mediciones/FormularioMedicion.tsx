@@ -31,8 +31,9 @@ export function FormularioMedicion({ inicial, onGuardar, onBorrar }: Props) {
   const cambiar = (cambio: Partial<Borrador>) =>
     setBorrador((previo) => ({ ...previo, ...cambio }));
 
-  const { errores, vacio } = revisar(borrador);
+  const { errores, avisos, vacio } = revisar(borrador);
   const conErrores = Object.keys(errores).length > 0;
+  const conAvisos = Object.keys(avisos).length > 0;
 
   const { ocurridoEn } = borrador;
   const elegir = (modo: 'date' | 'time') => {
@@ -98,17 +99,20 @@ export function FormularioMedicion({ inicial, onGuardar, onBorrar }: Props) {
         />
       </Grupo>
 
-      {intento && (vacio || conErrores) && (
+      {intento && (vacio || conErrores || conAvisos) && (
         <Text color="alertInk" accessibilityLiveRegion="polite">
           {vacio
             ? 'Anota al menos un valor.'
-            : 'Corrige los valores marcados para guardar.'}
+            : conErrores
+              ? 'Corrige los valores marcados para guardar.'
+              : 'Revisa lo marcado. Si está bien, toca Guardar otra vez.'}
         </Text>
       )}
       <Button
         label="Guardar"
         onPress={() => {
-          if (vacio || conErrores) setIntento(true);
+          // Con un número dudoso, el primer toque muestra el aviso.
+          if (vacio || conErrores || (conAvisos && !intento)) setIntento(true);
           else onGuardar(borrador);
         }}
       />

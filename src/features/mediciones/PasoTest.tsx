@@ -91,8 +91,9 @@ function Medir({
   borrador: Borrador;
 }) {
   const [intento, setIntento] = useState(false);
-  const { errores, vacio } = revisar(borrador);
+  const { errores, avisos, vacio } = revisar(borrador);
   const conErrores = Object.keys(errores).length > 0;
+  const conAvisos = Object.keys(avisos).length > 0;
   return (
     <>
       <CamposMedicion
@@ -101,15 +102,18 @@ function Medir({
         intento={intento}
         filas={FILAS_TENSIOMETRO}
       />
-      {intento && vacio && (
+      {intento && (vacio || (conAvisos && !conErrores)) && (
         <Text color="alertInk" accessibilityLiveRegion="polite">
-          Anota un valor o toca Saltar esta.
+          {vacio
+            ? 'Anota un valor o toca Saltar esta.'
+            : 'Revisa lo marcado. Si está bien, toca Guardar y seguir otra vez.'}
         </Text>
       )}
       <Button
         label="Guardar y seguir"
         onPress={() => {
-          if (vacio || conErrores) setIntento(true);
+          // Con un número dudoso, el primer toque muestra el aviso.
+          if (vacio || conErrores || (conAvisos && !intento)) setIntento(true);
           else alGuardar();
         }}
       />

@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 
 import { ToastProvider } from '@/components/Toast';
 import '@/features/recordatorios/tareaSegundoPlano';
@@ -13,6 +14,8 @@ export default function RootLayout() {
   }
   return (
     <ToastProvider>
+      {/* El tema es siempre claro, aunque el teléfono esté en modo oscuro. */}
+      <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerShown: false,

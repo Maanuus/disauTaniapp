@@ -58,10 +58,10 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 
 | ID | Como usuaria quiero… | Estado |
 |---|---|---|
-| R3.1 | …sumar agua (+250) desde Hoy (probar en emulador) | 🔄 |
-| R3.2 | …anotar síntomas 0–3 en menos de 10 s (probar en emulador) | 🔄 |
-| R3.3 | …anotar mediciones con avisos de rango suaves (probar en emulador) | 🔄 |
-| R3.4 | …hacer el test de pie guiado (probar en emulador) | 🔄 |
+| R3.1 | …sumar agua (+250) desde Hoy | ✅ |
+| R3.2 | …anotar síntomas 0–3 en menos de 10 s | ✅ |
+| R3.3 | …anotar mediciones con avisos de rango suaves | ✅ |
+| R3.4 | …hacer el test de pie guiado (falta ver en un build normal que la pantalla no se apague) | 🔄 |
 | R3.5 | …anotar cuándo tomo electrolitos (cápsula o bebida, con nombre opcional) desde Hoy | ✅ |
 
 ## Épica 4 — Controles médicos

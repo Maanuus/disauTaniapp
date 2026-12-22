@@ -120,6 +120,11 @@ servir se borra. Nunca datos personales ni claves.
 - **Avisos sin permiso:** sin `POST_NOTIFICATIONS` no se programa nada y no hay
   error visible. Revisar con `adb shell dumpsys package com.maanuus.disautaniapp`.
   En el emulador: `adb shell pm grant com.maanuus.disautaniapp android.permission.POST_NOTIFICATIONS`.
+- **Teclado en Android:** con edge-to-edge la ventana no se achica y el teclado
+  tapa los campos. Lo resuelve `Screen` (KeyboardAvoidingView); una pantalla
+  que no lo use tiene que resolverlo aparte.
+- **Pantalla encendida:** en desarrollo Expo ya la mantiene encendida;
+  `useKeepAwake` solo se puede probar en un build normal.
 - **Canal Android:** `sound: 'default'` en el canal rompe (expo lo toma como
   sonido personalizado). El sonido del canal sale del sistema.
 
