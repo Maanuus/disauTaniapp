@@ -2,6 +2,10 @@ import * as Crypto from 'expo-crypto';
 import { useEffect, useState } from 'react';
 
 import { obtenerBase } from '@/db/cliente';
+import {
+  pedirPermisoConExplicacion,
+  reconstruirRecordatorios,
+} from '@/features/recordatorios/notificaciones';
 import { aIsoLocal } from '@/utils/fechas';
 
 import type { Control } from './esquema';
@@ -26,13 +30,33 @@ export function useDetalleControl(id: string) {
 
   return {
     control,
-    guardar: (borrador: Borrador & { dia: string }) =>
-      id === NUEVO
-        ? insertarControl(
-            obtenerBase(),
-            nuevoControl(Crypto.randomUUID(), borrador, new Date()),
-          )
-        : actualizarControl(obtenerBase(), id, aCambios(borrador, new Date())),
-    borrar: () => borrarControl(obtenerBase(), id, aIsoLocal(new Date())),
+    /** Devuelve `false` si se guardó pero no se pudieron programar sus avisos. */
+    guardar: async (borrador: Borrador & { dia: string }) => {
+      const ahora = new Date();
+      if (id === NUEVO) {
+        await insertarControl(
+          obtenerBase(),
+          nuevoControl(Crypto.randomUUID(), borrador, ahora),
+        );
+      } else {
+        await actualizarControl(obtenerBase(), id, aCambios(borrador, ahora));
+      }
+      await pedirPermisoConExplicacion().catch(() => undefined);
+      return actualizarAvisos();
+    },
+    borrar: async () => {
+      await borrarControl(obtenerBase(), id, aIsoLocal(new Date()));
+      return actualizarAvisos();
+    },
   };
+}
+
+/** Aparte de guardar: si falla, el control ya quedó y no hay que repetirlo. */
+async function actualizarAvisos(): Promise<boolean> {
+  try {
+    await reconstruirRecordatorios();
+    return true;
+  } catch {
+    return false;
+  }
 }

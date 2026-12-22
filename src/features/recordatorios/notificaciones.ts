@@ -3,6 +3,7 @@ import * as Notifications from 'expo-notifications';
 import { Alert, Platform } from 'react-native';
 
 import { obtenerBase, prepararBase } from '@/db/cliente';
+import { listarControles } from '@/features/controles/repositorio';
 import { nuevaToma } from '@/features/pastillas/logica';
 import {
   listarPastillas,
@@ -12,8 +13,15 @@ import {
 import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
 import {
+  avisosDeControles,
+  type AvisoControl,
+  type DatosAvisoControl,
+} from './avisosControles';
+import {
+  DIAS_DE_AVISOS,
   horaInsistencia,
   insistenciasPendientes,
+  MAXIMO_AVISOS,
   MINUTOS_POSPONER,
   proximosAvisos,
   siguientePosposicion,
@@ -22,6 +30,7 @@ import {
 } from './logica';
 
 export const CANAL = 'medicacion';
+export const CANAL_CONTROLES = 'controles';
 export const CATEGORIA = 'pastilla';
 export const ACCION_TOMADA = 'tomada';
 export const ACCION_POSPONER = 'posponer';
@@ -30,14 +39,22 @@ export const TAREA_RESPUESTA = 'respuesta-pastilla';
 const datosDe = (programada: Notifications.NotificationRequest) =>
   programada.content.data as Partial<DatosAviso>;
 
+// shortcut: 6 = HIGH; el enum no se exporta en esta versión del SDK.
+const IMPORTANCIA_ALTA = 6;
+const VIBRACION = [0, 250, 250, 250];
+
 /** Canal, acciones y tarea de fondo. Se llama una vez al abrir la app. */
 export async function prepararAvisos() {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CANAL, {
       name: 'Medicación',
-      // shortcut: 6 = HIGH; el enum no se exporta en esta versión del SDK.
-      importance: 6,
-      vibrationPattern: [0, 250, 250, 250],
+      importance: IMPORTANCIA_ALTA,
+      vibrationPattern: VIBRACION,
+    });
+    await Notifications.setNotificationChannelAsync(CANAL_CONTROLES, {
+      name: 'Controles médicos',
+      importance: IMPORTANCIA_ALTA,
+      vibrationPattern: VIBRACION,
     });
   }
   await Notifications.setNotificationCategoryAsync(CATEGORIA, [
@@ -77,8 +94,8 @@ export async function pedirPermisoConExplicacion() {
   if (status !== 'undetermined') return;
   await new Promise<void>((resolver) =>
     Alert.alert(
-      'Avisos de pastillas',
-      'Para avisarte a la hora de cada toma necesito permiso para mostrar notificaciones.',
+      'Avisos de pastillas y controles',
+      'Para avisarte a la hora de cada toma y antes de tus controles necesito permiso para mostrar notificaciones.',
       [
         { text: 'Ahora no', style: 'cancel', onPress: () => resolver() },
         {
@@ -113,7 +130,7 @@ function contenidoAviso(
 let enCurso: Promise<void> = Promise.resolve();
 
 /**
- * Cancela los avisos de tomas y vuelve a programar la ventana desde la base.
+ * Cancela los avisos de tomas y controles y vuelve a programar la ventana desde la base.
  * Los "posponer" no están en la base, así que se conservan.
  */
 export function reconstruirRecordatorios(): Promise<void> {
@@ -126,9 +143,10 @@ async function hacerReconstruccion() {
   await prepararBase();
   const ahora = new Date();
   const base = obtenerBase();
-  const [pastillas, tomas, programadas] = await Promise.all([
+  const [pastillas, tomas, controles, programadas] = await Promise.all([
     listarPastillas(base),
     listarTomasDesde(base, aIsoLocal(ahora).slice(0, 10)),
+    listarControles(base),
     Notifications.getAllScheduledNotificationsAsync(),
   ]);
   for (const programada of programadas) {
@@ -139,7 +157,21 @@ async function hacerReconstruccion() {
     }
   }
   const ahoraIso = aIsoLocal(ahora);
-  for (const aviso of proximosAvisos(pastillas, tomas, ahora)) {
+  const deControles = avisosDeControles(controles, ahora);
+  for (const aviso of deControles) {
+    await programarFecha(
+      contenidoControl(aviso),
+      aviso.cuando,
+      CANAL_CONTROLES,
+    );
+  }
+  for (const aviso of proximosAvisos(
+    pastillas,
+    tomas,
+    ahora,
+    DIAS_DE_AVISOS,
+    MAXIMO_AVISOS - deControles.length,
+  )) {
     await programarFecha(contenidoAviso(aviso), aviso.programadaPara);
     const insistencia = horaInsistencia(aviso.programadaPara);
     if (insistencia > ahoraIso) {
@@ -158,16 +190,28 @@ async function hacerReconstruccion() {
 async function programarFecha(
   content: Notifications.NotificationContentInput,
   iso: string,
+  canal = CANAL,
 ) {
   await Notifications.scheduleNotificationAsync({
     content,
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: desdeIsoLocal(iso),
-      channelId: CANAL,
+      channelId: canal,
       delivery: 'alarmClock',
     },
   });
+}
+
+function contenidoControl(
+  aviso: AvisoControl,
+): Notifications.NotificationContentInput {
+  const datos: DatosAvisoControl = {
+    tipo: 'control',
+    controlId: aviso.controlId,
+    programadaPara: aviso.cuando,
+  };
+  return { title: aviso.titulo, body: aviso.detalle, data: datos };
 }
 
 function contenidoInsistencia(

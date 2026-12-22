@@ -23,8 +23,12 @@ export default function DetalleControl() {
 
   const onGuardar = async (borrador: Parameters<typeof guardar>[0]) => {
     try {
-      await guardar(borrador);
-      mostrar({ message: 'Control guardado' });
+      const conAvisos = await guardar(borrador);
+      mostrar({
+        message: conAvisos
+          ? 'Control guardado'
+          : 'Control guardado, pero sin avisos. Revisa tus alertas.',
+      });
       router.back();
     } catch {
       mostrar({ message: 'No se pudo guardar. Intenta de nuevo.' });

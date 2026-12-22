@@ -1,8 +1,8 @@
-import { hayFallaCritica, proximaToma } from './diagnostico';
+import { hayFallaCritica, proximoAviso } from './diagnostico';
 
 test('elige la toma futura más cercana', () => {
   expect(
-    proximaToma(
+    proximoAviso(
       ['2026-12-08T20:00:00', '2026-12-08T08:00:00', '2026-12-09T08:00:00'],
       '2026-12-08T10:00:00',
     ),
@@ -11,12 +11,12 @@ test('elige la toma futura más cercana', () => {
 
 test('ignora las tomas ya pasadas', () => {
   expect(
-    proximaToma(['2026-12-08T08:00:00'], '2026-12-08T10:00:00'),
+    proximoAviso(['2026-12-08T08:00:00'], '2026-12-08T10:00:00'),
   ).toBeNull();
 });
 
 test('sin tomas programadas no hay próxima', () => {
-  expect(proximaToma([], '2026-12-08T10:00:00')).toBeNull();
+  expect(proximoAviso([], '2026-12-08T10:00:00')).toBeNull();
 });
 
 const sano = {
@@ -24,7 +24,8 @@ const sano = {
   alarmasExactas: true,
   canalCreado: true,
   programados: 2,
-  proximaToma: null,
+  canalControlesCreado: true,
+  proximoAviso: null,
 };
 
 test('sin permiso de avisos hay falla en cualquier plataforma', () => {

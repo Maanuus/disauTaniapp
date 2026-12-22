@@ -29,7 +29,7 @@ export function FranjaAlertas() {
       style={styles.franja}
     >
       <Text variant="value" color="warningInk">
-        Tus pastillas pueden no avisarte. Revisa tus alertas.
+        Tus recordatorios pueden no llegar. Revisa tus alertas.
       </Text>
     </Touch>
   );

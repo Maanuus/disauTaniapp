@@ -71,6 +71,12 @@ servir se borra. Nunca datos personales ni claves.
   desmayo y casi desmayo iguales). En Hoy, el próximo control solo con 7 días o
   menos; si pasó su hora, cede el lugar al siguiente.
 
+- **Avisos de controles (C4.3):** 10:00 del día anterior y 2 horas antes (sin hora,
+  solo el primero), canal `controles`. Se rehacen en `reconstruirRecordatorios`;
+  restan cupo a las pastillas (tope 20 de 60). El toque lo atiende
+  `AbrirDesdeAviso`, dentro de la puerta de la base para que la app cerrada
+  alcance a abrirla.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

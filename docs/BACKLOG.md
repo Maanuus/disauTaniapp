@@ -71,7 +71,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 |---|---|---|
 | C4.1 | …crear y editar un control | ✅ |
 | C4.2 | …ver el calendario y el próximo control en Hoy | ✅ |
-| C4.3 | …recibir recordatorios 1 día y 2 horas antes | ⏳ |
+| C4.3 | …recibir recordatorios 1 día y 2 horas antes (falta probar en teléfono real) | 🔄 |
 
 ## Épica 5 — Reportes
 

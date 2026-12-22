@@ -11,6 +11,7 @@ import { StyleSheet, View, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PuertaBaseDatos } from '@/db/PuertaBaseDatos';
+import { AbrirDesdeAviso } from '@/features/recordatorios/AbrirDesdeAviso';
 import { colors, radius, sizes, space, tabLabel } from '@/theme';
 
 /** Ícono de pestaña: la activa lleva una píldora menta detrás. */
@@ -72,6 +73,7 @@ function Pestanas() {
 export default function TabsLayout() {
   return (
     <PuertaBaseDatos>
+      <AbrirDesdeAviso />
       <Pestanas />
     </PuertaBaseDatos>
   );
