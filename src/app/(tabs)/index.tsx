@@ -8,6 +8,8 @@ import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
 import { TarjetaAgua } from '@/features/agua/TarjetaAgua';
 import { useAgua } from '@/features/agua/useAgua';
+import { ProximoControl } from '@/features/controles/ProximoControl';
+import { useControles } from '@/features/controles/useControles';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { useRegistrarEpisodio } from '@/features/episodios/useRegistrarEpisodio';
 import { RegistroElectrolitos } from '@/features/electrolitos/RegistroElectrolitos';
@@ -21,6 +23,7 @@ export default function Hoy() {
   const registrar = useRegistrarEpisodio();
   const { filas, alertas, marcar } = usePastillasDeHoy();
   const { totalMl, sumar } = useAgua();
+  const controles = useControles();
   return (
     <Screen>
       <View style={styles.header}>
@@ -46,6 +49,7 @@ export default function Hoy() {
         alertas={alertas}
         onElegir={(id) => router.push(`/pastillas/${id}`)}
       />
+      {controles && <ProximoControl controles={controles} ahora={new Date()} />}
       <View style={styles.accesos}>
         <Button
           label="Anotar síntomas"

@@ -40,6 +40,8 @@ export const sizes = {
   icon: 24,
   /** Ícono dentro de una marca de 24. */
   iconSmall: 16,
+  /** Punto del calendario. */
+  dot: 8,
   iconEpisode: 28,
   iconStroke: 2,
 } as const;

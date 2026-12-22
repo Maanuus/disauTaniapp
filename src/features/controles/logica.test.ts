@@ -3,6 +3,7 @@ import {
   deControl,
   detalleControl,
   nuevoControl,
+  proximoCercano,
   separar,
   tituloControl,
   type Borrador,
@@ -29,6 +30,22 @@ test('separar: el de hoy sigue en próximos aunque su hora ya pasó', () => {
     'lejano',
   ]);
   expect(pasados.map((c) => c.id)).toEqual(['ayer', 'antiguo']);
+});
+
+test('proximoCercano: solo dentro de 7 días', () => {
+  expect(proximoCercano([], ahora)).toBeNull();
+  expect(proximoCercano([crear('ayer', '2026-12-30')], ahora)).toBeNull();
+  expect(proximoCercano([crear('c8', '2027-01-08')], ahora)).toBeNull();
+  expect(proximoCercano([crear('c7', '2027-01-07')], ahora)?.id).toBe('c7');
+});
+
+test('proximoCercano: el de hoy cede el lugar cuando pasó su hora', () => {
+  const temprano = crear('temprano', '2026-12-31', { hora: '09:00' });
+  const manana = crear('manana', '2027-01-01');
+  const justo = crear('justo', '2026-12-31', { hora: '18:00' });
+  expect(proximoCercano([temprano, manana], ahora)?.id).toBe('manana');
+  expect(proximoCercano([temprano], ahora)?.id).toBe('temprano');
+  expect(proximoCercano([temprano, manana, justo], ahora)?.id).toBe('justo');
 });
 
 test('textos de la lista', () => {

@@ -84,6 +84,23 @@ export function separar(lista: Control[], ahora: Date) {
   };
 }
 
+/**
+ * El control más cercano si faltan 7 días o menos. Uno de hoy cuya hora ya pasó
+ * cede el lugar al siguiente, pero se queda si no hay otro.
+ */
+export function proximoCercano(lista: Control[], ahora: Date) {
+  const [hoy, hora] = aIsoLocal(ahora).split('T');
+  const limite = aIsoLocal(
+    new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate() + 7),
+  ).slice(0, 10);
+  const cercanos = separar(lista, ahora).proximos.filter(
+    (c) => c.dia <= limite,
+  );
+  const yaPaso = (c: Control) =>
+    c.dia === hoy && c.hora !== null && c.hora < hora.slice(0, 5);
+  return cercanos.find((c) => !yaPaso(c)) ?? cercanos[0] ?? null;
+}
+
 /** "Control · Dra. Rojas". */
 export function tituloControl({ tipo, especialista }: Control): string {
   return [NOMBRE_TIPO[tipo], especialista].filter(Boolean).join(' · ');

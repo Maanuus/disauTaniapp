@@ -10,15 +10,16 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
 import { TarjetaAgua } from '@/features/agua/TarjetaAgua';
+import { VistaCalendario } from '@/features/calendario/VistaCalendario';
 import { FormularioControl } from '@/features/controles/FormularioControl';
-import { ListaControles } from '@/features/controles/ListaControles';
+import { ProximoControl } from '@/features/controles/ProximoControl';
 import {
   BORRADOR_VACIO as CONTROL_VACIO,
   nuevoControl,
 } from '@/features/controles/logica';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
-import { mensajeGuardado } from '@/features/episodios/logica';
+import { mensajeGuardado, nuevoEpisodio } from '@/features/episodios/logica';
 import { FormularioMedicion } from '@/features/mediciones/FormularioMedicion';
 import { ListaMediciones } from '@/features/mediciones/ListaMediciones';
 import {
@@ -65,6 +66,10 @@ const CONTROLES_EJEMPLO = [
     { ...CONTROL_VACIO, tipo: 'examen', dia: '2026-12-03' },
     HORA_EJEMPLO,
   ),
+];
+const EPISODIOS_EJEMPLO = [
+  nuevoEpisodio('desmayo', 'e1', HORA_EJEMPLO),
+  nuevoEpisodio('casiDesmayo', 'e2', new Date(2026, 11, 3, 8, 10)),
 ];
 const TEST_DE_PIE = pararse(TEST_INICIAL, 0);
 const TOMAS_EJEMPLO = [
@@ -242,7 +247,15 @@ export default function ComponentsCatalog() {
         <ResumenTest tomas={TOMAS_EJEMPLO} />
       </Section>
 
-      <ListaControles controles={CONTROLES_EJEMPLO} ahora={HORA_EJEMPLO} />
+      <ProximoControl controles={CONTROLES_EJEMPLO} ahora={HORA_EJEMPLO} />
+      <Section title="Calendario">
+        <VistaCalendario
+          controles={CONTROLES_EJEMPLO}
+          episodios={EPISODIOS_EJEMPLO}
+          ahora={HORA_EJEMPLO}
+          alAgregar={noop}
+        />
+      </Section>
       <Section title="Editar control">
         <FormularioControl
           inicial={CONTROL_EJEMPLO}

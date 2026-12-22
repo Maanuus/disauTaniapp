@@ -67,6 +67,10 @@ servir se borra. Nunca datos personales ni claves.
   opcional; sin hora, en C4.3 solo cabe el aviso de 1 día antes. Pasan a
   "Pasados" solos al día siguiente, sin marcar si asistió.
 
+- **Calendario (C4.2):** el mes marca controles (punto lleno) y episodios (hueco;
+  desmayo y casi desmayo iguales). En Hoy, el próximo control solo con 7 días o
+  menos; si pasó su hora, cede el lugar al siguiente.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

@@ -26,6 +26,21 @@ export const DIAS = [
   'Sábado',
 ];
 
+/** Encabezado de una grilla de lunes a domingo. */
+export const LETRAS_DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+/** Días seguidos en filas de lunes a domingo; `null` donde no hay día. */
+export function enSemanas<T>(dias: T[], primero: Date): (T | null)[][] {
+  const celdas: (T | null)[] = [
+    ...Array<null>((primero.getDay() + 6) % 7).fill(null),
+    ...dias,
+  ];
+  while (celdas.length % 7 !== 0) celdas.push(null);
+  return Array.from({ length: celdas.length / 7 }, (_, i) =>
+    celdas.slice(i * 7, i * 7 + 7),
+  );
+}
+
 /** Fecha local a partir del texto ISO (`2026-12-08T14:32:05` o solo el día). */
 export function desdeIsoLocal(iso: string): Date {
   const [anio, mes, dia] = iso.slice(0, 10).split('-').map(Number);

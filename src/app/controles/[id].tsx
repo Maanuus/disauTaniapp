@@ -15,7 +15,8 @@ import {
 import { colors, sizes } from '@/theme';
 
 export default function DetalleControl() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  // `dia` llega al agregar desde un día del calendario.
+  const { id, dia } = useLocalSearchParams<{ id: string; dia?: string }>();
   const { control, guardar, borrar } = useDetalleControl(id);
   const mostrar = useToast();
   const nuevo = id === NUEVO;
@@ -71,7 +72,11 @@ export default function DetalleControl() {
       {(nuevo || control) && (
         <FormularioControl
           key={id}
-          inicial={control ? deControl(control) : BORRADOR_VACIO}
+          inicial={
+            control
+              ? deControl(control)
+              : { ...BORRADOR_VACIO, dia: dia ?? null }
+          }
           onGuardar={onGuardar}
           onBorrar={nuevo ? undefined : onBorrar}
         />

@@ -18,14 +18,14 @@ export function ListaControles({ controles, ahora }: Props) {
     <>
       <Seccion titulo="Próximos">
         {proximos.length > 0 ? (
-          <Tarjeta controles={proximos} ahora={ahora} />
+          <TarjetaControles controles={proximos} ahora={ahora} />
         ) : (
           <Text color="inkSoft">No tienes controles próximos.</Text>
         )}
       </Seccion>
       {pasados.length > 0 && (
         <Seccion titulo="Pasados">
-          <Tarjeta controles={pasados} ahora={ahora} />
+          <TarjetaControles controles={pasados} ahora={ahora} />
         </Seccion>
       )}
     </>
@@ -47,7 +47,8 @@ function Seccion({
   );
 }
 
-function Tarjeta({ controles, ahora }: Props) {
+/** Controles en una tarjeta; tocar uno lo abre. */
+export function TarjetaControles({ controles, ahora }: Props) {
   return (
     <ListCard>
       {controles.map((control) => (

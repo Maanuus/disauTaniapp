@@ -6,13 +6,20 @@ import { obtenerBase } from '@/db/cliente';
 import type { Episodio } from './esquema';
 import { listarEpisodios } from './repositorio';
 
-/** Episodios guardados; se recargan cada vez que la pantalla vuelve a verse. */
+/** Episodios guardados; `null` mientras no se puedan leer. Se recargan cada vez que la pantalla vuelve a verse. */
 export function useEpisodios() {
   const [episodios, setEpisodios] = useState<Episodio[] | null>(null);
 
   useFocusEffect(
     useCallback(() => {
-      listarEpisodios(obtenerBase()).then(setEpisodios);
+      const cargar = async () => {
+        try {
+          setEpisodios(await listarEpisodios(obtenerBase()));
+        } catch {
+          setEpisodios(null);
+        }
+      };
+      cargar();
     }, []),
   );
 

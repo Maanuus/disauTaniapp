@@ -18,26 +18,37 @@ export function ListaEpisodios({ dias }: { dias: DiaDeEpisodios[] }) {
       {dias.map((dia) => (
         <View key={dia.dia} style={styles.dia}>
           <Text variant="section">{dia.titulo}</Text>
-          <ListCard>
-            {dia.filas.map((fila) => (
-              <Touch
-                key={fila.id}
-                accessibilityRole="button"
-                onPress={() =>
-                  router.push({
-                    pathname: '/episodios/[id]',
-                    params: { id: fila.id },
-                  })
-                }
-                style={styles.fila}
-              >
-                <Text variant="value">{fila.texto}</Text>
-              </Touch>
-            ))}
-          </ListCard>
+          <TarjetaEpisodios filas={dia.filas} />
         </View>
       ))}
     </>
+  );
+}
+
+/** Episodios en una tarjeta; tocar uno lo abre. */
+export function TarjetaEpisodios({
+  filas,
+}: {
+  filas: DiaDeEpisodios['filas'];
+}) {
+  return (
+    <ListCard>
+      {filas.map((fila) => (
+        <Touch
+          key={fila.id}
+          accessibilityRole="button"
+          onPress={() =>
+            router.push({
+              pathname: '/episodios/[id]',
+              params: { id: fila.id },
+            })
+          }
+          style={styles.fila}
+        >
+          <Text variant="value">{fila.texto}</Text>
+        </Touch>
+      ))}
+    </ListCard>
   );
 }
 

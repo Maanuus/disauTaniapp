@@ -2,11 +2,11 @@ import { Check, ChevronLeft, ChevronRight, Minus } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
+import { Flecha } from '@/components/Flecha';
 import { ListCard } from '@/components/ListCard';
 import { Text } from '@/components/Text';
-import { Touch } from '@/components/Touch';
 import { colors, corner, radius, sizes, space } from '@/theme';
-import { desdeIsoLocal } from '@/utils/fechas';
+import { desdeIsoLocal, enSemanas, LETRAS_DIAS } from '@/utils/fechas';
 
 import {
   tituloPeriodo,
@@ -126,33 +126,6 @@ function Barra({ tomadas, total }: { tomadas: number; total: number }) {
   );
 }
 
-function Flecha({
-  Icono,
-  etiqueta,
-  onPress,
-}: {
-  Icono: typeof ChevronLeft;
-  etiqueta: string;
-  onPress?: () => void;
-}) {
-  return (
-    <Touch
-      accessibilityRole="button"
-      accessibilityLabel={etiqueta}
-      accessibilityState={{ disabled: !onPress }}
-      disabled={!onPress}
-      onPress={onPress}
-      style={styles.flecha}
-    >
-      <Icono
-        size={sizes.icon}
-        strokeWidth={sizes.iconStroke}
-        color={onPress ? colors.teal : colors.line}
-      />
-    </Touch>
-  );
-}
-
 const NOMBRES = { todas: 'Todas', algunas: 'Algunas', ninguna: 'Ninguna' };
 
 /** Se distingue por forma, no solo por color. */
@@ -184,25 +157,16 @@ const marcaDe = ({ tomadas, total }: DiaAdherencia) => {
 
 /** Semana y mes usan la misma grilla, de lunes a domingo. */
 function Calendario({ dias }: { dias: DiaAdherencia[] }) {
-  const antes = (desdeIsoLocal(dias[0].dia).getDay() + 6) % 7;
-  const celdas: (DiaAdherencia | null)[] = [
-    ...Array<null>(antes).fill(null),
-    ...dias,
-  ];
-  while (celdas.length % 7 !== 0) celdas.push(null);
-  const semanas = Array.from({ length: celdas.length / 7 }, (_, i) =>
-    celdas.slice(i * 7, i * 7 + 7),
-  );
   return (
     <View style={styles.calendario}>
       <View style={styles.semana}>
-        {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((letra, i) => (
+        {LETRAS_DIAS.map((letra, i) => (
           <View key={i} style={styles.celda}>
             <Text variant="label">{letra}</Text>
           </View>
         ))}
       </View>
-      {semanas.map((semana, i) => (
+      {enSemanas(dias, desdeIsoLocal(dias[0].dia)).map((semana, i) => (
         <View key={i} style={styles.semana}>
           {semana.map((dia, j) => {
             if (!dia) return <View key={j} style={styles.celda} />;
@@ -240,12 +204,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  flecha: {
-    width: sizes.touchMin,
-    height: sizes.touchMin,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   tarjeta: {
     backgroundColor: colors.surface,
