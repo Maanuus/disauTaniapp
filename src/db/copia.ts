@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm';
 
 import { agua } from '@/features/agua/esquema';
+import { controles } from '@/features/controles/esquema';
 import { electrolitos } from '@/features/electrolitos/esquema';
 import { episodios } from '@/features/episodios/esquema';
 import { mediciones } from '@/features/mediciones/esquema';
@@ -24,6 +25,7 @@ const TABLAS = {
   agua,
   sintomas,
   mediciones,
+  controles,
 };
 type Nombre = keyof typeof TABLAS;
 type Fila = { id: string; updatedAt: string };

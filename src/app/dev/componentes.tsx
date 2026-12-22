@@ -11,6 +11,12 @@ import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
 import { TarjetaAgua } from '@/features/agua/TarjetaAgua';
 import { ML_POR_VASO } from '@/features/agua/logica';
+import { FormularioControl } from '@/features/controles/FormularioControl';
+import { ListaControles } from '@/features/controles/ListaControles';
+import {
+  BORRADOR_VACIO as CONTROL_VACIO,
+  nuevoControl,
+} from '@/features/controles/logica';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
 import { mensajeGuardado } from '@/features/episodios/logica';
@@ -41,6 +47,26 @@ const MEDICION_EJEMPLO = {
   pulso: '72',
   posicion: 'dePie' as const,
 };
+const CONTROL_EJEMPLO = {
+  ...CONTROL_VACIO,
+  dia: '2027-01-12',
+  hora: '10:30',
+  especialista: 'Dra. Rojas',
+  lugar: 'Hospital, piso 3',
+};
+const CONTROLES_EJEMPLO = [
+  nuevoControl('c1', CONTROL_EJEMPLO, HORA_EJEMPLO),
+  nuevoControl(
+    'c2',
+    { ...CONTROL_VACIO, tipo: 'receta', dia: '2026-12-23' },
+    HORA_EJEMPLO,
+  ),
+  nuevoControl(
+    'c3',
+    { ...CONTROL_VACIO, tipo: 'examen', dia: '2026-12-03' },
+    HORA_EJEMPLO,
+  ),
+];
 const TEST_DE_PIE = pararse(TEST_INICIAL, 0);
 const TOMAS_EJEMPLO = [
   { minuto: null, pulso: '72' },
@@ -215,6 +241,15 @@ export default function ComponentsCatalog() {
       ))}
       <Section title="Test de pie: resumen">
         <ResumenTest tomas={TOMAS_EJEMPLO} />
+      </Section>
+
+      <ListaControles controles={CONTROLES_EJEMPLO} ahora={HORA_EJEMPLO} />
+      <Section title="Editar control">
+        <FormularioControl
+          inicial={CONTROL_EJEMPLO}
+          onGuardar={() => showToast({ message: 'Control guardado' })}
+          onBorrar={noop}
+        />
       </Section>
 
       <Section title="Aviso">

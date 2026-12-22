@@ -16,7 +16,7 @@ export function formatearFecha(iso: string): string {
   return iso.slice(0, 10).split('-').reverse().join('/');
 }
 
-const DIAS = [
+export const DIAS = [
   'Domingo',
   'Lunes',
   'Martes',

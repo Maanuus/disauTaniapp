@@ -6,11 +6,10 @@ import { Chip } from '@/components/Chip';
 import { Text } from '@/components/Text';
 import { abrirSelector } from '@/features/episodios/selectorFecha';
 import { colors, corner, radius, space, type } from '@/theme';
-import { desdeIsoLocal } from '@/utils/fechas';
+import { desdeIsoLocal, formatearFecha } from '@/utils/fechas';
 
 import {
   aDia,
-  aFechaTexto,
   aHoraTexto,
   camposInvalidos,
   desdeHoraTexto,
@@ -176,7 +175,7 @@ export function FormularioPastilla({ inicial, onGuardar, onBorrar }: Props) {
         )}
         {borrador.repeticion === 'diaMedio' && (
           <Chip
-            label={`Inicio: ${borrador.inicio ? aFechaTexto(borrador.inicio) : 'elegir fecha'}`}
+            label={`Inicio: ${borrador.inicio ? formatearFecha(borrador.inicio) : 'elegir fecha'}`}
             selected={false}
             onPress={() =>
               abrirSelector(
@@ -195,7 +194,7 @@ export function FormularioPastilla({ inicial, onGuardar, onBorrar }: Props) {
           <Chip
             label={
               borrador.termino
-                ? `Hasta ${aFechaTexto(borrador.termino)}`
+                ? `Hasta ${formatearFecha(borrador.termino)}`
                 : 'Sin fecha de término'
             }
             selected={false}

@@ -63,6 +63,10 @@ servir se borra. Nunca datos personales ni claves.
   Expo, sin build nuevo) y vibración. Ojo si se agregan avisos:
   `reconstruirRecordatorios` cancela todo lo que no sea `posponer`.
 
+- **Controles (C4.1):** `dia` y `hora` en columnas aparte porque la hora es
+  opcional; sin hora, en C4.3 solo cabe el aviso de 1 día antes. Pasan a
+  "Pasados" solos al día siguiente, sin marcar si asistió.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

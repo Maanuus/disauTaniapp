@@ -13,6 +13,7 @@ import m0008 from './0008_agua.sql';
 import m0009 from './0009_sintomas.sql';
 import m0010 from './0010_mediciones.sql';
 import m0011 from './0011_test_de_pie.sql';
+import m0012 from './0012_controles.sql';
 
 export default {
   journal,
@@ -29,5 +30,6 @@ export default {
     m0009,
     m0010,
     m0011,
+    m0012,
   },
 };
