@@ -1,3 +1,6 @@
+import { router } from 'expo-router';
+
+import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { ResumenAdherencia } from '@/features/pastillas/ResumenAdherencia';
@@ -8,6 +11,10 @@ export default function Reportes() {
   return (
     <Screen>
       <Text variant="screenTitle">Reportes</Text>
+      <Button
+        label="Resumen para el médico"
+        onPress={() => router.push('/resumen')}
+      />
       {datos === null && (
         <Text color="inkSoft">
           No se pudieron leer tus tomas. Cierra la app y vuelve a abrirla.

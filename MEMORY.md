@@ -77,6 +77,11 @@ servir se borra. Nunca datos personales ni claves.
   `AbrirDesdeAviso`, dentro de la puerta de la base para que la app cerrada
   alcance a abrirla.
 
+- **Resumen (I5.1):** solo números, sin interpretarlos. "3 meses" son 90 días;
+  "Desde mi último control" incluye el día del control (tipo `control`, anterior a
+  hoy). Partes del día: 00, 06, 12 y 20 h. Cada detalle se cuenta sobre los
+  episodios que lo respondieron.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

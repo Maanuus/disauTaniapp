@@ -77,7 +77,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 
 | ID | Como usuaria quiero… | Estado |
 |---|---|---|
-| I5.1 | …un resumen por rango de fechas | ⏳ |
+| I5.1 | …un resumen por rango de fechas | ✅ |
 | I5.2 | …gráficos (acostada vs de pie, tendencias) | ⏳ |
 | I5.3 | …un PDF para el médico | ⏳ |
 | I5.4 | …exportar CSV | ⏳ |

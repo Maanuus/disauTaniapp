@@ -1,6 +1,26 @@
 import { aIsoLocal, desdeIsoLocal } from '@/utils/fechas';
 
-import type { Episodio, Sintoma, TipoEpisodio } from './esquema';
+import type { Actividad, Episodio, Sintoma, TipoEpisodio } from './esquema';
+
+export const NOMBRE_ACTIVIDAD: Record<Actividad, string> = {
+  dePie: 'De pie',
+  caminando: 'Caminando',
+  sentada: 'Sentada',
+  enLaMicro: 'En la micro',
+  ducha: 'Ducha',
+  ejercicio: 'Ejercicio',
+  despuesDeComer: 'Después de comer',
+  acostada: 'Acostada',
+};
+export const NOMBRE_SINTOMA: Record<Sintoma, string> = {
+  mareo: 'Mareo',
+  visionBorrosa: 'Visión borrosa',
+  sudor: 'Sudor',
+  nauseas: 'Náuseas',
+  palpitaciones: 'Palpitaciones',
+  zumbido: 'Zumbido en los oídos',
+  debilidad: 'Debilidad',
+};
 
 /** El casi desmayo no lleva duración: no se muestra ni se guarda. */
 export function llevaDuracion(tipo: TipoEpisodio): boolean {

@@ -18,6 +18,7 @@ import {
   nuevoControl,
 } from '@/features/controles/logica';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
+import type { Episodio } from '@/features/episodios/esquema';
 import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
 import { mensajeGuardado, nuevoEpisodio } from '@/features/episodios/logica';
 import { FormularioMedicion } from '@/features/mediciones/FormularioMedicion';
@@ -34,6 +35,7 @@ import {
   pararse,
   TEST_INICIAL,
 } from '@/features/mediciones/testDePie';
+import { VistaResumen } from '@/features/reportes/VistaResumen';
 import { FormularioSintomas } from '@/features/sintomas/FormularioSintomas';
 import { ListaAnotaciones } from '@/features/sintomas/ListaAnotaciones';
 import { conNivel, nuevaAnotacion } from '@/features/sintomas/logica';
@@ -261,6 +263,30 @@ export default function ComponentsCatalog() {
           inicial={CONTROL_EJEMPLO}
           onGuardar={() => showToast({ message: 'Control guardado' })}
           onBorrar={noop}
+        />
+      </Section>
+
+      <Section title="Resumen para el médico">
+        <VistaResumen
+          episodios={EPISODIOS_EJEMPLO.map(
+            (e) =>
+              ({
+                ...e,
+                actividad: 'dePie',
+                sintomas: '["mareo","sudor"]',
+                golpe: false,
+                calor: true,
+              }) as Episodio,
+          )}
+          mediciones={TOMAS_EJEMPLO}
+          controles={[
+            nuevoControl(
+              'c4',
+              { ...CONTROL_VACIO, dia: '2026-12-03' },
+              HORA_EJEMPLO,
+            ),
+          ]}
+          ahora={HORA_EJEMPLO}
         />
       </Section>
 
