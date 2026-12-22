@@ -55,7 +55,13 @@ servir se borra. Nunca datos personales ni claves.
 
 - **Mediciones (R3.3):** una fila por toma, con todos los valores opcionales.
   Los avisos solo detectan números mal escritos, no son rangos médicos, y no
-  impiden guardar. Los minutos de pie quedan para R3.4.
+  impiden guardar.
+
+- **Test de pie (R3.4):** cada toma es una fila de `mediciones` con `minutoDePie`
+  y `testId`; se guarda al anotarla. El reloj sale de la hora en que se paró.
+  Sin notificaciones: pantalla encendida (`expo-keep-awake`, ya incluido en
+  Expo, sin build nuevo) y vibración. Ojo si se agregan avisos:
+  `reconstruirRecordatorios` cancela todo lo que no sea `posponer`.
 
 ## Decisiones (y por qué)
 

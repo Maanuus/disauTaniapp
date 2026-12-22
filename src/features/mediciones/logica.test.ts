@@ -101,6 +101,9 @@ test('textoMedicion junta solo lo medido', () => {
   expect(textoMedicion(completa)).toBe(
     '110/70 mmHg · 72 lpm · 36,5 °C · De pie',
   );
+  expect(textoMedicion({ ...completa, minutoDePie: 3 })).toContain(
+    'De pie, 3 min',
+  );
 });
 
 test('agruparPorDia separa los días y conserva el orden', () => {

@@ -21,6 +21,13 @@ import {
   BORRADOR_VACIO,
   nuevaMedicion,
 } from '@/features/mediciones/logica';
+import { PasoTest } from '@/features/mediciones/PasoTest';
+import { ResumenTest } from '@/features/mediciones/ResumenTest';
+import {
+  avanzarReloj,
+  pararse,
+  TEST_INICIAL,
+} from '@/features/mediciones/testDePie';
 import { FormularioSintomas } from '@/features/sintomas/FormularioSintomas';
 import { ListaAnotaciones } from '@/features/sintomas/ListaAnotaciones';
 import { conNivel, nuevaAnotacion } from '@/features/sintomas/logica';
@@ -34,6 +41,23 @@ const MEDICION_EJEMPLO = {
   pulso: '72',
   posicion: 'dePie' as const,
 };
+const TEST_DE_PIE = pararse(TEST_INICIAL, 0);
+const TOMAS_EJEMPLO = [
+  { minuto: null, pulso: '72' },
+  { minuto: 1, pulso: '98' },
+  { minuto: 3, pulso: '104' },
+].map(({ minuto, pulso }) => ({
+  ...nuevaMedicion(
+    `t${pulso}`,
+    {
+      ...MEDICION_EJEMPLO,
+      pulso,
+      posicion: minuto === null ? 'acostada' : 'dePie',
+    },
+    HORA_EJEMPLO,
+  ),
+  minutoDePie: minuto,
+}));
 const ANOTACION_EJEMPLO = conNivel(
   conNivel(nuevaAnotacion('s1', HORA_EJEMPLO), 'mareo', 3, HORA_EJEMPLO),
   'fatiga',
@@ -163,6 +187,35 @@ export default function ComponentsCatalog() {
           HORA_EJEMPLO,
         )}
       />
+
+      {[
+        { titulo: 'Test de pie: antes de pararse', estado: TEST_INICIAL },
+        {
+          titulo: 'Test de pie: listo para pararse',
+          estado: { ...TEST_INICIAL, fase: 'lista' as const },
+        },
+        {
+          titulo: 'Test de pie: esperando',
+          estado: avanzarReloj(TEST_DE_PIE, 25_000),
+        },
+        {
+          titulo: 'Test de pie: toca medir',
+          estado: avanzarReloj(TEST_DE_PIE, 65_000),
+        },
+      ].map(({ titulo, estado }) => (
+        <Section key={titulo} title={titulo}>
+          <PasoTest
+            estado={estado}
+            alEscribir={noop}
+            alGuardar={noop}
+            alSaltar={noop}
+            alPararse={noop}
+          />
+        </Section>
+      ))}
+      <Section title="Test de pie: resumen">
+        <ResumenTest tomas={TOMAS_EJEMPLO} />
+      </Section>
 
       <Section title="Aviso">
         <ListCard>

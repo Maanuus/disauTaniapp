@@ -135,6 +135,8 @@ export function nuevaMedicion(
   return {
     id,
     ...aCambios(borrador, ahora),
+    minutoDePie: null,
+    testId: null,
     createdAt: aIsoLocal(ahora),
     deletedAt: null,
   };
@@ -159,6 +161,14 @@ export function deMedicion(medicion: Medicion): Borrador {
   };
 }
 
+/** "De pie" o, si viene del test guiado, "De pie, 3 min". */
+function textoPosicion({ posicion, minutoDePie }: Medicion): string {
+  if (posicion === null) return '';
+  return posicion === 'dePie' && minutoDePie !== null
+    ? `${NOMBRE_POSICION.dePie}, ${minutoDePie} min`
+    : NOMBRE_POSICION[posicion];
+}
+
 /** "110/70 mmHg · 72 lpm · 36,5 °C · De pie". */
 export function textoMedicion(m: Medicion): string {
   return [
@@ -167,7 +177,7 @@ export function textoMedicion(m: Medicion): string {
     m.saturacion !== null && `${m.saturacion} %`,
     m.temperatura !== null && `${conComa(m.temperatura)} °C`,
     m.peso !== null && `${conComa(m.peso)} kg`,
-    m.posicion !== null && NOMBRE_POSICION[m.posicion],
+    m.posicion !== null && textoPosicion(m),
   ]
     .filter(Boolean)
     .join(' · ');

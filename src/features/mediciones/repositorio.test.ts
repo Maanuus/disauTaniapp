@@ -1,6 +1,6 @@
 import { abrirBaseDePrueba } from '@/db/pruebas';
 
-import { BORRADOR_VACIO, nuevaMedicion } from './logica';
+import { aCambios, BORRADOR_VACIO, deMedicion, nuevaMedicion } from './logica';
 import {
   actualizarMedicion,
   borrarMedicion,
@@ -28,6 +28,22 @@ test('guarda decimales, lista lo más nuevo primero y corrige', async () => {
   expect(await obtenerMedicion(base, 'm1')).toEqual({
     ...temprano,
     temperatura: 37.2,
+  });
+});
+
+test('corregir una toma del test de pie conserva su minuto y su test', async () => {
+  const base = await abrirBaseDePrueba();
+  const toma = { ...crear('m1', 8), minutoDePie: 3, testId: 't1' };
+  await insertarMedicion(base, toma);
+  await actualizarMedicion(
+    base,
+    'm1',
+    aCambios({ ...deMedicion(toma), pulso: '90' }, new Date(2026, 11, 22, 9)),
+  );
+  expect(await obtenerMedicion(base, 'm1')).toMatchObject({
+    pulso: 90,
+    minutoDePie: 3,
+    testId: 't1',
   });
 });
 

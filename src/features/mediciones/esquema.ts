@@ -15,6 +15,9 @@ export const mediciones = sqliteTable('mediciones', {
   temperatura: real('temperatura'), // °C
   peso: real('peso'), // kg
   posicion: text('posicion', { enum: POSICIONES }),
+  // Solo en el test de pie guiado: minuto de pie y a qué test pertenece.
+  minutoDePie: integer('minutoDePie'),
+  testId: text('testId'),
   notas: text('notas'),
   createdAt: text('createdAt').notNull(),
   updatedAt: text('updatedAt').notNull(),

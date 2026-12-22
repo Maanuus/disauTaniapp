@@ -34,6 +34,14 @@ export const type = {
     lineHeight: 36,
     color: colors.alertInk,
   },
+  timer: {
+    ...font.extrabold,
+    fontSize: 64,
+    lineHeight: 77,
+    color: colors.ink,
+    // Los números no saltan de ancho al correr el reloj.
+    fontVariant: ['tabular-nums'],
+  },
   section: { ...font.bold, fontSize: 18, lineHeight: 24, color: colors.ink },
   value: { ...font.bold, fontSize: 17, lineHeight: 23, color: colors.ink },
   body: { ...font.regular, fontSize: 16, lineHeight: 22, color: colors.ink },

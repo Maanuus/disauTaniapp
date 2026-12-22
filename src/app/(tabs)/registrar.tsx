@@ -17,6 +17,7 @@ export default function Registrar() {
         label="Anotar medición"
         onPress={() => router.push('/mediciones')}
       />
+      <Button label="Test de pie" onPress={() => router.push('/test-de-pie')} />
       <Button label="Mis pastillas" onPress={() => router.push('/pastillas')} />
     </Screen>
   );
