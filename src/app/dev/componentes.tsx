@@ -14,12 +14,26 @@ import { ML_POR_VASO } from '@/features/agua/logica';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
 import { mensajeGuardado } from '@/features/episodios/logica';
+import { FormularioMedicion } from '@/features/mediciones/FormularioMedicion';
+import { ListaMediciones } from '@/features/mediciones/ListaMediciones';
+import {
+  agruparPorDia,
+  BORRADOR_VACIO,
+  nuevaMedicion,
+} from '@/features/mediciones/logica';
 import { FormularioSintomas } from '@/features/sintomas/FormularioSintomas';
 import { ListaAnotaciones } from '@/features/sintomas/ListaAnotaciones';
 import { conNivel, nuevaAnotacion } from '@/features/sintomas/logica';
 import { layout, space } from '@/theme';
 
 const HORA_EJEMPLO = new Date(2026, 11, 22, 14, 32);
+const MEDICION_EJEMPLO = {
+  ...BORRADOR_VACIO,
+  presionAlta: '110',
+  presionBaja: '70',
+  pulso: '72',
+  posicion: 'dePie' as const,
+};
 const ANOTACION_EJEMPLO = conNivel(
   conNivel(nuevaAnotacion('s1', HORA_EJEMPLO), 'mareo', 3, HORA_EJEMPLO),
   'fatiga',
@@ -136,6 +150,19 @@ export default function ComponentsCatalog() {
         />
       </Section>
       <ListaAnotaciones anotaciones={[ANOTACION_EJEMPLO]} alElegir={noop} />
+
+      <Section title="Medición">
+        <FormularioMedicion
+          inicial={MEDICION_EJEMPLO}
+          onGuardar={() => showToast({ message: 'Medición guardada' })}
+        />
+      </Section>
+      <ListaMediciones
+        dias={agruparPorDia(
+          [nuevaMedicion('m1', MEDICION_EJEMPLO, HORA_EJEMPLO)],
+          HORA_EJEMPLO,
+        )}
+      />
 
       <Section title="Aviso">
         <ListCard>

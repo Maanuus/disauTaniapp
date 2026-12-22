@@ -11,6 +11,11 @@ export function formatearHora(fecha: Date): string {
   return `${dosDigitos(fecha.getHours())}:${dosDigitos(fecha.getMinutes())}`;
 }
 
+/** Fecha `22/12/2026` a partir del texto ISO. */
+export function formatearFecha(iso: string): string {
+  return iso.slice(0, 10).split('-').reverse().join('/');
+}
+
 const DIAS = [
   'Domingo',
   'Lunes',

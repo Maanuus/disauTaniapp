@@ -71,6 +71,13 @@
       "when": 1797956950299,
       "tag": "0009_sintomas",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1797957303143,
+      "tag": "0010_mediciones",
+      "breakpoints": true
     }
   ]
 }

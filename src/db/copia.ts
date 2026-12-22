@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { agua } from '@/features/agua/esquema';
 import { electrolitos } from '@/features/electrolitos/esquema';
 import { episodios } from '@/features/episodios/esquema';
+import { mediciones } from '@/features/mediciones/esquema';
 import {
   horariosPastilla,
   pastillas,
@@ -22,6 +23,7 @@ const TABLAS = {
   electrolitos,
   agua,
   sintomas,
+  mediciones,
 };
 type Nombre = keyof typeof TABLAS;
 type Fila = { id: string; updatedAt: string };

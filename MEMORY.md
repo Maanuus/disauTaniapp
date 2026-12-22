@@ -53,6 +53,10 @@ servir se borra. Nunca datos personales ni claves.
   pantalla propia. Se guarda en cada toque. 0 = no tuvo, `null` = no lo anotó
   (no contarlo como "sin síntoma" en reportes). Sin nada marcado queda borrada.
 
+- **Mediciones (R3.3):** una fila por toma, con todos los valores opcionales.
+  Los avisos solo detectan números mal escritos, no son rangos médicos, y no
+  impiden guardar. Los minutos de pie quedan para R3.4.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

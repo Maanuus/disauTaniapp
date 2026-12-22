@@ -13,6 +13,10 @@ export default function Registrar() {
         label="Anotar síntomas"
         onPress={() => router.push('/sintomas')}
       />
+      <Button
+        label="Anotar medición"
+        onPress={() => router.push('/mediciones')}
+      />
       <Button label="Mis pastillas" onPress={() => router.push('/pastillas')} />
     </Screen>
   );
