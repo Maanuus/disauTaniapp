@@ -14,13 +14,25 @@ import { ML_POR_VASO } from '@/features/agua/logica';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
 import { mensajeGuardado } from '@/features/episodios/logica';
+import { FormularioSintomas } from '@/features/sintomas/FormularioSintomas';
+import { ListaAnotaciones } from '@/features/sintomas/ListaAnotaciones';
+import { conNivel, nuevaAnotacion } from '@/features/sintomas/logica';
 import { layout, space } from '@/theme';
+
+const HORA_EJEMPLO = new Date(2026, 11, 22, 14, 32);
+const ANOTACION_EJEMPLO = conNivel(
+  conNivel(nuevaAnotacion('s1', HORA_EJEMPLO), 'mareo', 3, HORA_EJEMPLO),
+  'fatiga',
+  1,
+  HORA_EJEMPLO,
+);
 
 /** Catálogo de componentes base, con datos de ejemplo. */
 export default function ComponentsCatalog() {
   const showToast = useToast();
   const noop = () => {};
   const [totalMl, setTotalMl] = useState(1250);
+  const [anotacion, setAnotacion] = useState(ANOTACION_EJEMPLO);
 
   return (
     <Screen>
@@ -112,6 +124,18 @@ export default function ComponentsCatalog() {
         totalMl={totalMl}
         alSumar={() => setTotalMl(totalMl + ML_POR_VASO)}
       />
+
+      <Section title="Síntomas">
+        <FormularioSintomas
+          valores={anotacion}
+          alTocar={(sintoma, nivel) =>
+            setAnotacion((previa) =>
+              conNivel(previa, sintoma, nivel, HORA_EJEMPLO),
+            )
+          }
+        />
+      </Section>
+      <ListaAnotaciones anotaciones={[ANOTACION_EJEMPLO]} alElegir={noop} />
 
       <Section title="Aviso">
         <ListCard>

@@ -8,6 +8,7 @@ import {
   pastillas,
   tomas,
 } from '@/features/pastillas/esquema';
+import { sintomas } from '@/features/sintomas/esquema';
 import { aIsoLocal } from '@/utils/fechas';
 
 import type { Base } from './cliente';
@@ -20,6 +21,7 @@ const TABLAS = {
   tomas,
   electrolitos,
   agua,
+  sintomas,
 };
 type Nombre = keyof typeof TABLAS;
 type Fila = { id: string; updatedAt: string };

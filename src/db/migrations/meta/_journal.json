@@ -64,6 +64,13 @@
       "when": 1797203352460,
       "tag": "0008_agua",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797956950299,
+      "tag": "0009_sintomas",
+      "breakpoints": true
     }
   ]
 }

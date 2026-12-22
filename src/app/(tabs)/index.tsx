@@ -15,7 +15,7 @@ import { FranjaAlertas } from '@/features/recordatorios/FranjaAlertas';
 import { TarjetaPastillasHoy } from '@/features/pastillas/TarjetaPastillasHoy';
 import { TarjetaStockBajo } from '@/features/pastillas/TarjetaStockBajo';
 import { usePastillasDeHoy } from '@/features/pastillas/usePastillasDeHoy';
-import { colors, sizes } from '@/theme';
+import { colors, sizes, space } from '@/theme';
 
 export default function Hoy() {
   const registrar = useRegistrarEpisodio();
@@ -46,11 +46,16 @@ export default function Hoy() {
         alertas={alertas}
         onElegir={(id) => router.push(`/pastillas/${id}`)}
       />
-      <Button
-        label="Ver mis episodios"
-        onPress={() => router.push('/episodios')}
-        style={styles.verEpisodios}
-      />
+      <View style={styles.accesos}>
+        <Button
+          label="Anotar síntomas"
+          onPress={() => router.push('/sintomas')}
+        />
+        <Button
+          label="Ver mis episodios"
+          onPress={() => router.push('/episodios')}
+        />
+      </View>
       {totalMl !== null && <TarjetaAgua totalMl={totalMl} alSumar={sumar} />}
       <RegistroElectrolitos />
     </Screen>
@@ -58,7 +63,7 @@ export default function Hoy() {
 }
 
 const styles = StyleSheet.create({
-  verEpisodios: { alignSelf: 'flex-start' },
+  accesos: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

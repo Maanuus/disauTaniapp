@@ -9,6 +9,10 @@ export default function Registrar() {
     <Screen>
       <Text variant="screenTitle">Registrar</Text>
       <Text color="inkSoft">Aquí se registrará lo del día.</Text>
+      <Button
+        label="Anotar síntomas"
+        onPress={() => router.push('/sintomas')}
+      />
       <Button label="Mis pastillas" onPress={() => router.push('/pastillas')} />
     </Screen>
   );
