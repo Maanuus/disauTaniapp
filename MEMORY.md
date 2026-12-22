@@ -47,7 +47,7 @@ servir se borra. Nunca datos personales ni claves.
   (sin filas = vale el actual). Lo respondido siempre cuenta.
 
 - **Agua (R3.1):** solo el total del día, sin meta ni barra (la app no sugiere
-  cuánto beber). Una fila por vaso en la tabla `agua`; va en Hoy antes de Electrolitos.
+  cuánto beber). Una fila por toque en la tabla `agua`; va en Hoy antes de Electrolitos.
 
 - **Síntomas (R3.2):** varias anotaciones al día, cada una con su hora, en
   pantalla propia. Se guarda en cada toque. 0 = no tuvo, `null` = no lo anotó

@@ -6,7 +6,7 @@ import { useToast } from '@/components/Toast';
 import { obtenerBase } from '@/db/cliente';
 import { aIsoLocal, formatearHora } from '@/utils/fechas';
 
-import { ML_POR_VASO, nuevaAgua } from './logica';
+import { nuevaAgua } from './logica';
 import { insertarAgua, quitarAgua, totalAguaDelDia } from './repositorio';
 
 /** Agua de hoy; se recarga al volver a la pantalla. Sumar avisa con "Deshacer". */
@@ -38,19 +38,19 @@ export function useAgua() {
     }
   };
 
-  /** Anota un vaso tomado ahora. */
-  const sumar = async () => {
+  /** Anota agua tomada ahora. */
+  const sumar = async (ml: number) => {
     const ahora = new Date();
     const id = Crypto.randomUUID();
     try {
-      await insertarAgua(obtenerBase(), nuevaAgua(id, ahora));
+      await insertarAgua(obtenerBase(), nuevaAgua(id, ahora, ml));
     } catch {
       mostrar({ message: 'No se pudo guardar. Toca de nuevo.' });
       return;
     }
     await recargar();
     mostrar({
-      message: `${ML_POR_VASO} ml anotados a las ${formatearHora(ahora)}`,
+      message: `${ml} ml anotados a las ${formatearHora(ahora)}`,
       actionLabel: 'Deshacer',
       onAction: () => deshacer(id),
     });

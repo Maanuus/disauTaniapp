@@ -10,7 +10,6 @@ import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
 import { TarjetaAgua } from '@/features/agua/TarjetaAgua';
-import { ML_POR_VASO } from '@/features/agua/logica';
 import { FormularioControl } from '@/features/controles/FormularioControl';
 import { ListaControles } from '@/features/controles/ListaControles';
 import {
@@ -186,7 +185,7 @@ export default function ComponentsCatalog() {
       <TarjetaAgua totalMl={0} alSumar={noop} />
       <TarjetaAgua
         totalMl={totalMl}
-        alSumar={() => setTotalMl(totalMl + ML_POR_VASO)}
+        alSumar={(ml) => setTotalMl(totalMl + ml)}
       />
 
       <Section title="Síntomas">

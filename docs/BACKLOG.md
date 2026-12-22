@@ -63,6 +63,7 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 | R3.3 | …anotar mediciones con avisos de rango suaves | ✅ |
 | R3.4 | …hacer el test de pie guiado (falta ver en un build normal que la pantalla no se apague) | 🔄 |
 | R3.5 | …anotar cuándo tomo electrolitos (cápsula o bebida, con nombre opcional) desde Hoy | ✅ |
+| R3.6 | …anotar otra cantidad de agua: "Otra cantidad" junto a +250, con 100, 200, 330 y 500 ml o los ml exactos | ✅ |
 
 ## Épica 4 — Controles médicos
 
