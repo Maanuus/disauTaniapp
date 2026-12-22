@@ -46,6 +46,9 @@ servir se borra. Nunca datos personales ni claves.
   anteriores van en `horariosPastilla`, que solo se llena al cambiar un horario
   (sin filas = vale el actual). Lo respondido siempre cuenta.
 
+- **Agua (R3.1):** solo el total del día, sin meta ni barra (la app no sugiere
+  cuánto beber). Una fila por vaso en la tabla `agua`; va en Hoy antes de Electrolitos.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1

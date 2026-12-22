@@ -14,6 +14,8 @@ type Props = {
   variant?: Variant;
   /** Para ajustar el layout (márgenes, flex), nunca la identidad. */
   style?: StyleProp<ViewStyle>;
+  /** Cuando el texto solo no se entiende leído en voz alta. */
+  accessibilityLabel?: string;
 };
 
 const look: Record<Variant, { bg?: ColorToken; fg: ColorToken }> = {
@@ -23,11 +25,18 @@ const look: Record<Variant, { bg?: ColorToken; fg: ColorToken }> = {
 };
 
 /** Botón de acción a un toque. Zona táctil mínima de 48 × 48. */
-export function Button({ label, onPress, variant = 'soft', style }: Props) {
+export function Button({
+  label,
+  onPress,
+  variant = 'soft',
+  style,
+  accessibilityLabel,
+}: Props) {
   const { bg, fg } = look[variant];
   return (
     <Touch
       accessibilityRole={variant === 'link' ? 'link' : 'button'}
+      accessibilityLabel={accessibilityLabel}
       onPress={onPress}
       style={[
         styles.base,

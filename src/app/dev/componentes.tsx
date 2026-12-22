@@ -1,4 +1,5 @@
 import { Link } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Button, DoneLabel } from '@/components/Button';
@@ -8,6 +9,8 @@ import { PastillaSonriente } from '@/components/PastillaSonriente';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { useToast } from '@/components/Toast';
+import { TarjetaAgua } from '@/features/agua/TarjetaAgua';
+import { ML_POR_VASO } from '@/features/agua/logica';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { ListaEpisodios } from '@/features/episodios/ListaEpisodios';
 import { mensajeGuardado } from '@/features/episodios/logica';
@@ -17,6 +20,7 @@ import { layout, space } from '@/theme';
 export default function ComponentsCatalog() {
   const showToast = useToast();
   const noop = () => {};
+  const [totalMl, setTotalMl] = useState(1250);
 
   return (
     <Screen>
@@ -102,6 +106,12 @@ export default function ComponentsCatalog() {
           </Item>
         </ListCard>
       </Section>
+
+      <TarjetaAgua totalMl={0} alSumar={noop} />
+      <TarjetaAgua
+        totalMl={totalMl}
+        alSumar={() => setTotalMl(totalMl + ML_POR_VASO)}
+      />
 
       <Section title="Aviso">
         <ListCard>

@@ -6,6 +6,8 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
+import { TarjetaAgua } from '@/features/agua/TarjetaAgua';
+import { useAgua } from '@/features/agua/useAgua';
 import { BotonEpisodio } from '@/features/episodios/BotonEpisodio';
 import { useRegistrarEpisodio } from '@/features/episodios/useRegistrarEpisodio';
 import { RegistroElectrolitos } from '@/features/electrolitos/RegistroElectrolitos';
@@ -18,6 +20,7 @@ import { colors, sizes } from '@/theme';
 export default function Hoy() {
   const registrar = useRegistrarEpisodio();
   const { filas, alertas, marcar } = usePastillasDeHoy();
+  const { totalMl, sumar } = useAgua();
   return (
     <Screen>
       <View style={styles.header}>
@@ -48,6 +51,7 @@ export default function Hoy() {
         onPress={() => router.push('/episodios')}
         style={styles.verEpisodios}
       />
+      {totalMl !== null && <TarjetaAgua totalMl={totalMl} alSumar={sumar} />}
       <RegistroElectrolitos />
     </Screen>
   );
