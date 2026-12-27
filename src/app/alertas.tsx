@@ -24,7 +24,7 @@ import { colors, sizes, space } from '@/theme';
 const AJUSTES_BATERIA = 'android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS';
 
 /** "08/12 20:00" desde el texto ISO local `2026-12-08T20:00:00`. */
-const etiquetaToma = (iso: string) =>
+const etiquetaAviso = (iso: string) =>
   `${iso.slice(8, 10)}/${iso.slice(5, 7)} ${iso.slice(11, 16)}`;
 
 export default function Alertas() {
@@ -68,7 +68,7 @@ export default function Alertas() {
       </Touch>
       <Text variant="screenTitle">Revisar mis alertas</Text>
       <Text color="inkSoft">
-        Si alguno de estos puntos falla, las pastillas pueden no avisarte.
+        Si alguno de estos puntos falla, tus recordatorios pueden no llegar.
       </Text>
 
       {diagnostico && (
@@ -133,11 +133,20 @@ export default function Alertas() {
             }
           />
           <Fila
+            titulo="Canal de controles médicos"
+            ok={diagnostico.canalControlesCreado}
+            detalle={
+              diagnostico.canalControlesCreado
+                ? 'Activo'
+                : 'Falta: reinicia la app para crearlo'
+            }
+          />
+          <Fila
             titulo="Avisos programados"
             ok={diagnostico.programados > 0}
             detalle={
-              diagnostico.proximaToma
-                ? `${diagnostico.programados} · próximo ${etiquetaToma(diagnostico.proximaToma)}`
+              diagnostico.proximoAviso
+                ? `${diagnostico.programados} · próximo ${etiquetaAviso(diagnostico.proximoAviso)}`
                 : 'Sin avisos próximos'
             }
           />

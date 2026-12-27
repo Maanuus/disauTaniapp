@@ -11,7 +11,12 @@ export function formatearHora(fecha: Date): string {
   return `${dosDigitos(fecha.getHours())}:${dosDigitos(fecha.getMinutes())}`;
 }
 
-const DIAS = [
+/** Fecha `22/12/2026` a partir del texto ISO. */
+export function formatearFecha(iso: string): string {
+  return iso.slice(0, 10).split('-').reverse().join('/');
+}
+
+export const DIAS = [
   'Domingo',
   'Lunes',
   'Martes',
@@ -20,6 +25,21 @@ const DIAS = [
   'Viernes',
   'Sábado',
 ];
+
+/** Encabezado de una grilla de lunes a domingo. */
+export const LETRAS_DIAS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+
+/** Días seguidos en filas de lunes a domingo; `null` donde no hay día. */
+export function enSemanas<T>(dias: T[], primero: Date): (T | null)[][] {
+  const celdas: (T | null)[] = [
+    ...Array<null>((primero.getDay() + 6) % 7).fill(null),
+    ...dias,
+  ];
+  while (celdas.length % 7 !== 0) celdas.push(null);
+  return Array.from({ length: celdas.length / 7 }, (_, i) =>
+    celdas.slice(i * 7, i * 7 + 7),
+  );
+}
 
 /** Fecha local a partir del texto ISO (`2026-12-08T14:32:05` o solo el día). */
 export function desdeIsoLocal(iso: string): Date {

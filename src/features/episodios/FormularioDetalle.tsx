@@ -13,6 +13,8 @@ import {
   conHora,
   hastaAhora,
   llevaDuracion,
+  NOMBRE_ACTIVIDAD,
+  NOMBRE_SINTOMA,
   type Detalle,
 } from './detalle';
 import { abrirSelector } from './selectorFecha';
@@ -35,25 +37,6 @@ const DURACION: Record<Duracion, string> = {
   menosDeUnMinuto: 'Menos de 1 min',
   unoACincoMinutos: '1 a 5 min',
   masDeCincoMinutos: 'Más de 5 min',
-};
-const ACTIVIDAD: Record<Actividad, string> = {
-  dePie: 'De pie',
-  caminando: 'Caminando',
-  sentada: 'Sentada',
-  enLaMicro: 'En la micro',
-  ducha: 'Ducha',
-  ejercicio: 'Ejercicio',
-  despuesDeComer: 'Después de comer',
-  acostada: 'Acostada',
-};
-const SINTOMA: Record<Sintoma, string> = {
-  mareo: 'Mareo',
-  visionBorrosa: 'Visión borrosa',
-  sudor: 'Sudor',
-  nauseas: 'Náuseas',
-  palpitaciones: 'Palpitaciones',
-  zumbido: 'Zumbido en los oídos',
-  debilidad: 'Debilidad',
 };
 const RECUPERACION: Record<Recuperacion, string> = {
   rapida: 'Rápida',
@@ -133,10 +116,10 @@ export function FormularioDetalle({ inicial, onGuardar, onBorrar }: Props) {
       )}
 
       <Grupo titulo="Qué estaba haciendo">
-        {(Object.keys(ACTIVIDAD) as Actividad[]).map((actividad) => (
+        {(Object.keys(NOMBRE_ACTIVIDAD) as Actividad[]).map((actividad) => (
           <Chip
             key={actividad}
-            label={ACTIVIDAD[actividad]}
+            label={NOMBRE_ACTIVIDAD[actividad]}
             selected={detalle.actividad === actividad}
             onPress={() =>
               cambiar({
@@ -148,10 +131,10 @@ export function FormularioDetalle({ inicial, onGuardar, onBorrar }: Props) {
       </Grupo>
 
       <Grupo titulo="Síntomas previos">
-        {(Object.keys(SINTOMA) as Sintoma[]).map((sintoma) => (
+        {(Object.keys(NOMBRE_SINTOMA) as Sintoma[]).map((sintoma) => (
           <Chip
             key={sintoma}
-            label={SINTOMA[sintoma]}
+            label={NOMBRE_SINTOMA[sintoma]}
             selected={detalle.sintomas.includes(sintoma)}
             onPress={() =>
               cambiar({ sintomas: alternar(detalle.sintomas, sintoma) })

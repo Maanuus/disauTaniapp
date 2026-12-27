@@ -1,12 +1,16 @@
 import { eq } from 'drizzle-orm';
 
+import { agua } from '@/features/agua/esquema';
+import { controles } from '@/features/controles/esquema';
 import { electrolitos } from '@/features/electrolitos/esquema';
 import { episodios } from '@/features/episodios/esquema';
+import { mediciones } from '@/features/mediciones/esquema';
 import {
   horariosPastilla,
   pastillas,
   tomas,
 } from '@/features/pastillas/esquema';
+import { sintomas } from '@/features/sintomas/esquema';
 import { aIsoLocal } from '@/utils/fechas';
 
 import type { Base } from './cliente';
@@ -18,6 +22,10 @@ const TABLAS = {
   episodios,
   tomas,
   electrolitos,
+  agua,
+  sintomas,
+  mediciones,
+  controles,
 };
 type Nombre = keyof typeof TABLAS;
 type Fila = { id: string; updatedAt: string };

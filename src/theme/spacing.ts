@@ -25,6 +25,9 @@ export const sizes = {
   touchMin: 48,
   /** Alto de una fila de lista en tarjeta. */
   row: 72,
+  /** Campo para un número de hasta 4 caracteres y la columna de su unidad. */
+  numberField: 72,
+  unit: 48,
   /** Alto mínimo del botón de episodio. */
   episodeButton: 210,
   /** Alto de la barra de progreso. */
@@ -37,6 +40,8 @@ export const sizes = {
   icon: 24,
   /** Ícono dentro de una marca de 24. */
   iconSmall: 16,
+  /** Punto del calendario. */
+  dot: 8,
   iconEpisode: 28,
   iconStroke: 2,
 } as const;

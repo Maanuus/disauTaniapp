@@ -1,4 +1,4 @@
-import { aIsoLocal } from '@/utils/fechas';
+import { aIsoLocal, formatearFecha } from '@/utils/fechas';
 
 import type {
   EstadoRegistro,
@@ -155,10 +155,6 @@ export function tocaElDia(pastilla: Horario, dia: string): boolean {
 
 const DIAS_CORTOS = ['', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
-/** "AAAA-MM-DD" a "dd/mm/aaaa". */
-export const aFechaTexto = (dia: string) =>
-  `${dia.slice(8, 10)}/${dia.slice(5, 7)}/${dia.slice(0, 4)}`;
-
 /** Cómo se repite, para la lista: "Lun · Mié · Vie", "Día por medio desde 08/12/2026"... */
 export function textoRepeticion(
   pastilla: Pick<Pastilla, 'repeticion' | 'diasSemana' | 'inicio' | 'termino'>,
@@ -166,14 +162,14 @@ export function textoRepeticion(
   let base = 'Todos los días';
   if (pastilla.repeticion === 'diaMedio') {
     base = pastilla.inicio
-      ? `Día por medio desde ${aFechaTexto(pastilla.inicio)}`
+      ? `Día por medio desde ${formatearFecha(pastilla.inicio)}`
       : 'Día por medio';
   } else if (pastilla.repeticion === 'semanal') {
     const dias = JSON.parse(pastilla.diasSemana ?? '[]') as number[];
     base = dias.map((d) => DIAS_CORTOS[d]).join(' · ');
   }
   return pastilla.termino
-    ? `${base} · hasta ${aFechaTexto(pastilla.termino)}`
+    ? `${base} · hasta ${formatearFecha(pastilla.termino)}`
     : base;
 }
 

@@ -46,6 +46,42 @@ servir se borra. Nunca datos personales ni claves.
   anteriores van en `horariosPastilla`, que solo se llena al cambiar un horario
   (sin filas = vale el actual). Lo respondido siempre cuenta.
 
+- **Agua (R3.1):** solo el total del día, sin meta ni barra (la app no sugiere
+  cuánto beber). Una fila por toque en la tabla `agua`; va en Hoy antes de Electrolitos.
+
+- **Síntomas (R3.2):** varias anotaciones al día, cada una con su hora, en
+  pantalla propia. Se guarda en cada toque. 0 = no tuvo, `null` = no lo anotó
+  (no contarlo como "sin síntoma" en reportes). Sin nada marcado queda borrada.
+
+- **Mediciones (R3.3):** una fila por toma, con todos los valores opcionales.
+  Los avisos solo detectan números mal escritos, no son rangos médicos, y no
+  impiden guardar.
+
+- **Test de pie (R3.4):** cada toma es una fila de `mediciones` con `minutoDePie`
+  y `testId`; se guarda al anotarla. El reloj sale de la hora en que se paró.
+  Sin notificaciones: pantalla encendida (`expo-keep-awake`, ya incluido en
+  Expo, sin build nuevo) y vibración. Ojo si se agregan avisos:
+  `reconstruirRecordatorios` cancela todo lo que no sea `posponer`.
+
+- **Controles (C4.1):** `dia` y `hora` en columnas aparte porque la hora es
+  opcional; sin hora, en C4.3 solo cabe el aviso de 1 día antes. Pasan a
+  "Pasados" solos al día siguiente, sin marcar si asistió.
+
+- **Calendario (C4.2):** el mes marca controles (punto lleno) y episodios (hueco;
+  desmayo y casi desmayo iguales). En Hoy, el próximo control solo con 7 días o
+  menos; si pasó su hora, cede el lugar al siguiente.
+
+- **Avisos de controles (C4.3):** 10:00 del día anterior y 2 horas antes (sin hora,
+  solo el primero), canal `controles`. Se rehacen en `reconstruirRecordatorios`;
+  restan cupo a las pastillas (tope 20 de 60). El toque lo atiende
+  `AbrirDesdeAviso`, dentro de la puerta de la base para que la app cerrada
+  alcance a abrirla.
+
+- **Resumen (I5.1):** solo números, sin interpretarlos. "3 meses" son 90 días;
+  "Desde mi último control" incluye el día del control (tipo `control`, anterior a
+  hoy). Partes del día: 00, 06, 12 y 20 h. Cada detalle se cuenta sobre los
+  episodios que lo respondieron.
+
 ## Decisiones (y por qué)
 
 - **v2 desde cero**, repo aparte y sin migrar datos (no había reales). La v1
@@ -103,6 +139,11 @@ servir se borra. Nunca datos personales ni claves.
 - **Avisos sin permiso:** sin `POST_NOTIFICATIONS` no se programa nada y no hay
   error visible. Revisar con `adb shell dumpsys package com.maanuus.disautaniapp`.
   En el emulador: `adb shell pm grant com.maanuus.disautaniapp android.permission.POST_NOTIFICATIONS`.
+- **Teclado en Android:** con edge-to-edge la ventana no se achica y el teclado
+  tapa los campos. Lo resuelve `Screen` (KeyboardAvoidingView); una pantalla
+  que no lo use tiene que resolverlo aparte.
+- **Pantalla encendida:** en desarrollo Expo ya la mantiene encendida;
+  `useKeepAwake` solo se puede probar en un build normal.
 - **Canal Android:** `sound: 'default'` en el canal rompe (expo lo toma como
   sonido personalizado). El sonido del canal sale del sistema.
 

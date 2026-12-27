@@ -58,25 +58,26 @@ Estados: ⏳ pendiente · 🔄 en curso · ✅ hecho
 
 | ID | Como usuaria quiero… | Estado |
 |---|---|---|
-| R3.1 | …sumar agua (+250) desde Hoy | ⏳ |
-| R3.2 | …anotar síntomas 0–3 en menos de 10 s | ⏳ |
-| R3.3 | …anotar mediciones con avisos de rango suaves | ⏳ |
-| R3.4 | …hacer el test de pie guiado | ⏳ |
+| R3.1 | …sumar agua (+250) desde Hoy | ✅ |
+| R3.2 | …anotar síntomas 0–3 en menos de 10 s | ✅ |
+| R3.3 | …anotar mediciones con avisos de rango suaves | ✅ |
+| R3.4 | …hacer el test de pie guiado (falta ver en un build normal que la pantalla no se apague) | 🔄 |
 | R3.5 | …anotar cuándo tomo electrolitos (cápsula o bebida, con nombre opcional) desde Hoy | ✅ |
+| R3.6 | …anotar otra cantidad de agua: "Otra cantidad" junto a +250, con 100, 200, 330 y 500 ml o los ml exactos | ✅ |
 
 ## Épica 4 — Controles médicos
 
 | ID | Como usuaria quiero… | Estado |
 |---|---|---|
-| C4.1 | …crear y editar un control | ⏳ |
-| C4.2 | …ver el calendario y el próximo control en Hoy | ⏳ |
-| C4.3 | …recibir recordatorios 1 día y 2 horas antes | ⏳ |
+| C4.1 | …crear y editar un control | ✅ |
+| C4.2 | …ver el calendario y el próximo control en Hoy | ✅ |
+| C4.3 | …recibir recordatorios 1 día y 2 horas antes (falta probar en teléfono real) | 🔄 |
 
 ## Épica 5 — Reportes
 
 | ID | Como usuaria quiero… | Estado |
 |---|---|---|
-| I5.1 | …un resumen por rango de fechas | ⏳ |
+| I5.1 | …un resumen por rango de fechas | ✅ |
 | I5.2 | …gráficos (acostada vs de pie, tendencias) | ⏳ |
 | I5.3 | …un PDF para el médico | ⏳ |
 | I5.4 | …exportar CSV | ⏳ |

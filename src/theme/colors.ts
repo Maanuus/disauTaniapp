@@ -55,4 +55,7 @@ export const nonTextPairs: readonly Pair[] = [
   ['inkMuted', 'bg'],
   ['alertInk', 'alertSoft'],
   ['alertInk', 'alert'],
+  ['alertInk', 'surface'],
+  ['alertInk', 'mint'],
+  ['teal', 'surface'],
 ];

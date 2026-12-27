@@ -1,17 +1,18 @@
 import * as Notifications from 'expo-notifications';
 
-import { CANAL } from './notificaciones';
+import { CANAL, CANAL_CONTROLES } from './notificaciones';
 
 export type Diagnostico = {
   permisoAvisos: boolean;
   alarmasExactas: boolean;
   canalCreado: boolean;
+  canalControlesCreado: boolean;
   programados: number;
-  proximaToma: string | null;
+  proximoAviso: string | null;
 };
 
-/** Próxima toma desde `ahoraIso` (texto ISO local: el orden alfabético es el cronológico). */
-export function proximaToma(
+/** Próximo aviso desde `ahoraIso` (texto ISO local: el orden alfabético es el cronológico). */
+export function proximoAviso(
   programadas: string[],
   ahoraIso: string,
 ): string | null {
@@ -21,22 +22,27 @@ export function proximaToma(
 
 /** Estado de los avisos, para la pantalla "Revisar mis alertas". */
 export async function leerDiagnostico(ahoraIso: string): Promise<Diagnostico> {
-  const [permiso, exacta, canal, programadas] = await Promise.all([
-    Notifications.getPermissionsAsync(),
-    Notifications.getExactAlarmPermissionsAsync(),
-    Notifications.getNotificationChannelAsync(CANAL),
-    Notifications.getAllScheduledNotificationsAsync(),
-  ]);
-  const tomas = programadas
+  const [permiso, exacta, canal, canalControles, programadas] =
+    await Promise.all([
+      Notifications.getPermissionsAsync(),
+      Notifications.getExactAlarmPermissionsAsync(),
+      Notifications.getNotificationChannelAsync(CANAL),
+      Notifications.getNotificationChannelAsync(CANAL_CONTROLES),
+      Notifications.getAllScheduledNotificationsAsync(),
+    ]);
+  const horas = programadas
     .map((p) => p.content.data as { tipo?: string; programadaPara?: string })
-    .filter((d) => d.tipo === 'toma' && d.programadaPara)
+    .filter(
+      (d) => (d.tipo === 'toma' || d.tipo === 'control') && d.programadaPara,
+    )
     .map((d) => d.programadaPara as string);
   return {
     permisoAvisos: permiso.granted,
     alarmasExactas: exacta.granted,
     canalCreado: canal !== null,
+    canalControlesCreado: canalControles !== null,
     programados: programadas.length,
-    proximaToma: proximaToma(tomas, ahoraIso),
+    proximoAviso: proximoAviso(horas, ahoraIso),
   };
 }
 

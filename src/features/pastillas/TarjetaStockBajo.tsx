@@ -4,13 +4,13 @@ import { ListCard } from '@/components/ListCard';
 import { Text } from '@/components/Text';
 import { Touch } from '@/components/Touch';
 import { colors, space } from '@/theme';
+import { formatearFecha } from '@/utils/fechas';
 
-import { aFechaTexto } from './logica';
 import type { AlertaStock } from './stock';
 
 const textoAlerta = ({ quedan, hasta }: AlertaStock) =>
   `Te quedan ${String(quedan).replace('.', ',')}, ${
-    hasta ? `alcanza hasta el ${aFechaTexto(hasta)}` : 'no alcanza para hoy'
+    hasta ? `alcanza hasta el ${formatearFecha(hasta)}` : 'no alcanza para hoy'
   }`;
 
 /** Aviso suave en Hoy: tocar una fila abre la pastilla para anotar la caja nueva. */

@@ -62,6 +62,7 @@ nunca `fontSize` sueltos.
 |---|---|---|
 | Título de pantalla (`screenTitle`) | 34 / 41 | 800 |
 | Botón de episodio (`episode`) | 30 / 36 | 800 |
+| Cuenta regresiva del test de pie (`timer`) | 64 / 77 | 800 |
 | Título de sección (`section`) | 18 / 24 | 700 |
 | Valor / nombre (`value`) | 17 / 23 | 700 |
 | Cuerpo (`body`) | 16 / 22 | 400 |
